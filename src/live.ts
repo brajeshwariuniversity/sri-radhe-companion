@@ -93,7 +93,7 @@ async function dial(): Promise<boolean> {
   } catch (e: any) {
     handle = undefined;
     console.warn('live connect failed', e?.message);
-    set({ state: 'sleep', error: 'connect-failed' });
+    set({ state: 'sleep', error: 'connect-failed: ' + String(e?.message || e).slice(0, 200) }); // the real reason is shown small, for fixing
     return false;
   }
   if (suspended) { try { mine.close(); } catch { /* closed */ } set({ state: 'sleep' }); return false; }
@@ -295,3 +295,10 @@ export function pauseAll() {
   set({ char: '' });
 }
 export function resumeAll() { suspended = false; }
+// the language changed: everyone reconnects speaking the new language, and she greets you in it
+export function languageChanged() {
+  if (ui.state === 'pastime') stopPastime();
+  endTalk(); closeReaders(); sleepNow();
+  set({ char: '' });
+  if (!suspended && ui.state !== 'off') setTimeout(() => wake('[EVENT: Rasika just changed the app language. Greet her in one loving sentence in the new language.]'), 300);
+}

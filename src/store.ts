@@ -14,7 +14,7 @@ export type Settings = {
 };
 const isElectron = typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent);
 const DEF: Settings = {
-  lang: 'hi', voices: {},
+  lang: 'en', voices: {},
   meals: { breakfast: '08:30', lunch: '13:30', dinner: '20:30' },
   quiet: { from: '23:00', to: '05:00' },
   careHours: 2.5, pastimeEveryMin: 90, proactive: isElectron, sensitivity: 0.02, liveBook: true, waitMs: 1800,

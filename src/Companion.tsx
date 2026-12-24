@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended } from './live';
+import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended, languageChanged } from './live';
 import { TALKERS } from './castlive';
 import { nameOf } from './voices';
 import { portrait } from './art';
 import { Book } from './Book';
 import { startScheduler } from './scheduler';
 import { outLevel, outCtx } from './audio';
-import { useSettings, isElectron, kv } from './store';
+import { useSettings, setSettings, isElectron, kv } from './store';
 import { kalaAt } from './kala';
 import { SettingsPanel } from './SettingsPanel';
 import { PastimeStage, RadheStage } from './Stage';
@@ -71,6 +71,14 @@ export function Companion() {
   const resume = () => { resumeAll(); setStopped(false); greet(); };
   const [people, setPeople] = useState(false);
   const [book, setBook] = useState(false);
+  const setLang = (l: 'en' | 'hi') => { if (s.lang === l) return; setSettings((x) => ({ ...x, lang: l })); if (began.current) languageChanged(); };
+  const langBtns = (dark: boolean) => (
+    <span className="flex gap-1 mr-3">
+      {(['en', 'hi'] as const).map((l) => (
+        <button key={l} onClick={() => setLang(l)} className={`rounded-full px-3 py-0.5 text-sm font-semibold border ${s.lang === l ? 'bg-[#D9127F] text-white border-[#D9127F]' : dark ? 'bg-black/30 text-[#FFE7A8] border-[#FFE7A8]' : 'bg-white text-[#D9127F] border-[#D9127F]'}`}>{l === 'en' ? 'English' : 'हिन्दी'}</button>
+      ))}
+    </span>
+  );
   useEffect(() => { // talk view: her voice makes the ring glow
     let id = 0;
     const loop = () => {
@@ -92,7 +100,7 @@ export function Companion() {
   const statusText = stopped ? (hi ? 'सब बन्द है — 🙏 दबाकर फिर शुरू करो' : 'Stopped — press 🙏 to start again') : status;
   const face = ui.state === 'char' ? portrait(ui.char) || './img/logo.jpg' : './img/radhe.jpg';
   const err = ui.error === 'mic-denied' ? (hi ? 'माइक की अनुमति दो (ब्राउज़र में ताले के निशान से)।' : 'Allow the microphone (lock icon in the address bar).')
-    : ui.error === 'connect-failed' ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.')
+    : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') + (ui.error.length > 15 ? ` (${ui.error.slice(16)})` : '')
     : ui.error;
   const lastHer = [...ui.talk].reverse().find((m) => m.who === 'her')?.text || '';
   const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch((e) => console.warn('fullscreen failed', e?.message));
@@ -137,11 +145,11 @@ export function Companion() {
           : <RadheStage period={k.k} words={ui.state === 'live' ? lastHer : ''} awake={ui.state === 'live'} />}
       <header className="absolute top-0 inset-x-0 flex items-center justify-between px-4 pt-3 z-10">
         <span className="text-[#FFE7A8] font-semibold drop-shadow">{hi ? k.hi : k.en}</span>
-        <button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button>
+        <span className="flex items-center">{langBtns(true)}<button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
       {ui.state !== 'pastime' && (
         <div className="absolute inset-x-0 top-[62%] md:top-[66%] text-center z-10" onClick={() => (started ? wake() : begin())}>
-          <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : 'श्री राधे'}</p>
+          <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</p>
           <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>
           {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
         </div>
@@ -157,13 +165,13 @@ export function Companion() {
       {tapCover}
       <header className="flex items-center justify-between px-4 pt-3">
         <span className="text-[#B8860B] font-semibold">{hi ? k.hi : k.en}</span>
-        <button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button>
+        <span className="flex items-center">{langBtns(false)}<button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
       <main className="flex-1 flex flex-col items-center px-4">
         <div ref={ring} onClick={() => (started ? wake() : begin())} className="mt-4 w-44 h-44 rounded-full overflow-hidden border-4 border-[#B8860B] cursor-pointer">
-          <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : 'श्री राधे'} className="w-full h-full object-cover" />
+          <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')} className="w-full h-full object-cover" />
         </div>
-        <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{ui.state === 'char' ? nameOf(ui.char, hi) : 'श्री राधे'}</h1>
+        <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</h1>
         <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>
         {!!err && <p className="text-[#D9127F] text-sm mt-2 text-center">{err}</p>}
         <div className="w-full max-w-xl mt-4 flex-1 overflow-y-auto space-y-2 pb-4">

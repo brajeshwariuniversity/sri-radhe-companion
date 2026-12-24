@@ -3,7 +3,7 @@ import { useSettings, setSettings } from './store';
 import { supabase, fn } from './supabase';
 import { CAST, TONES_F, TONES_M, gender, voiceOf } from './voices';
 import { playClip } from './audio';
-import { sleepNow } from './live';
+import { sleepNow, languageChanged } from './live';
 import { toMin } from './kala';
 
 const MAIN = ['radhe', 'vrinda', 'lalita', 'visakha', 'rupa', 'tulasi', 'citra', 'campakalata', 'tungavidya', 'indulekha', 'rangadevi', 'sudevi', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
@@ -51,7 +51,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
 
         <Card title={hi ? 'भाषा' : 'Language'}>
           <div className="flex gap-2">{(['hi', 'en'] as const).map((l) => (
-            <Chip key={l} on={s.lang === l} onClick={() => { setSettings((x) => ({ ...x, lang: l })); sleepNow(); }}>{l === 'hi' ? 'हिन्दी' : 'English'}</Chip>))}</div>
+            <Chip key={l} on={s.lang === l} onClick={() => { if (s.lang !== l) { setSettings((x) => ({ ...x, lang: l })); languageChanged(); } }}>{l === 'hi' ? 'हिन्दी' : 'English'}</Chip>))}</div>
         </Card>
 
         <Card title={hi ? 'तुम्हारी बात' : 'Your speaking'}>
