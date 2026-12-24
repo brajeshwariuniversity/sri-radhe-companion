@@ -10,6 +10,7 @@ import { kalaAt, kalaOf, KEYS, type KalaKey } from './kala';
 import { items, indexNow, savedPos, playSegment, stopPastime, passage, type Item } from './pastime';
 import { openLive, sendText as send, rateOf } from './livecore';
 import { startTalk, talkAudio, endTalk, closeReaders, resolveWho, talkingWith } from './castlive';
+import { BOOKS, bookOf, findBook, isBookKey, lookUp } from './library';
 
 export type State = 'off' | 'sleep' | 'connecting' | 'live' | 'pastime' | 'char';
 type Msg = { who: 'me' | 'her'; text: string; by?: string };
@@ -32,7 +33,7 @@ let voiceStop = false;
 let handedOver = false;              // a person was chosen while the book played: the reading ends quietly              // the reading was paused by your voice: your words go to her
 const queue: string[] = [];         // events waiting until a pastime or a character talk ends
 let micMuted = false;
-let paused: { k: KalaKey; at: number } | null = null; // where the reading stopped, for "continue" and for answers from the book
+let paused: { k: string; at: number } | null = null; // where the reading stopped, for "continue" and for answers from the book
 
 const touch = () => { lastActivity = Date.now(); lastTalk = Date.now(); kv.set('lastTalk', lastTalk); };
 export const isSuspended = () => suspended;
@@ -56,8 +57,15 @@ const TOOLS = [{ functionDeclarations: [
     parameters: { type: Type.OBJECT, properties: {
       period: { type: Type.STRING, enum: KEYS, description: 'Period of the day; omit for the current one' },
       from: { type: Type.STRING, enum: ['now', 'start', 'continue'], description: 'now = what is happening at this moment; start = beginning of the period; continue = where it last stopped' } } } },
+  { name: 'read_book', description: 'Read aloud another book from the library (not the pastime of the day), each person in their own voice, exactly as written. Use when she asks to hear or read a book by name. Stay silent while it plays.',
+    parameters: { type: Type.OBJECT, properties: {
+      book: { type: Type.STRING, description: 'Title of the book as she said it' },
+      chapter: { type: Type.NUMBER, description: 'Chapter number, if she said one' },
+      from: { type: Type.STRING, enum: ['start', 'continue'], description: 'start = beginning of the chapter (or book); continue = where it last stopped' } }, required: ['book'] } },
   { name: 'talk_to_character', description: 'Hand Rasika over to a person of the pastimes (Kṛṣṇa, Lalitā, Viśākhā, Vṛndā, Rūpa Mañjarī, Madhumaṅgala, Subala, Yaśodā or anyone in the book) when she wants to talk with them or asks them something. They answer in their own voice. Say one short loving line first.',
     parameters: { type: Type.OBJECT, properties: { who: { type: Type.STRING, description: 'Name of the person, e.g. "Kṛṣṇa", "Lalitā"' }, question: { type: Type.STRING, description: 'Her question to them, in her words, if she asked one' } }, required: ['who'] } },
+  { name: 'look_up', description: 'Look up family, friends, sakhīs, mañjarīs, servants, messengers, cows, pets, places, ornaments or belongings of Śrī Rādhā and Śrī Kṛṣṇa in Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā and the other books. Query in English letters.',
+    parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING, description: 'e.g. "Lalitā", "Kṛṣṇa cows", "Rādhā father", "Kṛṣṇa parrot"' } }, required: ['query'] } },
   { name: 'remember', description: 'Save a short fact Rasika told you about herself.',
     parameters: { type: Type.OBJECT, properties: { fact: { type: Type.STRING } }, required: ['fact'] } },
   { name: 'set_reminder', description: 'Set a reminder Rasika asked for, in her local time.',
@@ -126,7 +134,9 @@ function onMsg(m: any) {
   if (m.goAway) console.info('live: server will close soon, resuming');
 }
 
-function sendText(text: string) { if (session) send(session, text); }
+// every event reminds her of the chosen language (events are written in English, which can pull her into English)
+const langNote = () => (getSettings().lang === 'hi' ? ' [Reply only in Hindi — हिन्दी में ही बोलो।]' : ' [Reply only in English.]');
+function sendText(text: string) { if (session) send(session, text + langNote()); }
 function sendAudio(b64: string) {
   try { session?.sendRealtimeInput({ audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } }); } catch (e: any) { console.warn('send audio failed', e?.message); }
 }
@@ -153,6 +163,12 @@ async function tools(calls: any[]) {
         if (isNaN(+at)) result = { ok: false, error: 'bad date or time' };
         else { const { error } = await supabase.from('reminders').insert({ at: at.toISOString(), text: String(c.args?.text || '').slice(0, 200) }); result = error ? { ok: false, error: error.message } : { ok: true, at: at.toString() }; }
       } else if (c.name === 'play_pastime') { pastime = c.args || {}; result = { ok: true, note: 'Playing now. Stay silent until the app tells you it has finished.' }; }
+      else if (c.name === 'look_up') result = { found: lookUp(String(c.args?.query || ''), getSettings().lang === 'hi') };
+      else if (c.name === 'read_book') {
+        const b = findBook(String(c.args?.book || ''));
+        if (!b) result = { ok: false, error: `No such book. Books here: ${BOOKS.map((x) => x.title).join(', ') || 'none yet'}` };
+        else { pastime = { period: b.key, from: c.args?.from === 'continue' ? 'continue' : 'start', chapter: Number(c.args?.chapter) || 0 }; result = { ok: true, book: b.title, note: 'Reading now. Stay silent until the app tells you it has finished.' }; }
+      }
       else if (c.name === 'talk_to_character') {
         const who = resolveWho(String(c.args?.who || ''), CAST);
         if (!who || who === 'radhe' || who === 'note' || who === 'narrator' || who === 'unnamed') result = { ok: false, error: 'Unknown person; ask her whom she means.' };
@@ -165,17 +181,23 @@ async function tools(calls: any[]) {
   try { session?.sendToolResponse({ functionResponses: responses }); } catch (e: any) { console.warn('tool response failed', e?.message); }
   const afterHer = async () => { await new Promise((r) => setTimeout(r, 1200)); while (voiceBusy()) await new Promise((r) => setTimeout(r, 150)); };
   if (chat) { const c = chat; afterHer().then(() => talkTo(c.who, c.q)); }
-  else if (pastime) afterHer().then(() => runPastime(pastime.period, pastime.from));
+  else if (pastime) afterHer().then(() => runPastime(pastime.period, pastime.from, undefined, pastime.chapter));
 }
 
-export async function runPastime(period?: string, from?: string, at?: number) {
+const labelOf = (k: string) => (bookOf(k) ? `the book "${bookOf(k)!.title}"` : `the ${kalaOf(k)?.en || k} period`);
+// k: a period of the day (the day's pastime) or 'book:<id>'; chapter: start of that chapter
+export async function runPastime(period?: string, from?: string, at?: number, chapter = 0) {
   if (suspended) return;
   if (ui.state === 'char') endTalk();
   if (ui.state === 'pastime') { handedOver = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
-  const k = (KEYS.includes(period as KalaKey) ? period : kalaAt().k) as KalaKey;
+  const k: string = KEYS.includes(period as KalaKey) || (period && isBookKey(period) && bookOf(period)) ? period! : kalaAt().k;
   const list = items(k);
-  if (!list.length) { sendText(`[EVENT: The app has no book text for the ${k} period. Tell her lovingly.]`); return; }
-  const start = typeof at === 'number' ? Math.max(0, Math.min(list.length - 1, at)) : from === 'continue' ? (paused?.k === k ? paused.at : savedPos(k)) % list.length : from === 'start' ? 0 : indexNow(k, list);
+  if (!list.length) { sendText(`[EVENT: The app has no text for ${labelOf(k)}. Tell her lovingly.]`); return; }
+  const chAt = chapter ? list.findIndex((x) => x.ch === chapter) : -1;
+  const start = typeof at === 'number' ? Math.max(0, Math.min(list.length - 1, at))
+    : chAt >= 0 ? chAt
+    : from === 'continue' ? (paused?.k === k ? paused.at : savedPos(k)) % list.length
+    : from === 'start' || isBookKey(k) ? 0 : indexNow(k as KalaKey, list);
   while (voiceBusy()) await new Promise((r) => setTimeout(r, 200));
   flushVoice();
   voiceStop = false; handedOver = false; preroll.length = 0;
@@ -191,10 +213,10 @@ export async function runPastime(period?: string, from?: string, at?: number) {
   if (!(await connect())) { voiceStop = false; return; }
   const said = atLine ? `${atLine.line.k === 'dlg' ? nameOf(atLine.line.who, false) : 'Narration'}: "${((getSettings().lang === 'hi' && atLine.line.h) || atLine.line.t).slice(0, 300)}"` : '';
   if (byVoice) {
-    sendText(`[EVENT: Rasika has just interrupted the book reading of the ${kalaOf(k)!.en} period (chapter ${atLine?.ch}), at this line — ${said}. She is speaking now; listen to her words. If she speaks to, or asks about, a person of the pastime, call talk_to_character with that person and her question. Only if she clearly asks for the reading to go on, call play_pastime with from "continue". Otherwise answer her lovingly. Do not retell the pastime.]`);
+    sendText(`[EVENT: Rasika has just interrupted the book reading of ${labelOf(k)} (chapter ${atLine?.ch}), at this line — ${said}. She is speaking now; listen to her words. If she speaks to, or asks about, a person of the pastime, call talk_to_character with that person and her question. Only if she clearly asks for the reading to go on, call ${isBookKey(k) ? 'read_book (this book)' : 'play_pastime'} with from "continue". Otherwise answer her lovingly. Do not retell the pastime.]`);
     flushPreroll();
   } else {
-    sendText(`[EVENT: The book pastime for the ${kalaOf(k)!.en} period ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'That period’s pastime is complete.' : 'Ask her ONCE, lovingly, in one sentence, whether she wants to hear more or wants to ask anyone something — then wait silently for her answer. Call play_pastime only if she clearly says she wants to hear more.'} Do not retell anything.]`);
+    sendText(`[EVENT: The reading of ${labelOf(k)} ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'It is complete.' : 'Ask her ONCE, lovingly, in one sentence, whether she wants to hear more or wants to ask anyone something — then wait silently for her answer. Only if she clearly says she wants to hear more, call ' + (isBookKey(k) ? 'read_book with from "continue"' : 'play_pastime with from "continue"') + '.'} Do not retell anything.]`);
   }
   voiceStop = false;
   while (queue.length) sendText(queue.shift()!);

@@ -5,6 +5,7 @@ import { openLive, sendText, rateOf } from './livecore';
 import { voiceOf, nameOf } from './voices';
 import { playPcm, flushVoice, voiceBusy } from './audio';
 import { getSettings } from './store';
+import { lookUp } from './library';
 
 const drained = async (max = 60000) => { const t = Date.now(); while (voiceBusy() && Date.now() - t < max) await new Promise((r) => setTimeout(r, 100)); };
 
@@ -106,8 +107,23 @@ const PERSONA: Record<string, string> = {
   subala: 'Subala, Kṛṣṇa’s intimate cowherd friend: sweet, loyal and gentle',
   yasoda: 'Mother Yaśodā, Kṛṣṇa’s mother: overflowing with motherly love and worry',
   tulasi: 'Tulasī Mañjarī: humble, devoted and sweet',
+  citra: 'Citrā, one of Śrī Rādhā’s eight principal sakhīs: affectionate and devoted to Her',
+  indulekha: 'Indulekhā, one of Śrī Rādhā’s eight principal sakhīs: affectionate and devoted to Her',
+  campakalata: 'Campakalatā, one of Śrī Rādhā’s eight principal sakhīs: affectionate and devoted to Her',
+  rangadevi: 'Raṅgadevī, one of Śrī Rādhā’s eight principal sakhīs: affectionate and devoted to Her',
+  tungavidya: 'Tuṅgavidyā, one of Śrī Rādhā’s eight principal sakhīs: affectionate and devoted to Her',
+  sudevi: 'Sudevī, one of Śrī Rādhā’s eight principal sakhīs: affectionate and devoted to Her',
+  rati: 'Rati Mañjarī, a dear mañjarī of Śrī Rādhā: tender, humble and devoted',
+  dhanistha: 'Dhaniṣṭhā, a gopī in Mother Yaśodā’s household who helps the Divine Couple: kind and clever',
+  kundalata: 'Kundalatā, a gopī who helps arrange Kṛṣṇa’s meetings: witty and teasing',
 };
-export const TALKERS = ['krsna', 'lalita', 'visakha', 'vrinda', 'rupa', 'madhumangala', 'subala', 'yasoda'];
+// whom you can talk with, in groups for the 👥 list
+export const TALK_GROUPS: { en: string; hi: string; who: string[] }[] = [
+  { en: 'The eight sakhīs', hi: 'अष्ट-सखी', who: ['lalita', 'visakha', 'citra', 'indulekha', 'campakalata', 'rangadevi', 'tungavidya', 'sudevi'] },
+  { en: 'Mañjarīs', hi: 'मञ्जरी', who: ['rupa', 'rati', 'tulasi'] },
+  { en: 'Others', hi: 'अन्य', who: ['krsna', 'vrinda', 'dhanistha', 'kundalata', 'madhumangala', 'subala', 'yasoda'] },
+];
+export const TALKERS = TALK_GROUPS.flatMap((g) => g.who);
 
 let talker: { who: string; s: any; ending: boolean } | null = null;
 export const talkingWith = () => talker?.who || '';
@@ -117,8 +133,8 @@ function talkInstruction(who: string, passage: string) {
   const hi = getSettings().lang === 'hi';
   const name = nameOf(who, false);
   return `You are ${PERSONA[who] || `${name}, a dear associate of Śrī Rādhā and Kṛṣṇa in Vṛndāvana`}. You are speaking by voice from Goloka with Rasika Mañjarī, a young maidservant of Śrī Rādhā, who is listening to the book Govinda-līlāmṛta.
-HOW YOU SPEAK: as ${name} yourself, with your own nature and feeling, lovingly and naturally, in ${hi ? 'spoken Hindi (हिन्दी) with Indian pronunciation; English only if she speaks English' : 'simple warm English; Hindi if she speaks Hindi'}. One to three spoken sentences each time, then let her speak. No lists.
-STRICT RULE — NO SPECULATION: about any pastime, place, person or event, say only what the book passage below says. You may speak of your own feelings and say loving personal words to Rasika. If the book passage does not say what she asks, tell her lovingly that it must be heard from the books of the ācāryas — never invent or guess.
+HOW YOU SPEAK: as ${name} yourself, with your own nature and feeling, lovingly and naturally, in ${hi ? 'spoken Hindi (हिन्दी) with Indian pronunciation — ALWAYS, every reply, even if a message to you is in English; English only if she clearly asks for English' : 'simple warm English — ALWAYS, every reply; Hindi only if she clearly asks for Hindi'}. One to three spoken sentences each time, then let her speak. No lists.
+STRICT RULE — NO SPECULATION: about any pastime, place, person or event, say only what the book passage below says, or what look_up returns. For questions about family, friends, servants, pets, places or belongings, call look_up first and answer only from it. You may speak of your own feelings and say loving personal words to Rasika. If the book passage does not say what she asks, tell her lovingly that it must be heard from the books of the ācāryas — never invent or guess.
 WHEN SHE IS DONE: when she wants to go back to Śrī Rādhe, or wants the reading to go on, say one short loving line and call finish ("continue_reading" or "radhe").
 THE BOOK PASSAGE (Govinda-līlāmṛta, around where the reading is):
 ${passage || '(no passage — speak only lovingly and personally; for any pastime, say it must be heard from the books)'}`;
@@ -126,6 +142,9 @@ ${passage || '(no passage — speak only lovingly and personally; for any pastim
 const FINISH = [{ functionDeclarations: [{
   name: 'finish', description: 'End this talk when Rasika wants to go back to Śrī Rādhe or wants the book reading to continue.',
   parameters: { type: Type.OBJECT, properties: { next: { type: Type.STRING, enum: ['continue_reading', 'radhe'] } }, required: ['next'] },
+}, {
+  name: 'look_up', description: 'Look up family, friends, sakhīs, mañjarīs, servants, messengers, cows, pets, places, ornaments or belongings of Śrī Rādhā and Śrī Kṛṣṇa in Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā and the other books. Query in English letters.',
+  parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING, description: 'e.g. "Lalitā", "Kṛṣṇa cows", "Rādhā father", "Kṛṣṇa parrot"' } }, required: ['query'] },
 }] }];
 
 export async function startTalk(who: string, passage: string, opener: string, hooks: TalkHooks): Promise<string | null> {
@@ -143,6 +162,11 @@ export async function startTalk(who: string, passage: string, opener: string, ho
         if (sc?.inputTranscription?.text) hooks.onText('me', sc.inputTranscription.text);
         if (sc?.outputTranscription?.text) hooks.onText('her', sc.outputTranscription.text);
         if (sc?.turnComplete) hooks.onTurn?.();
+        const look = m.toolCall?.functionCalls?.filter((c: any) => c.name === 'look_up') || [];
+        if (look.length) {
+          try { me.s.sendToolResponse({ functionResponses: look.map((c: any) => ({ id: c.id, name: 'look_up', response: { result: lookUp(String(c.args?.query || ''), getSettings().lang === 'hi') } })) }); }
+          catch (e: any) { console.warn('look_up response failed', e?.message); }
+        }
         const f = m.toolCall?.functionCalls?.find((c: any) => c.name === 'finish');
         if (f && !me.ending) {
           me.ending = true;
@@ -154,7 +178,7 @@ export async function startTalk(who: string, passage: string, opener: string, ho
     });
   } catch (e: any) { if (talker === me) talker = null; return e?.message || 'connect-failed'; }
   if (talker !== me) { try { me.s.close(); } catch { /* closed */ } return 'cancelled'; }
-  sendText(me.s, opener);
+  sendText(me.s, opener + (getSettings().lang === 'hi' ? ' [Reply only in Hindi — हिन्दी में ही बोलो।]' : ' [Reply only in English.]'));
   return null;
 }
 export function talkAudio(b64: string) {
