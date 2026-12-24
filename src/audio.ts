@@ -2,6 +2,8 @@
 let micCtx: AudioContext | null = null;
 let micNode: AudioWorkletNode | null = null;
 let micStream: MediaStream | null = null;
+let lastChunk = 0; // when the microphone last delivered sound
+export const PHONE = typeof navigator !== 'undefined' && !/Electron/i.test(navigator.userAgent) && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 let onChunk: (b64: string, level: number) => void = () => {};
 export const setMicHandler = (h: (b64: string, level: number) => void) => { onChunk = h; };
 
@@ -15,12 +17,15 @@ export async function startMic(): Promise<string | null> {
   if (micNode) return null;
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
-    try { micCtx = new AudioContext({ sampleRate: 16000 }); } catch { micCtx = new AudioContext(); } // shortcut: some browsers refuse 16 kHz; the worklet then decimates
+    // phones: one audio engine for voice and microphone (a second one stays paused on Android); laptops: a 16 kHz one
+    if (PHONE) micCtx = outCtx();
+    else { try { micCtx = new AudioContext({ sampleRate: 16000 }); } catch { micCtx = new AudioContext(); } } // shortcut: some browsers refuse 16 kHz; the worklet then decimates
     await micCtx.audioWorklet.addModule(new URL('pcm-worklet.js', document.baseURI).href);
     const src = micCtx.createMediaStreamSource(micStream);
     micNode = new AudioWorkletNode(micCtx, 'pcm16');
-    micNode.port.onmessage = (e) => onChunk(b64(new Uint8Array(e.data.buf)), e.data.level);
+    micNode.port.onmessage = (e) => { lastChunk = Date.now(); onChunk(b64(new Uint8Array(e.data.buf)), e.data.level); };
     src.connect(micNode);
+    const mute = micCtx.createGain(); mute.gain.value = 0; micNode.connect(mute); mute.connect(micCtx.destination); // keeps the worklet running, silently
     // phones create the microphone's audio engine paused when it starts after a wait: wake it now and on every touch
     if (micCtx.state !== 'running') await micCtx.resume().catch((e) => console.warn('mic resume failed', e?.message));
     console.info('mic', micCtx.state, micCtx.sampleRate);
@@ -31,7 +36,7 @@ export async function startMic(): Promise<string | null> {
   }
 }
 export function stopMic() {
-  try { micNode?.disconnect(); micStream?.getTracks().forEach((t) => t.stop()); micCtx?.close(); }
+  try { micNode?.disconnect(); micStream?.getTracks().forEach((t) => t.stop()); if (micCtx !== out) micCtx?.close(); }
   catch (e: any) { console.warn('stop mic failed', e?.message); }
   micNode = null; micStream = null; micCtx = null;
 }
@@ -63,7 +68,7 @@ export function playPcm(data: string, rate = 24000) {
   live.add(src); src.onended = () => live.delete(src);
 }
 export function flushVoice() { live.forEach((s) => { try { s.stop(); } catch { /* already stopped */ } }); live.clear(); next = 0; }
-export const voiceBusy = () => !!out && next > out.currentTime;
+export const voiceBusy = () => !!out && out.state === 'running' && next > out.currentTime + 0.05;
 
 // one book line (WAV/MP3 from the speak function); resolves when it ends or is stopped
 let clip: AudioBufferSourceNode | null = null;
@@ -96,7 +101,7 @@ export function resumeAudio() {
   if (micCtx && micCtx.state !== 'running') micCtx.resume().catch((e) => console.warn('mic resume failed', e?.message));
   if (out && out.state !== 'running') out.resume().catch((e) => console.warn('audio resume failed', e?.message));
 }
-export const micRunning = () => !!micCtx && micCtx.state === 'running';
+export const micRunning = () => !!micCtx && micCtx.state === 'running' && Date.now() - lastChunk < 3000; // really delivering sound
 if (typeof window !== 'undefined') {
   window.addEventListener('pointerdown', resumeAudio, { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeAudio(); });

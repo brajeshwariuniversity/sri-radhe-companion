@@ -50,7 +50,7 @@ export function Companion() {
   }, []);
   const [stopped, setStopped] = useState(false);
   useEffect(() => {
-    // she keeps going while you use other apps; only closing the app or ⏻ stops her
+    // she keeps going while you use other apps; only closing the app or ⏹ stops her
     let lock: any = null;
     const keepAwake = async () => { // phone: keep the screen from locking while the page is open (a locked phone pauses web pages)
       if (isElectron || !('wakeLock' in navigator) || document.hidden) return;
@@ -98,7 +98,9 @@ export function Companion() {
     char: hi ? `${nameOf(ui.char, true)} तुमसे बात कर रही/रहे हैं — बस बोलो` : `Talking with ${nameOf(ui.char, false)} — just speak`,
   }[started ? ui.state : 'off'];
   const statusText = stopped ? (hi ? 'सब बन्द है — 🙏 दबाकर फिर शुरू करो' : 'Stopped — press 🙏 to start again') : status;
-  const micOff = started && !stopped && !isMuted() && !micRunning();
+  const [micTick, setMicTick] = useState(0);
+  useEffect(() => { const t = setInterval(() => setMicTick((n) => n + 1), 1500); return () => clearInterval(t); }, []); // keeps the microphone line up to date
+  const micOff = micTick >= 0 && started && !stopped && !isMuted() && !micRunning();
   const face = ui.state === 'char' ? portrait(ui.char) || './img/logo.jpg' : './img/radhe.jpg';
   const err = ui.error === 'mic-denied' ? (hi ? 'माइक की अनुमति दो (ब्राउज़र में ताले के निशान से)।' : 'Allow the microphone (lock icon in the address bar).')
     : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') + (ui.error.length > 15 ? ` (${ui.error.slice(16)})` : '')
@@ -117,7 +119,7 @@ export function Companion() {
     <>
       {!started && <Btn on onClick={begin}>{hi ? '🙏 श्री राधे से मिलो' : '🙏 Meet Śrī Rādhe'}</Btn>}
       {started && stopped && <Btn on onClick={resume}>🙏 {hi ? 'फिर से शुरू करो' : 'Start again'}</Btn>}
-      {started && !stopped && <Btn onClick={stopAll}>⏻ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn>}
+      {started && !stopped && <Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn>}
       {started && ui.state === 'pastime' && <Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn>}
       {started && ui.state === 'char' && <Btn on onClick={() => leaveCharacter('radhe')}>↩ {hi ? 'राधे के पास' : 'Back to Rādhe'}</Btn>}
       {started && ui.state !== 'pastime' && ui.paused && <Btn on onClick={() => (ui.state === 'char' ? leaveCharacter('continue_reading') : runPastime(ui.period, 'continue'))}>▶ {hi ? 'लीला आगे सुनो' : 'Continue pastime'}</Btn>}
@@ -155,7 +157,7 @@ export function Companion() {
           {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
         </div>
       )}
-      <footer className="absolute bottom-0 inset-x-0 flex flex-wrap gap-2 justify-center px-4 pb-4 z-10">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏻ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</footer>
+      <footer className="absolute bottom-0 inset-x-0 flex flex-wrap gap-2 justify-center px-4 pb-4 z-10">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</footer>
       {panel && <SettingsPanel onClose={() => setPanel(false)} />}
       {book && <Book hi={hi} onClose={() => setBook(false)} />}
     </div>

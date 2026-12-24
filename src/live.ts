@@ -2,10 +2,10 @@
 // put to sleep when quiet, woken by your voice or her own reminders. She can hand you to any person of the pastimes.
 import { Type } from '@google/genai';
 import { supabase } from './supabase';
-import { getSettings, kv, isElectron } from './store';
+import { getSettings, kv } from './store';
 import { systemPrompt } from './prompt';
 import { voiceOf, nameOf, CAST } from './voices';
-import { setMicHandler, startMic, playPcm, flushVoice, voiceBusy } from './audio';
+import { setMicHandler, startMic, playPcm, flushVoice, voiceBusy, PHONE } from './audio';
 import { kalaAt, kalaOf, KEYS, type KalaKey } from './kala';
 import { items, indexNow, savedPos, playSegment, stopPastime, passage, type Item } from './pastime';
 import { openLive, sendText as send, rateOf } from './livecore';
@@ -243,8 +243,7 @@ function onMic(b64: string, level: number) {
   const th = getSettings().sensitivity;
   if (micMuted || suspended || ui.state === 'off') return;
   // phones: their speaker leaks into the microphone, so while a voice is playing the mic is not sent (else she hears herself and stops)
-  const phone = !isElectron && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-  if (phone && voiceBusy()) return; // shortcut: on phones you cannot interrupt a voice mid-sentence; wait, or tap ■ during the book
+  if (PHONE && voiceBusy()) return; // shortcut: on phones you cannot interrupt a voice mid-sentence; wait, or tap ■ during the book
   if (ui.state === 'char') { talkAudio(b64); if (level > th) touch(); return; }
   if (ui.state === 'live' && session) { sendAudio(b64); if (level > th) touch(); return; }
   if (ui.state === 'connecting') { preroll.push(b64); if (preroll.length > 80) preroll.shift(); return; } // bounds: 8 s of your words
