@@ -2,7 +2,7 @@
 // Śrī Rādhe speaks her own lines and asks Vṛndā or the sakhīs to tell theirs.
 import lila from './data/lila.json';
 import { fn } from './supabase';
-import { getSettings, kv } from './store';
+import { getSettings, kv, myName } from './store';
 import { kalaOf, progress, type KalaKey } from './kala';
 import { voiceOf, nameOf } from './voices';
 import { playClip, stopClip } from './audio';
@@ -10,7 +10,7 @@ import { readLive, warmReader, stopReading } from './castlive';
 import { bookOf } from './library';
 
 export type Line = { who: string; k?: string; t: string; h?: string; d?: string; v?: string };
-type Scene = { ch: number; title: string; lines: Line[] };
+type Scene = { ch: number; title: string; title_hi?: string; lines: Line[] };
 export type Item = { ch: number; title: string; i: number; line: Line };
 const LILA = lila as unknown as Record<string, Scene[]>;
 
@@ -19,7 +19,7 @@ export function items(k: KalaKey | string): Item[] {
   const b = bookOf(k);
   const hi = getSettings().lang === 'hi';
   if (b) return b.data.chapters.flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: (hi && s.title_hi) || s.title, i, line })));
-  return (LILA[k] || []).flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: s.title, i, line })));
+  return (LILA[k] || []).flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: (hi && s.title_hi) || s.title, i, line })));
 }
 export const chaptersOf = (k: string) => [...new Set(items(k).map((x) => x.ch))];
 const NARR = new Set(['vrinda', 'narrator', 'unnamed', 'note']);
@@ -39,12 +39,13 @@ function textOf(l: Line, hi: boolean) {
 }
 // Śrī Rādhe's one-line instruction before someone else speaks (the book's words follow unchanged)
 function cue(who: string, narr: boolean, hi: boolean, book?: { title: string; title_hi: string; narrator: string }) {
-  if (narr && book) { const n = nameOf(book.narrator, hi); return hi ? `${n}, रसिका को ${book.title_hi} सुनाओ।` : `${n}, read ${book.title} to Rasika.`; }
-  if (narr) return hi ? 'वृन्दा, रसिका को सुनाओ — अभी क्या हो रहा है।' : 'Vṛndā, tell Rasika what is happening now.';
-  if (who === 'krsna') return hi ? 'रसिका, सुनो श्यामसुन्दर क्या कहते हैं।' : 'Rasika, listen to what Śyāmasundara says.';
-  if (who.startsWith('n:') || who === 'unnamed' || who === 'sakhis' || who === 'sakhas') return hi ? 'सुनो रसिका।' : 'Listen, Rasika.';
+  const me = myName(hi);
+  if (narr && book) { const n = nameOf(book.narrator, hi); return hi ? `${n}, ${me} को ${book.title_hi} सुनाओ।` : `${n}, read ${book.title} to ${me}.`; }
+  if (narr) return hi ? `वृन्दा, ${me} को सुनाओ — अभी क्या हो रहा है।` : `Vṛndā, tell ${me} what is happening now.`;
+  if (who === 'krsna') return hi ? `${me}, सुनो श्यामसुन्दर क्या कहते हैं।` : `${me}, listen to what Śyāmasundara says.`;
+  if (who.startsWith('n:') || who === 'unnamed' || who === 'sakhis' || who === 'sakhas') return hi ? `सुनो ${me}।` : `Listen, ${me}.`;
   const n = nameOf(who, hi);
-  return hi ? `${n}, अब तुम रसिका को सुनाओ।` : `${n}, now you tell Rasika.`;
+  return hi ? `${n}, अब तुम ${me} को सुनाओ।` : `${n}, now you tell ${me}.`;
 }
 
 type Utt = { text: string; who: string; lang: string; item: number; mood: string };

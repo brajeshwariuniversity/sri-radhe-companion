@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { useSettings, setSettings } from './store';
+import { useSettings, setSettings, cleanName, myName } from './store';
 import { supabase, fn } from './supabase';
 import { CAST, VOICES_F, VOICES_M, gender, voiceOf } from './voices';
-import { playClip, stopClip, flushVoice } from './audio';
+import { playClip, stopClip, flushVoice, PHONE } from './audio';
 import { BOOKS } from './library';
-import { sleepNow, languageChanged } from './live';
+import { sleepNow, languageChanged, nameChanged } from './live';
 import { toMin } from './kala';
 
 const MAIN = ['radhe', 'vrinda', 'lalita', 'visakha', 'citra', 'indulekha', 'campakalata', 'rangadevi', 'tungavidya', 'sudevi', 'rupa', 'rati', 'tulasi', 'dhanistha', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
@@ -13,6 +13,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
   const hi = s.lang === 'hi';
   const [msg, setMsg] = useState('');
+  const [donate, setDonate] = useState(false);
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState(''); // whose full voice list is open
   const [other, setOther] = useState(false); // also show the other group of voices
@@ -21,7 +22,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   async function test(who: string) {
     const my = ++testSeq.current;
     stopClip(); flushVoice(); // silence whatever is playing first
-    const { data, error } = await fn<{ audio: string }>('speak', { text: hi ? 'राधे राधे, रसिका! <laugh> मैं कब से तुम्हारी राह देख रही थी… कहाँ थी तू?' : 'Rādhe Rādhe, Rasika! <laugh> I was waiting for you… where were you?', voice: voiceOf(who), lang: hi ? 'hi' : 'en', mood: 'playful and loving, smiling' });
+    const { data, error } = await fn<{ audio: string }>('speak', { text: hi ? `राधे राधे, ${myName(true)}! <laugh> मैं कब से तुम्हारी राह देख रही थी… कहाँ ${s.userGender === 'm' ? 'था' : 'थी'} तू?` : `Rādhe Rādhe, ${myName(false)}! <laugh> I was waiting for you… where were you?`, voice: voiceOf(who), lang: hi ? 'hi' : 'en', mood: 'playful and loving, smiling' });
     if (my !== testSeq.current) return;
     if (error || !data?.audio) return setMsg(error || 'voice failed');
     playClip(data.audio);
@@ -56,11 +57,22 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <h2 className="text-xl font-bold text-[#D9127F]">{hi ? 'सेटिंग्स' : 'Settings'}</h2>
           <button className="text-2xl text-[#D9127F]" onClick={onClose}>✕</button>
         </div>
+        <button className="w-full rounded-xl bg-[#D9127F] text-white font-semibold py-3 mb-3" onClick={() => setDonate(!donate)}>🙏 {hi ? 'दान करें' : 'Donate'}</button>
+        {donate && <Donate hi={hi} />}
         {!!msg && <p className="text-sm text-[#D9127F] mb-2">{msg}</p>}
 
         <Card title={hi ? 'भाषा' : 'Language'}>
           <div className="flex gap-2">{(['hi', 'en'] as const).map((l) => (
             <Chip key={l} on={s.lang === l} onClick={() => { if (s.lang !== l) { setSettings((x) => ({ ...x, lang: l })); languageChanged(); } }}>{l === 'hi' ? 'हिन्दी' : 'English'}</Chip>))}</div>
+        </Card>
+
+        <Card title={hi ? 'तुम्हारा नाम' : 'Your name'}>
+          <label className="flex items-center justify-between gap-3 py-1"><span>{hi ? 'सब तुम्हें इस नाम से पुकारेंगे' : 'Everyone will call you'}</span>
+            <input className="w-40 rounded-lg border border-[#F3C6DE] px-2 py-1" maxLength={40} placeholder={hi ? 'रसिका' : 'Rasika'} defaultValue={s.userName || ''}
+              onBlur={(e) => { const v = cleanName(e.target.value); e.target.value = v; if (v !== (s.userName || '')) { setSettings((x) => ({ ...x, userName: v })); nameChanged(); } }} /></label>
+          <div className="flex gap-2 py-1">{(['f', 'm'] as const).map((g) => (
+            <Chip key={g} on={(s.userGender || 'f') === g} onClick={() => { if ((s.userGender || 'f') !== g) { setSettings((x) => ({ ...x, userGender: g })); nameChanged(); } }}>{g === 'f' ? (hi ? 'स्त्री' : 'Woman') : (hi ? 'पुरुष' : 'Man')}</Chip>))}</div>
+          <p className="text-xs text-[#7A5A6E]">{hi ? 'खाली छोड़ो तो "रसिका"। नाम हिन्दी या अंग्रेज़ी में लिख सकते हो।' : 'Leave empty for "Rasika". You can type it in Hindi or English letters.'}</p>
         </Card>
 
         <Card title={hi ? 'तुम्हारी बात' : 'Your speaking'}>
@@ -104,9 +116,42 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <button className="text-[#D9127F] underline" onClick={() => setMore(!more)}>{more ? (hi ? 'कम दिखाओ' : 'Show fewer') : (hi ? 'सबकी आवाज़ें' : 'All voices')}</button>
         </Card>
 
+        <Card title={hi ? 'सम्पर्क करें' : 'Contact us'}>
+          <a className="font-bold text-[#D9127F] break-all select-all" href={`mailto:${CONTACT}?subject=${encodeURIComponent('Śrī Rādhe app')}`}>{CONTACT}</a>
+          <p className="text-xs text-[#7A5A6E] mt-1">{hi ? 'प्रश्न, सुझाव या त्रुटि बताने के लिए ईमेल करें।' : 'Email us with questions, suggestions or mistakes you find.'}</p>
+        </Card>
+
         <button className="w-full rounded-xl border border-[#D9127F] text-[#D9127F] py-3 mt-2" onClick={() => { sleepNow(); supabase.auth.signOut().catch((e) => console.warn('sign out failed', e?.message)); }}>{hi ? 'साइन आउट' : 'Sign out'}</button>
       </div>
     </div>
+  );
+}
+const CONTACT = 'brajeshwariuniversity@gmail.com';
+// same UPI details and QR as the BBDYS and Harināmāmṛta apps
+const UPI = { id: '8923508924@axisbank', name: 'SRI RADHE' };
+function Donate({ hi }: { hi: boolean }) {
+  const [note, setNote] = useState('');
+  const link = `upi://pay?pa=${encodeURIComponent(UPI.id)}&pn=${encodeURIComponent(UPI.name)}&cu=INR&tn=${encodeURIComponent('Donation')}`;
+  async function copy() {
+    try { await navigator.clipboard.writeText(UPI.id); setNote(hi ? 'UPI ID कॉपी हो गई।' : 'UPI ID copied.'); }
+    catch (e: any) { console.warn('copy failed', e?.message); setNote(hi ? 'कॉपी नहीं हुई — UPI ID को चुनकर स्वयं कॉपी करें।' : 'Could not copy — select the UPI ID and copy it yourself.'); }
+  }
+  return (
+    <Card title={hi ? 'दान' : 'Donate'}>
+      <p className="text-sm text-[#7A5A6E] mb-2">{hi ? 'आपका दान इस ऐप के कार्य में सहायक होता है। दान स्वैच्छिक है।' : 'Your donation supports the work of this app. Donations are voluntary.'}</p>
+      <p className="text-xs text-[#7A5A6E]">{hi ? 'UPI आईडी' : 'UPI ID'}</p>
+      <div className="flex items-center gap-2 flex-wrap">
+        <b className="text-xl select-all">{UPI.id}</b>
+        <button className="rounded-full px-3 py-1 border border-[#D9127F] text-[#D9127F] text-sm font-semibold" onClick={copy}>{hi ? 'कॉपी' : 'Copy'}</button>
+      </div>
+      <p className="text-sm text-[#7A5A6E] mb-2">{hi ? 'नाम' : 'Name'}: {UPI.name}</p>
+      {PHONE
+        ? <a href={link} className="block text-center rounded-xl bg-[#D9127F] text-white font-semibold py-2 mb-2">{hi ? 'UPI ऐप से भुगतान करें' : 'Pay with a UPI app'}</a>
+        : <p className="text-sm mb-2">{hi ? 'अपने फ़ोन के UPI ऐप से नीचे का QR कोड स्कैन करें।' : 'Scan the QR code below with the UPI app on your phone.'}</p>}
+      {!!note && <p className="text-sm text-[#D9127F] mb-2">{note}</p>}
+      <img src="./img/upi-qr.jpg" alt="UPI QR" className="w-full max-w-xs mx-auto rounded-xl bg-white" />
+      <p className="text-xs text-[#7A5A6E] mt-2">{hi ? 'यदि UPI ऐप "bank limit" जैसी त्रुटि दिखाए, तो अपना UPI ऐप स्वयं खोलें और ऊपर दी गई UPI ID पर भुगतान करें।' : 'If the UPI app shows a "bank limit" error, open your UPI app yourself and pay to the UPI ID above.'}</p>
+    </Card>
   );
 }
 const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (

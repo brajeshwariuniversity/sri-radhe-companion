@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase, configured } from './supabase';
-import { useSettings, setSettings } from './store';
+import { useSettings, setSettings, myName } from './store';
 import { Companion } from './Companion';
 
 export function App() {
@@ -39,7 +39,7 @@ function SignIn() {
       <form onSubmit={go} className="w-full max-w-sm bg-white rounded-3xl p-6 shadow-sm">
         <img src="./img/logo.jpg" alt="" className="w-36 h-36 rounded-full object-cover mx-auto border-4 border-[#B8860B]" />
         <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{hi ? 'श्री राधे' : 'Śrī Rādhe'}</h1>
-        <p className="text-[#7A5A6E] mb-2">{hi ? 'रसिका, भीतर आओ' : 'Come in, Rasika'}</p>
+        <p className="text-[#7A5A6E] mb-2">{hi ? `${myName(true)}, भीतर आओ` : `Come in, ${myName(false)}`}</p>
         <div className="flex justify-center gap-2 mb-4">{(['en', 'hi'] as const).map((l) => <button type="button" key={l} onClick={() => setSettings((x) => ({ ...x, lang: l }))} className={`rounded-full px-3 py-0.5 text-sm font-semibold border border-[#D9127F] ${lang === l ? 'bg-[#D9127F] text-white' : 'text-[#D9127F]'}`}>{l === 'en' ? 'English' : 'हिन्दी'}</button>)}</div>
         <input className="w-full rounded-xl border border-[#F3C6DE] px-4 py-3 mb-3" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
         <div className="flex gap-2 mb-3">

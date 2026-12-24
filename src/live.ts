@@ -23,6 +23,7 @@ const set = (p: Partial<typeof ui>) => { Object.assign(ui, p); emit(); };
 const IDLE_MS = 4 * 60 * 1000;      // quiet this long → she "sleeps" (connection closed to save credit)
 let session: any = null;
 let handle: string | undefined;     // lets a dropped connection resume the same conversation
+let handleLang = '';                // the language that conversation was in; a resumed English talk would stay English
 let closing = false;
 let suspended = false;              // the app is closed or hidden: nobody speaks or connects
 let lastActivity = Date.now();
@@ -97,7 +98,7 @@ async function dial(): Promise<boolean> {
   let mine: any = null;
   try {
     mine = await openLive({
-      voice: voiceOf('radhe'), instruction, tools: TOOLS, transcribe: true, handle,
+      voice: voiceOf('radhe'), instruction, tools: TOOLS, transcribe: true, handle: handleLang === getSettings().lang ? handle : undefined,
       onMessage: (m) => { if (mine && mine === session) onMsg(m); },
       onClose: (e) => { console.warn('live closed', e?.code, e?.reason); if (mine && mine === session) dropped(); },
     });
@@ -130,7 +131,7 @@ function onMsg(m: any) {
   if (sc?.outputTranscription?.text && ui.state === 'live') { touch(); addTalk('her', sc.outputTranscription.text); }
   if (sc?.turnComplete) { touch(); saveRecent(); turnDone = true; }
   if (m.toolCall?.functionCalls) tools(m.toolCall.functionCalls);
-  if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) handle = m.sessionResumptionUpdate.newHandle;
+  if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) { handle = m.sessionResumptionUpdate.newHandle; handleLang = getSettings().lang; }
   if (m.goAway) console.info('live: server will close soon, resuming');
 }
 
@@ -176,6 +177,7 @@ async function tools(calls: any[]) {
       }
       else result = { ok: false, error: 'unknown tool' };
     } catch (e: any) { console.warn('tool failed', c.name, e?.message); result = { ok: false, error: e?.message }; }
+    result = { ...result, language: getSettings().lang === 'hi' ? 'If you say anything now, say it ONLY in Hindi — हिन्दी में ही बोलो। No English.' : 'If you say anything now, say it ONLY in English. No Hindi.' };
     responses.push({ id: c.id, name: c.name, response: { result } });
   }
   try { session?.sendToolResponse({ functionResponses: responses }); } catch (e: any) { console.warn('tool response failed', e?.message); }
@@ -324,9 +326,14 @@ export function pauseAll() {
 }
 export function resumeAll() { suspended = false; }
 // the language changed: everyone reconnects speaking the new language, and she greets you in it
+export function nameChanged() {
+  if (ui.state === 'pastime' || ui.state === 'char') { handle = undefined; closeReaders(); return; } // takes effect after this reading or talk
+  endTalk(); closeReaders(); sleepNow(); handle = undefined;
+  if (!suspended && ui.state !== 'off') setTimeout(() => wake(`[EVENT: Rasika has changed the name she wants to be called. Call ${getSettings().userGender === 'm' ? 'him' : 'her'} by the new name now, in one loving sentence.]`), 300);
+}
 export function languageChanged() {
   if (ui.state === 'pastime') stopPastime();
-  endTalk(); closeReaders(); sleepNow();
+  endTalk(); closeReaders(); sleepNow(); handle = undefined; // start a fresh conversation in the new language
   set({ char: '' });
   if (!suspended && ui.state !== 'off') setTimeout(() => wake('[EVENT: Rasika just changed the app language. Greet her in one loving sentence in the new language.]'), 300);
 }

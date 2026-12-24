@@ -7,7 +7,7 @@ import { Book } from './Book';
 import { isBookKey, bookOf } from './library';
 import { startScheduler } from './scheduler';
 import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './audio';
-import { useSettings, setSettings, isElectron, kv } from './store';
+import { useSettings, setSettings, isElectron, kv, myName } from './store';
 import { kalaAt } from './kala';
 import { SettingsPanel } from './SettingsPanel';
 import { PastimeStage, RadheStage } from './Stage';
@@ -108,12 +108,11 @@ export function Companion() {
     : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') + (ui.error.length > 15 ? ` (${ui.error.slice(16)})` : '')
     : ui.error;
   const lastHer = [...ui.talk].reverse().find((m) => m.who === 'her')?.text || '';
-  const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch((e) => console.warn('fullscreen failed', e?.message));
 
   const tapCover = needTap && !started && (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60 text-white text-center p-6">
       <img src="./img/logo.jpg" className="w-32 h-32 rounded-full border-4 border-[#B8860B] mb-4" />
-      <div className="text-2xl font-bold">{hi ? 'राधे राधे, रसिका!' : 'Rādhe Rādhe, Rasika!'}</div>
+      <div className="text-2xl font-bold">{hi ? `राधे राधे, ${myName(true)}!` : `Rādhe Rādhe, ${myName(false)}!`}</div>
       <div className="mt-2 text-lg">{hi ? 'कहीं भी छुओ — श्री राधे बोलेंगी' : 'Touch anywhere — Śrī Rādhe will speak'}</div>
     </div>
   );
@@ -135,37 +134,43 @@ export function Companion() {
           <div className="flex flex-wrap gap-2 justify-center">{g.who.map((w) => <Btn key={w} on={ui.char === w} onClick={() => { setPeople(false); talkTo(w); }}>{nameOf(w, hi)}</Btn>)}</div>
         </div>))}</div>}
       {started && ui.state === 'live' && <Btn onClick={sleepNow}>{hi ? 'आराम करने दो' : 'Let her rest'}</Btn>}
-      <Btn onClick={() => show(view === 'goloka' ? 'talk' : 'goloka')}>{view === 'goloka' ? (hi ? 'बातें' : 'Talk') : (hi ? 'गोलोक दृश्य' : 'Goloka view')}</Btn>
-      {view === 'goloka' && <Btn onClick={full}>⛶</Btn>}
+      {view !== 'goloka' && <Btn onClick={() => show('goloka')}>{hi ? 'गोलोक दृश्य' : 'Goloka view'}</Btn>}
     </>
   );
 
+  const caption = ui.state === 'pastime' && ui.line && isBookKey(ui.period)
+    ? `${hi ? bookOf(ui.period)?.title_hi : bookOf(ui.period)?.title} · ${ui.line.ch} — ${(ui.line.line.k === 'verse' && ui.line.line.d) || (hi && ui.line.line.h) || ui.line.line.t}`.slice(0, 600)
+    : ui.state === 'live' || ui.state === 'char' ? lastHer : '';
   if (view === 'goloka') return (
     <div className="relative h-full w-full bg-black text-white select-none">
       {tapCover}
       {ui.state === 'pastime' && ui.line
         ? (isBookKey(ui.period)
-          ? <RadheStage period={k.k} words={`${hi ? bookOf(ui.period)?.title_hi : bookOf(ui.period)?.title} · ${ui.line.ch} — ${(ui.line.line.k === 'verse' && ui.line.line.d) || (hi && ui.line.line.h) || ui.line.line.t}`.slice(0, 400)} awake />
+          ? <RadheStage period={k.k} words="" awake />
           : <PastimeStage item={ui.line} period={ui.period} hi={hi} />)
         : ui.state === 'char'
           ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(./img/k_${k.k}.jpg)` }}>
               <div className="absolute inset-0 bg-black/30" />
               <img src={face} className="absolute left-3 top-12 md:left-5 md:top-14 w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-4 border-[#FFE7A8] shadow-xl" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
-              <p className="absolute inset-x-0 top-[50%] md:top-[54%] text-center text-2xl font-bold text-[#FFD1E8] drop-shadow px-6">{lastHer}</p>
             </div>
-          : <RadheStage period={k.k} words={ui.state === 'live' ? lastHer : ''} awake={ui.state === 'live'} />}
+          : <RadheStage period={k.k} words="" awake={ui.state === 'live'} />}
       <header className="absolute top-0 inset-x-0 flex items-center justify-between px-4 pt-3 z-10">
         <span className="text-[#FFE7A8] font-semibold drop-shadow">{hi ? k.hi : k.en}</span>
         <span className="flex items-center">{langBtns(true)}<button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
-      {ui.state !== 'pastime' && (
-        <div className="absolute inset-x-0 top-[62%] md:top-[66%] text-center z-10" onClick={() => (started ? wake() : begin())}>
-          <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</p>
-          <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>{micOff && <button onClick={async (e) => { e.stopPropagation(); const r = await restartMic(); setMicMsg(r || ''); }} className="mt-2 rounded-full px-4 py-2 bg-[#D9127F] text-white font-semibold">🎙 {hi ? 'माइक चालू करो' : 'Turn microphone on'}</button>}{(micOff || !!micMsg) && PHONE && <p className="text-[11px] opacity-70">{micStatus()} {micMsg}</p>}
-          {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
-        </div>
-      )}
-      <footer className="absolute bottom-0 inset-x-0 flex flex-wrap gap-2 justify-center px-4 pb-4 z-10">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</footer>
+      <footer className="absolute bottom-0 inset-x-0 flex flex-col items-center gap-2 px-3 pb-4 z-10">
+        {ui.state !== 'pastime' && (
+          <div className="text-center" onClick={() => (started ? wake() : begin())}>
+            <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</p>
+            <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>{micOff && <button onClick={async (e) => { e.stopPropagation(); const r = await restartMic(); setMicMsg(r || ''); }} className="mt-2 rounded-full px-4 py-2 bg-[#D9127F] text-white font-semibold">🎙 {hi ? 'माइक चालू करो' : 'Turn microphone on'}</button>}{(micOff || !!micMsg) && PHONE && <p className="text-[11px] opacity-70">{micStatus()} {micMsg}</p>}
+            {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
+          </div>
+        )}
+        {/* her words (or the book line) sit above the buttons, never behind them */}
+        {!!caption && <div className="w-full md:w-[72%] rounded-2xl bg-black/55 px-5 py-3 text-white text-lg leading-relaxed max-h-36 overflow-y-auto">{caption}</div>}
+        <div className="flex flex-wrap gap-2 justify-center">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</div>
+        <p className="text-center text-[11px] leading-tight text-[#FFF3DA]/80 drop-shadow">{hi ? 'रचयिता' : 'Designed by'}: <b>Bhakti Rasika Janārdan Swami</b> (Founder - BGIU), Radhakund</p>
+      </footer>
       {panel && <SettingsPanel onClose={() => setPanel(false)} />}
       {book && <Book hi={hi} onClose={() => setBook(false)} />}
     </div>
