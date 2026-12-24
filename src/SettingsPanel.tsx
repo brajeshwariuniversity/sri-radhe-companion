@@ -1,28 +1,35 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useSettings, setSettings } from './store';
 import { supabase, fn } from './supabase';
-import { CAST, TONES_F, TONES_M, gender, voiceOf } from './voices';
-import { playClip } from './audio';
+import { CAST, VOICES_F, VOICES_M, gender, voiceOf } from './voices';
+import { playClip, stopClip, flushVoice } from './audio';
+import { BOOKS } from './library';
 import { sleepNow, languageChanged } from './live';
 import { toMin } from './kala';
 
-const MAIN = ['radhe', 'vrinda', 'lalita', 'visakha', 'rupa', 'tulasi', 'citra', 'campakalata', 'tungavidya', 'indulekha', 'rangadevi', 'sudevi', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
+const MAIN = ['radhe', 'vrinda', 'lalita', 'visakha', 'citra', 'indulekha', 'campakalata', 'rangadevi', 'tungavidya', 'sudevi', 'rupa', 'rati', 'tulasi', 'dhanistha', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
 
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
   const hi = s.lang === 'hi';
   const [msg, setMsg] = useState('');
   const [more, setMore] = useState(false);
+  const [open, setOpen] = useState(''); // whose full voice list is open
+  const [other, setOther] = useState(false); // also show the other group of voices
 
+  const testSeq = useRef(0); // only the newest sample plays; older ones still loading are dropped
   async function test(who: string) {
+    const my = ++testSeq.current;
+    stopClip(); flushVoice(); // silence whatever is playing first
     const { data, error } = await fn<{ audio: string }>('speak', { text: hi ? 'राधे राधे, रसिका! <laugh> मैं कब से तुम्हारी राह देख रही थी… कहाँ थी तू?' : 'Rādhe Rādhe, Rasika! <laugh> I was waiting for you… where were you?', voice: voiceOf(who), lang: hi ? 'hi' : 'en', mood: 'playful and loving, smiling' });
+    if (my !== testSeq.current) return;
     if (error || !data?.audio) return setMsg(error || 'voice failed');
     playClip(data.audio);
   }
   function pick(who: string, v: string) {
     setSettings((x) => ({ ...x, voices: { ...x.voices, [who]: v } }));
     if (who === 'radhe') sleepNow(); // her live voice changes on the next wake
-    setTimeout(() => test(who), 30);
+    test(who);
   }
   const time = (label: string, val: string, put: (v: string) => void) => (
     <label className="flex items-center justify-between gap-3 py-1">
@@ -38,7 +45,9 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         onBlur={(e) => { const v = Number(e.target.value); if (!(v >= min && v <= max)) { e.target.value = String(val); setMsg(`${min}–${max}`); } else put(v); }} />
     </label>
   );
-  const who = more ? MAIN : MAIN.slice(0, 6);
+  // the people of the added books can also be given voices
+  const extra = [...new Set(BOOKS.flatMap((b) => [b.narrator, ...Object.keys(b.data.cast || {})]))].filter((w) => !MAIN.includes(w));
+  const who = more ? [...MAIN, ...extra] : MAIN.slice(0, 6);
 
   return (
     <div className="fixed inset-0 bg-black/30 flex justify-end z-10" onClick={onClose}>
@@ -84,8 +93,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             <div key={w} className="mb-3">
               <p className="font-semibold">{CAST[w]?.[hi ? 'hi' : 'en'] || w} <span className="text-xs text-[#7A5A6E]">({voiceOf(w)})</span></p>
               <div className="flex flex-wrap gap-2 mt-1">
-                {(gender(w) === 'm' ? TONES_M : TONES_F).map(([h, e, v]) => <Chip key={v} on={voiceOf(w) === v} onClick={() => pick(w, v)}>{hi ? h : e}</Chip>)}
+                {(gender(w) === 'm' ? VOICES_M : VOICES_F).slice(0, open === w ? 99 : 5).map(([v, e, h]) => <Chip key={v} on={voiceOf(w) === v} onClick={() => pick(w, v)}>{hi ? h : e}{open === w ? ` · ${v}` : ''}</Chip>)}
+                {open === w && other && (gender(w) === 'm' ? VOICES_F : VOICES_M).map(([v, e, h]) => <Chip key={v} on={voiceOf(w) === v} onClick={() => pick(w, v)}>{hi ? h : e} · {v}</Chip>)}
                 <Chip onClick={() => test(w)}>▶</Chip>
+                <Chip onClick={() => { setOpen(open === w ? '' : w); setOther(false); }}>{open === w ? (hi ? '▲ कम' : '▲ Fewer') : (hi ? '▼ और आवाज़ें' : '▼ More voices')}</Chip>
+                {open === w && <Chip on={other} onClick={() => setOther(!other)}>{gender(w) === 'm' ? (hi ? '+ स्त्री आवाज़ें' : '+ Female voices') : (hi ? '+ पुरुष आवाज़ें' : '+ Male voices')}</Chip>}
               </div>
             </div>
           ))}

@@ -7,15 +7,21 @@ import { kalaOf, progress, type KalaKey } from './kala';
 import { voiceOf, nameOf } from './voices';
 import { playClip, stopClip } from './audio';
 import { readLive, warmReader, stopReading } from './castlive';
+import { bookOf } from './library';
 
 export type Line = { who: string; k?: string; t: string; h?: string; d?: string; v?: string };
 type Scene = { ch: number; title: string; lines: Line[] };
 export type Item = { ch: number; title: string; i: number; line: Line };
 const LILA = lila as unknown as Record<string, Scene[]>;
 
-export function items(k: KalaKey): Item[] {
+// k: a period of the day (Govinda-līlāmṛta) or 'book:<id>' for another book
+export function items(k: KalaKey | string): Item[] {
+  const b = bookOf(k);
+  const hi = getSettings().lang === 'hi';
+  if (b) return b.data.chapters.flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: (hi && s.title_hi) || s.title, i, line })));
   return (LILA[k] || []).flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: s.title, i, line })));
 }
+export const chaptersOf = (k: string) => [...new Set(items(k).map((x) => x.ch))];
 const NARR = new Set(['vrinda', 'narrator', 'unnamed', 'note']);
 const kind = (l: Line) => l.k || (l.who === 'note' ? 'note' : 'nar');
 // where the pastime "is" right now: same share of the lines as of the period's time, moved back to a narration start
@@ -24,7 +30,7 @@ export function indexNow(k: KalaKey, list: Item[]) {
   while (i > 0 && !(kind(list[i].line) === 'nar' && kind(list[i - 1].line) !== 'nar')) i--;
   return i;
 }
-export const savedPos = (k: KalaKey) => kv.get<number>('pos:' + k, 0);
+export const savedPos = (k: KalaKey | string) => kv.get<number>('pos:' + k, 0);
 
 function textOf(l: Line, hi: boolean) {
   if (kind(l) === 'verse' && l.d) return { text: l.d.replace(/\[[^\]]*\]/g, ''), lang: 'hi' };
@@ -32,7 +38,8 @@ function textOf(l: Line, hi: boolean) {
   return { text: l.t, lang: /[\u0900-\u097F]/.test(l.t) ? 'hi' : 'en' };
 }
 // Śrī Rādhe's one-line instruction before someone else speaks (the book's words follow unchanged)
-function cue(who: string, narr: boolean, hi: boolean) {
+function cue(who: string, narr: boolean, hi: boolean, book?: { title: string; title_hi: string; narrator: string }) {
+  if (narr && book) { const n = nameOf(book.narrator, hi); return hi ? `${n}, रसिका को ${book.title_hi} सुनाओ।` : `${n}, read ${book.title} to Rasika.`; }
   if (narr) return hi ? 'वृन्दा, रसिका को सुनाओ — अभी क्या हो रहा है।' : 'Vṛndā, tell Rasika what is happening now.';
   if (who === 'krsna') return hi ? 'रसिका, सुनो श्यामसुन्दर क्या कहते हैं।' : 'Rasika, listen to what Śyāmasundara says.';
   if (who.startsWith('n:') || who === 'unnamed' || who === 'sakhis' || who === 'sakhas') return hi ? 'सुनो रसिका।' : 'Listen, Rasika.';
@@ -51,8 +58,9 @@ async function tts(u: Utt): Promise<string | null> {
 }
 
 // plays up to `max` book lines from `start`; reports each line so the screen can show it
-export async function playSegment(k: KalaKey, start: number, onLine: (it: Item | null) => void, max = 40) {
+export async function playSegment(k: KalaKey | string, start: number, onLine: (it: Item | null) => void, max = 40) {
   const list = items(k);
+  const book = bookOf(k);
   const hi = getSettings().lang === 'hi';
   stopReq = false;
   const end = Math.min(list.length, start + max);
@@ -62,9 +70,9 @@ export async function playSegment(k: KalaKey, start: number, onLine: (it: Item |
     const l = list[n].line;
     if (kind(l) === 'note') continue; // footnotes are shown in the book view, not read aloud
     const narr = NARR.has(l.who) || kind(l) === 'nar' || kind(l) === 'verse';
-    const speaker = narr ? 'vrinda' : l.who;
+    const speaker = narr ? (book ? book.narrator : 'vrinda') : l.who;
     const key = narr ? '#narr' : l.who;
-    if (speaker !== 'radhe' && !cued.has(key)) { cued.add(key); utts.push({ text: cue(l.who, narr, hi), who: 'radhe', lang: hi ? 'hi' : 'en', item: n, mood: 'loving and gentle, softly inviting' }); }
+    if (speaker !== 'radhe' && !cued.has(key)) { cued.add(key); utts.push({ text: cue(l.who, narr, hi, book), who: 'radhe', lang: hi ? 'hi' : 'en', item: n, mood: 'loving and gentle, softly inviting' }); }
     const { text, lang } = textOf(l, hi);
     if (text.trim()) utts.push({ text, who: speaker, lang, item: n, mood: kind(l) === 'verse' ? 'reverent, melodious recitation' : narr ? 'heartfelt devotional storyteller, gently moved, never flat' : 'living the moment, speaking with the full feeling of these words' });
   }
@@ -97,13 +105,13 @@ export async function playSegment(k: KalaKey, start: number, onLine: (it: Item |
 }
 
 // the book around a line, for a character to answer from (no speculation beyond it)
-export function passage(k: KalaKey, at: number) {
+export function passage(k: KalaKey | string, at: number) {
   const list = items(k);
   if (!list.length) return '';
   const hi = getSettings().lang === 'hi';
   const i = Math.max(0, Math.min(list.length - 1, at));
   const from = Math.max(0, i - 30), to = Math.min(list.length, i + 12);
-  let out = `Chapter ${list[i].ch}: ${list[i].title}\n`;
+  let out = `${bookOf(k)?.title || 'Govinda-līlāmṛta'} — chapter ${list[i].ch}: ${list[i].title}\n`;
   for (let n = from; n < to && out.length < 12000; n++) { // bounds: keep the instruction small
     const l = list[n].line;
     if (kind(l) === 'note') continue;

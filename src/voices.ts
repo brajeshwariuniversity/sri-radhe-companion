@@ -11,6 +11,17 @@ const DEFAULTS: Record<string, string> = {
 };
 export const TONES_F: [string, string, string][] = [['गर्म', 'Warm', 'Sulafat'], ['कोमल', 'Soft', 'Achernar'], ['सौम्य', 'Gentle', 'Vindemiatrix'], ['युवा', 'Youthful', 'Leda'], ['मधुर', 'Smooth', 'Despina']];
 export const TONES_M: [string, string, string][] = [['गम्भीर', 'Firm', 'Orus'], ['चंचल', 'Upbeat', 'Puck'], ['कोमल', 'Soft', 'Achird'], ['मधुर', 'Smooth', 'Algieba'], ['युवा', 'Youthful', 'Zubenelgenubi']];
+// all 30 Gemini voices (Google's own one-word description), grouped as they usually sound
+export const VOICES_F: [string, string, string][] = [
+  ['Sulafat', 'Warm', 'गर्म'], ['Achernar', 'Soft', 'कोमल'], ['Vindemiatrix', 'Gentle', 'सौम्य'], ['Leda', 'Youthful', 'युवा'], ['Despina', 'Smooth', 'मधुर'],
+  ['Aoede', 'Breezy', 'हल्की'], ['Callirrhoe', 'Easy-going', 'सहज'], ['Autonoe', 'Bright', 'उजली'], ['Zephyr', 'Bright', 'चमकीली'], ['Kore', 'Firm', 'दृढ़'],
+  ['Erinome', 'Clear', 'स्पष्ट'], ['Laomedeia', 'Upbeat', 'उल्लसित'], ['Gacrux', 'Mature', 'प्रौढ़'], ['Pulcherrima', 'Forward', 'मुखर'],
+];
+export const VOICES_M: [string, string, string][] = [
+  ['Orus', 'Firm', 'गम्भीर'], ['Puck', 'Upbeat', 'चंचल'], ['Achird', 'Friendly', 'मित्रवत'], ['Algieba', 'Smooth', 'मधुर'], ['Zubenelgenubi', 'Casual', 'सहज'],
+  ['Charon', 'Informative', 'ज्ञानपूर्ण'], ['Fenrir', 'Excitable', 'उत्साही'], ['Enceladus', 'Breathy', 'साँसों वाली'], ['Iapetus', 'Clear', 'स्पष्ट'], ['Umbriel', 'Easy-going', 'आरामदेह'],
+  ['Algenib', 'Gravelly', 'खुरदरी'], ['Rasalgethi', 'Informative', 'बोधक'], ['Alnilam', 'Firm', 'ठोस'], ['Schedar', 'Even', 'सम'], ['Sadachbia', 'Lively', 'जीवन्त'], ['Sadaltager', 'Knowledgeable', 'विद्वान'],
+];
 export const gender = (who: string) => (CAST[who]?.g === 'm' ? 'm' : 'f');
 export function voiceOf(who: string) {
   return getSettings().voices[who] || DEFAULTS[who] || (gender(who) === 'm' ? 'Iapetus' : 'Aoede');

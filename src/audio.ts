@@ -106,9 +106,11 @@ let clip: AudioBufferSourceNode | null = null;
 let clipDone: (() => void) | null = null;
 export async function playClip(b64data: string): Promise<void> {
   const ctx = outCtx();
+  stopClip(); // only one clip at a time
   let buf: AudioBuffer;
   try { buf = await ctx.decodeAudioData(Uint8Array.from(atob(b64data), (c) => c.charCodeAt(0)).buffer); }
   catch (e: any) { console.warn('clip decode failed', e?.message); return; }
+  stopClip(); // another clip may have started while this one was decoding
   return new Promise((res) => {
     const src = ctx.createBufferSource(); src.buffer = buf; src.connect(analyser!);
     clip = src; clipDone = res;

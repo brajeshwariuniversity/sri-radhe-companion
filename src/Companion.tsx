@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended, languageChanged } from './live';
-import { TALKERS } from './castlive';
+import { TALK_GROUPS } from './castlive';
 import { nameOf } from './voices';
 import { portrait } from './art';
 import { Book } from './Book';
+import { isBookKey, bookOf } from './library';
 import { startScheduler } from './scheduler';
 import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './audio';
 import { useSettings, setSettings, isElectron, kv } from './store';
@@ -123,12 +124,16 @@ export function Companion() {
       {started && !stopped && <Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn>}
       {started && ui.state === 'pastime' && <Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn>}
       {started && ui.state === 'char' && <Btn on onClick={() => leaveCharacter('radhe')}>↩ {hi ? 'राधे के पास' : 'Back to Rādhe'}</Btn>}
-      {started && ui.state !== 'pastime' && ui.paused && <Btn on onClick={() => (ui.state === 'char' ? leaveCharacter('continue_reading') : runPastime(ui.period, 'continue'))}>▶ {hi ? 'लीला आगे सुनो' : 'Continue pastime'}</Btn>}
+      {started && ui.state !== 'pastime' && ui.paused && <Btn on onClick={() => (ui.state === 'char' ? leaveCharacter('continue_reading') : runPastime(ui.period, 'continue'))}>▶ {isBookKey(ui.period) ? (hi ? 'पाठ आगे सुनो' : 'Continue reading') : (hi ? 'लीला आगे सुनो' : 'Continue pastime')}</Btn>}
       {started && ui.state !== 'pastime' && ui.state !== 'char' && <Btn onClick={() => runPastime(k.k, 'now')}>{hi ? 'अभी की लीला' : 'Pastime now'}</Btn>}
       {started && <Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब से चुनो' : 'Choose from book'}</Btn>}
       {started && ui.state !== 'pastime' && <Btn onClick={() => setPeople(!people)}>👥 {hi ? 'किससे बात करें' : 'Talk to…'}</Btn>}
       {started && <Btn onClick={() => setMuted(!isMuted())}>{isMuted() ? (hi ? '🎙 माइक चालू' : '🎙 Unmute') : (hi ? '🔇 माइक बन्द' : '🔇 Mute')}</Btn>}
-      {started && people && <div className="basis-full flex flex-wrap gap-2 justify-center">{TALKERS.map((w) => <Btn key={w} on={ui.char === w} onClick={() => { setPeople(false); talkTo(w); }}>{nameOf(w, hi)}</Btn>)}</div>}
+      {started && people && <div className="basis-full flex flex-col gap-2 items-center">{TALK_GROUPS.map((g) => (
+        <div key={g.en} className="w-full max-w-2xl">
+          <p className="text-center text-sm font-bold text-[#B8860B] mb-1">{hi ? g.hi : g.en}</p>
+          <div className="flex flex-wrap gap-2 justify-center">{g.who.map((w) => <Btn key={w} on={ui.char === w} onClick={() => { setPeople(false); talkTo(w); }}>{nameOf(w, hi)}</Btn>)}</div>
+        </div>))}</div>}
       {started && ui.state === 'live' && <Btn onClick={sleepNow}>{hi ? 'आराम करने दो' : 'Let her rest'}</Btn>}
       <Btn onClick={() => show(view === 'goloka' ? 'talk' : 'goloka')}>{view === 'goloka' ? (hi ? 'बातें' : 'Talk') : (hi ? 'गोलोक दृश्य' : 'Goloka view')}</Btn>
       {view === 'goloka' && <Btn onClick={full}>⛶</Btn>}
@@ -139,7 +144,9 @@ export function Companion() {
     <div className="relative h-full w-full bg-black text-white select-none">
       {tapCover}
       {ui.state === 'pastime' && ui.line
-        ? <PastimeStage item={ui.line} period={ui.period} hi={hi} />
+        ? (isBookKey(ui.period)
+          ? <RadheStage period={k.k} words={`${hi ? bookOf(ui.period)?.title_hi : bookOf(ui.period)?.title} · ${ui.line.ch} — ${(ui.line.line.k === 'verse' && ui.line.line.d) || (hi && ui.line.line.h) || ui.line.line.t}`.slice(0, 400)} awake />
+          : <PastimeStage item={ui.line} period={ui.period} hi={hi} />)
         : ui.state === 'char'
           ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(./img/k_${k.k}.jpg)` }}>
               <div className="absolute inset-0 bg-black/30" />
@@ -172,11 +179,18 @@ export function Companion() {
         <span className="flex items-center">{langBtns(false)}<button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
       <main className="flex-1 flex flex-col items-center px-4">
-        <div ref={ring} onClick={() => (started ? wake() : begin())} className="mt-4 w-44 h-44 rounded-full overflow-hidden border-4 border-[#B8860B] cursor-pointer">
-          <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')} className="w-full h-full object-cover" />
+        {/* a small portrait at the side, so the picture of Rādhā and Kṛṣṇa behind stays uncovered */}
+        <div className="w-full max-w-xl mt-3 flex items-center gap-3 self-center">
+          <div ref={ring} onClick={() => (started ? wake() : begin())} className="shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-4 border-[#B8860B] cursor-pointer">
+            <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')} className="w-full h-full object-cover" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold text-[#D9127F] leading-tight">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</h1>
+            <p className="text-[#7A5A6E] text-sm">{statusText}</p>
+            {micOff && <button onClick={async (e) => { e.stopPropagation(); const r = await restartMic(); setMicMsg(r || ''); }} className="mt-1 rounded-full px-3 py-1 bg-[#D9127F] text-white text-sm font-semibold">🎙 {hi ? 'माइक चालू करो' : 'Turn microphone on'}</button>}
+            {(micOff || !!micMsg) && PHONE && <p className="text-[11px] opacity-70">{micStatus()} {micMsg}</p>}
+          </div>
         </div>
-        <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</h1>
-        <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>{micOff && <button onClick={async (e) => { e.stopPropagation(); const r = await restartMic(); setMicMsg(r || ''); }} className="mt-2 rounded-full px-4 py-2 bg-[#D9127F] text-white font-semibold">🎙 {hi ? 'माइक चालू करो' : 'Turn microphone on'}</button>}{(micOff || !!micMsg) && PHONE && <p className="text-[11px] opacity-70">{micStatus()} {micMsg}</p>}
         {!!err && <p className="text-[#D9127F] text-sm mt-2 text-center">{err}</p>}
         <div className="w-full max-w-xl mt-4 flex-1 overflow-y-auto space-y-2 pb-4">
           {ui.talk.slice(-14).map((m, i) => (
