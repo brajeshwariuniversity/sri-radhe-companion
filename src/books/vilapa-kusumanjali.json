@@ -1,0 +1,1527 @@
+{
+ "title": "Śrī Vilāpa-kusumāñjali",
+ "title_hi": "श्री विलाप-कुसुमाञ्जलि",
+ "author": "Śrīla Raghunātha Dāsa Gosvāmī (English translation by Advaita Dāsa, from the edition with Śrī Ananta Dāsa Bābājī’s commentary)",
+ "narrator": "raghunatha",
+ "cast": {
+  "raghunatha": {
+   "en": "Tulasī (Rati Mañjarī) — Śrīla Raghunātha Dāsa Gosvāmī",
+   "hi": "तुलसी (रति मञ्जरी) — श्रील रघुनाथ दास गोस्वामी",
+   "g": "f"
+  }
+ },
+ "chapters": [
+  {
+   "ch": 1,
+   "title": "Invocation: Rūpa Mañjarī, Rati Mañjarī and my gurus",
+   "title_hi": "मंगलाचरण: रूप मञ्जरी, रति मञ्जरी और मेरे गुरुजन",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "tvaṁ rūpa mañjari sakhi prathitā pure'smin / puṁsaḥ parasya vadanaṁ na hi paśyasīti / bimbādhare kṣatam anāgata bhartṛkāyā / yat te vyadhāyi kim u tac chuka puṅgavena (1)",
+     "v": "1",
+     "d": "त्वं रूप मञ्जरि सखि प्रथिता पुरेऽस्मिन् । पुंसः परस्य वदनं न हि पश्यसीति । बिम्बाधरे क्षतमनागत भर्तृकाया । यत्ते व्यधायि किमु तच्छुक पुङ्गवेन ॥१॥",
+     "h": "त्वं रूप मञ्जरि सखि प्रथिता पुरेऽस्मिन् । पुंसः परस्य वदनं न हि पश्यसीति । बिम्बाधरे क्षतमनागत भर्तृकाया । यत्ते व्यधायि किमु तच्छुक पुङ्गवेन ॥१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "My dear friend Rūpa Mañjari! In the township of Vraja you are well known for your chastity. You don't even look at the faces of other men! It is therefore surprising that your lips, that are as beautiful as red Bimba-fruits, have been bitten, although your husband is not at home. Has this maybe been done by the best of parrots? (1)",
+     "h": "मेरी प्यारी सखी रूप मञ्जरी! व्रज-नगरी में तुम अपने सतीत्व के लिए प्रसिद्ध हो। तुम तो दूसरे पुरुषों का मुख तक नहीं देखतीं! इसलिए यह आश्चर्य की बात है कि तुम्हारे पति के घर न होने पर भी लाल बिम्ब-फल जैसे सुन्दर तुम्हारे होंठ काटे गए हैं। क्या यह शायद तोतों में श्रेष्ठ किसी तोते ने किया है? (1)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sthalakamalini yuktaṁ garvitā kānane'smin / praṇayasi vara hāsyaṁ puṣpa gucchāc chalena / api nikhila latās tāḥ saurabhāktāḥ sa muñcan / mṛgayati tava mārgaṁ kṛṣṇa-bhṛṅgo yad adya (2)",
+     "v": "2",
+     "d": "स्थलकमलिनि युक्तं गर्विता काननेऽस्मिन् । प्रणयसि वर हास्यं पुष्प गुच्छाच्छलेन । अपि निखिल लतास्ताः सौरभाक्ताः स मुञ्चन् । मृगयति तव मार्गं कृष्ण भृङ्गो यदद्य ॥२॥",
+     "h": "स्थलकमलिनि युक्तं गर्विता काननेऽस्मिन् । प्रणयसि वर हास्यं पुष्प गुच्छाच्छलेन । अपि निखिल लतास्ताः सौरभाक्ताः स मुञ्चन् । मृगयति तव मार्गं कृष्ण भृङ्गो यदद्य ॥२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sthalakamalini (land-lotus)! It is fitting that you are laughing very proudly through your flower bunches, since, though all the flowers in the forest are anointed with fragrance, the blackbee Kṛṣṇa leaves them now to search for you only! (2)",
+     "h": "हे स्थलकमलिनी (थल-कमल)! यह उचित ही है कि तुम अपने फूलों के गुच्छों के बहाने बड़े गर्व से हँस रही हो, क्योंकि यद्यपि वन के सभी फूल सुगन्ध से भरे हैं, फिर भी कृष्ण-भ्रमर आज उन सबको छोड़कर केवल तुम्हें ही ढूँढ रहा है! (2)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "vrajendra vasati sthale vividha ballabī saṅkule / tvam eva rati mañjari pracura puṇya punjodayā / vilāsa-bhara vismṛta praṇayi mekhalā mārgaṇe / yad adya nija nāthayā vrajasi nāthitā kandaram (3)",
+     "v": "3",
+     "d": "व्रजेन्द्र वसति स्थले विविध बल्लबी सङ्कुले । त्वमेव रति मञ्जरि प्रचुर पुण्य पुन्जोदया । विलास भर विस्मृत प्रणयि मेखला मार्गणे । यदद्य निज नाथया व्रजसि नाथिता कन्दरम् ॥३॥",
+     "h": "व्रजेन्द्र वसति स्थले विविध बल्लबी सङ्कुले । त्वमेव रति मञ्जरि प्रचुर पुण्य पुन्जोदया । विलास भर विस्मृत प्रणयि मेखला मार्गणे । यदद्य निज नाथया व्रजसि नाथिता कन्दरम् ॥३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Rati Mañjari! You are the most fortunate cowherdgirl in the abode of the king of Vraja! When Your mistress (Śrī Rādhikā) forgets Her beloved sash of bells due to absorption in Her loveplay, She asks You to fetch it from the cave where She left it! (3)",
+     "h": "हे रति मञ्जरी! व्रजराज के निवास में तुम सबसे भाग्यशाली गोप-कन्या हो! जब तुम्हारी स्वामिनी (श्री राधिका) प्रेम-विलास में डूबकर अपनी प्यारी घुँघरुओं वाली करधनी भूल जाती हैं, तो वे तुम्हें ही उस गुफा से उसे लाने को कहती हैं जहाँ वे उसे छोड़ आई थीं! (3)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prabhur api yadunandano ya eṣa / priya yadunandana unnata prabhāvaḥ / svayam atula kṛpāmṛtābhiṣekaṁ / mama kṛtavāṁs tam ahaṁ guruṁ prapadye (4)",
+     "v": "4",
+     "d": "प्रभुरपि यदुनन्दनो य एष । प्रिय यदुनन्दन उन्नत प्रभावः । स्वयमतुल कृपामृताभिषेकं । मम कृतवांस्तमहं गुरुं प्रपद्ये ॥४॥",
+     "h": "प्रभुरपि यदुनन्दनो य एष । प्रिय यदुनन्दन उन्नत प्रभावः । स्वयमतुल कृपामृताभिषेकं । मम कृतवांस्तमहं गुरुं प्रपद्ये ॥४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "I take shelter of my teacher Yadunandana Ācārya, who is so powerful because he is so dear to Yadunandana Śrī Kṛṣṇa, and who personally showered me with the nectar of his matchless mercy. (4)",
+     "h": "मैं अपने गुरु यदुनन्दन आचार्य की शरण लेता हूँ, जो यदुनन्दन श्री कृष्ण के अत्यन्त प्रिय होने से इतने शक्तिशाली हैं, और जिन्होंने स्वयं मुझ पर अपनी अनुपम कृपा का अमृत बरसाया। (4)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yo māṁ dustara geha nirjala mahākūpād apāra klamāt / sadyaḥ sāndra dayāmbudhiḥ prakṛtitaḥ svairī kṛpā rajjubhiḥ / uddhṛtyātma saroja nindi caraṇa prāntaṁ prapadya svayaṁ / śrī dāmodara sāccakāra tam ahaṁ caitanya-candraṁ bhaje (5)",
+     "v": "5",
+     "d": "यो मां दुस्तर गेह निर्जल महाकूपादपार क्लमात् । सद्यः सान्द्र दयाम्बुधिः प्रकृतितः स्वैरी कृपा रज्जुभिः । उद्धृत्यात्म सरोज निन्दि चरण प्रान्तं प्रपद्य स्वयं । श्री दामोदर साच्चकार तमहं चैतन्य चन्द्रं भजे ॥५॥",
+     "h": "यो मां दुस्तर गेह निर्जल महाकूपादपार क्लमात् । सद्यः सान्द्र दयाम्बुधिः प्रकृतितः स्वैरी कृपा रज्जुभिः । उद्धृत्यात्म सरोज निन्दि चरण प्रान्तं प्रपद्य स्वयं । श्री दामोदर साच्चकार तमहं चैतन्य चन्द्रं भजे ॥५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "I worship the moonlike Lord Caitanya, who, with the ropes of His mercy, suddenly pulled me out of the deep waterless well of household life, which is so difficult to come out of, and is full of limitless suffering, gave me shelter at the tips of His feet, that defeat the beauty of lotus flowers, and entrusted me into the care of Śrī Svarūpa Dāmodara. (5)",
+     "h": "मैं चन्द्रमा जैसे श्री चैतन्य महाप्रभु का भजन करता हूँ, जिन्होंने अपनी कृपा की रस्सियों से मुझे गृहस्थ-जीवन के उस गहरे सूखे कुएँ से अचानक खींच निकाला, जिससे निकलना इतना कठिन है और जो असीम दुःखों से भरा है; जिन्होंने कमलों की शोभा को हराने वाले अपने चरणों के अग्रभाग में मुझे आश्रय दिया, और मुझे श्री स्वरूप दामोदर की देखरेख में सौंप दिया। (5)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "vairāgya yug bhakti-rasaṁ prayatnair / apāyayan mām anabhīpsum andham / kṛpāmbudhir yaḥ para duḥkha duḥkhī / sanātanaṁ taṁ prabhum āśrayāmi (6)",
+     "v": "6",
+     "d": "वैराग्य युग्भक्ति रसं प्रयत्नैर् । अपाययन्मामनभीप्सुमन्धम् । कृपाम्बुधिर्यः पर दुःख दुःखी । सनातनं तं प्रभुमाश्रयामि ॥६॥",
+     "h": "वैराग्य युग्भक्ति रसं प्रयत्नैर् । अपाययन्मामनभीप्सुमन्धम् । कृपाम्बुधिर्यः पर दुःख दुःखी । सनातनं तं प्रभुमाश्रयामि ॥६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "I take shelter of my lord Sanātana Gosvāmī, who was an ocean of compassion and who always felt sorry for the suffering of others. Although I was unwilling and blinded by ignorance, he diligently made me drink the nectar of devotion laced with renunciation. (6)",
+     "h": "मैं अपने प्रभु सनातन गोस्वामी की शरण लेता हूँ, जो करुणा के सागर थे और सदा दूसरों के दुःख से दुःखी रहते थे। यद्यपि मैं अनिच्छुक और अज्ञान से अन्धा था, फिर भी उन्होंने लगन से मुझे वैराग्य से युक्त भक्ति का अमृत पिलाया। (6)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "aty utkaṭena nitarāṁ virahānalena / dandahyamāna-hṛdayā kila kāpi dāsī / hā svāmini kṣaṇam iha praṇayena gāḍham / ākrandanena vidhura vilapāmi padyaiḥ (7)",
+     "v": "7",
+     "d": "अत्युत्कटेन नितरां विरहानलेन । दन्दह्यमान हृदया किल कापि दासी । हा स्वामिनि क्षणमिह प्रणयेन गाढम् । आक्रन्दनेन विधुर विलपामि पद्यैः ॥७॥",
+     "h": "अत्युत्कटेन नितरां विरहानलेन । दन्दह्यमान हृदया किल कापि दासी । हा स्वामिनि क्षणमिह प्रणयेन गाढम् । आक्रन्दनेन विधुर विलपामि पद्यैः ॥७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Svāmini (my mistress Rādhe)! The heart of this maidservant constantly burns in a great fire of separation from You. Being thus afflicted, and crying with great love, I lament in the following verses! (7)",
+     "h": "हे स्वामिनी (मेरी स्वामिनी राधे)! इस दासी का हृदय आपके विरह की महान् अग्नि में निरन्तर जलता रहता है। इस प्रकार पीड़ित होकर, और बड़े प्रेम से रोते हुए, मैं आगे के श्लोकों में विलाप करती हूँ! (7)"
+    }
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Prayers for Her mercy",
+   "title_hi": "स्वामिनी की कृपा के लिए प्रार्थना",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "devi duḥkha kula sāgarodare / dūyamānam ati durgataṁ janam / tvaṁ kṛpā prabala naukayādbhutaṁ / prāpaya sva pada-paṅkajālayam (8)",
+     "v": "8",
+     "d": "देवि दुःख कुल सागरोदरे । दूयमानमति दुर्गतं जनम् । त्वं कृपा प्रबल नौकयाद्भुतं । प्रापय स्व पद पङ्कजालयम् ॥८॥",
+     "h": "देवि दुःख कुल सागरोदरे । दूयमानमति दुर्गतं जनम् । त्वं कृपा प्रबल नौकयाद्भुतं । प्रापय स्व पद पङ्कजालयम् ॥८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O goddess! I'm helpless and afflicted in the middle of an ocean of sorrow! Please take me to the wonderful abode of Your lotus feet in the powerful boat of Your mercy! (8)",
+     "h": "हे देवी! मैं असहाय हूँ और दुःख के सागर के बीच पीड़ित हूँ! कृपा करके अपनी कृपा की शक्तिशाली नाव में बिठाकर मुझे अपने चरण-कमलों के अद्भुत धाम में ले चलिए! (8)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "tvad alokana kālāhi daṁśair eva mṛtaṁ janam / tvat pādābja milal lākṣā bheṣajair devi jīvaya (9)",
+     "v": "9",
+     "d": "त्वदलोकन कालाहि दंशैरेव मृतं जनम् । त्वत्पादाब्ज मिलल्लाक्षा भेषजैर्देवि जीवय ॥९॥",
+     "h": "त्वदलोकन कालाहि दंशैरेव मृतं जनम् । त्वत्पादाब्ज मिलल्लाक्षा भेषजैर्देवि जीवय ॥९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Goddess! This person has died from the bites of the black snake of separation from You. Please revive me with the medicinal lac that anoints Your lotus feet! (9)",
+     "h": "हे देवी! यह जन आपके विरह रूपी काले साँप के डसने से मर गया है। कृपा करके अपने चरण-कमलों पर लगे महावर रूपी औषधि से मुझे फिर जीवित कर दीजिए! (9)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "devi te caraṇa-padma dāsikāṁ viprayoga-bhara dāva pāvakaiḥ / dahyamānatara kāya-vallarīṁ jīvaya kṣaṇa nirīkṣaṇāmṛtaiḥ (10)",
+     "v": "10",
+     "d": "देवि ते चरण पद्म दासिकां विप्रयोग भर दाव पावकैः । दह्यमानतर काय वल्लरीं जीवय क्षण निरीक्षणामृतैः ॥१०॥",
+     "h": "देवि ते चरण पद्म दासिकां विप्रयोग भर दाव पावकैः । दह्यमानतर काय वल्लरीं जीवय क्षण निरीक्षणामृतैः ॥१०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O goddess, I am a maidservant of Your lotus-like feet, whose vine- like body burns in the forestfire of separation from You. Please revive me at once with Your nectarean glances! (10)",
+     "h": "हे देवी, मैं आपके कमल जैसे चरणों की दासी हूँ, जिसकी लता जैसी देह आपके विरह के दावानल में जल रही है। कृपा करके अपनी अमृतमयी दृष्टि से मुझे तुरन्त जीवित कर दीजिए! (10)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "svapne'pi kiṁ sumukhi te caraṇāmbujāta / rājat parāga paṭavāsa vibhūṣaṇena / śobhāṁ param atitaram ahahottamāṅgaṁ / vibhrad bhaviṣyati kadā mama sārtha-nāma (11)",
+     "v": "11",
+     "d": "स्वप्नेऽपि किं सुमुखि ते चरणाम्बुजात । राजत्पराग पटवास विभूषणेन । शोभां परमतितरमहहोत्तमाङ्गं । विभ्रद्भविष्यति कदा मम सार्थ नाम ॥११॥",
+     "h": "स्वप्नेऽपि किं सुमुखि ते चरणाम्बुजात । राजत्पराग पटवास विभूषणेन । शोभां परमतितरमहहोत्तमाङ्गं । विभ्रद्भविष्यति कदा मम सार्थ नाम ॥११॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sumukhi (fair-faced girl)! When will I, even in a dream, be justified in calling my head the highest limb (uttamāṅga) of my body by beautifying it with the glistening fragrant pollen of Your lotus feet? (11)",
+     "h": "हे सुमुखी (सुन्दर मुख वाली)! कब मैं, स्वप्न में ही सही, आपके चरण-कमलों के चमकते सुगन्धित पराग से अपने सिर को सजाकर उसे अपने शरीर का उत्तमांग (सबसे श्रेष्ठ अंग) कहलाने योग्य बना सकूँगी? (11)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "amṛtābdhi rasa prāyais tava nūpura śiñjitaiḥ / hā kadā mama kalyāṇi bādhiryam apaneṣyate (12)",
+     "v": "12",
+     "d": "अमृताब्धि रस प्रायैस्तव नूपुर शिञ्जितैः । हा कदा मम कल्याणि बाधिर्यमपनेष्यते ॥१२॥",
+     "h": "अमृताब्धि रस प्रायैस्तव नूपुर शिञ्जितैः । हा कदा मम कल्याणि बाधिर्यमपनेष्यते ॥१२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Kalyāṇi (auspicious or beautiful girl)! When will the jingling of Your anklebells, that is like an ocean of nectarean rasa, cure my deafness? (12)",
+     "h": "हे कल्याणी (मंगलमयी या सुन्दरी)! अमृतमय रस के सागर जैसी आपके नूपुरों की झनकार कब मेरा बहरापन दूर करेगी? (12)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "śaśakabhṛd abhisāre netra-bhṛṅgāñcalābhyāṁ / diśi vidiśi bhayenodghūrṇitābhyāṁ vanāni / kuvalayadala koṣāṇy eva klṛptāni yābhyāṁ / kim u kila kalanīyo devi tābhyāṁ jano'yam (13)",
+     "v": "13",
+     "d": "शशकभृदभिसारे नेत्र भृङ्गाञ्चलाभ्यां । दिशि विदिशि भयेनोद्घूर्णिताभ्यां वनानि । कुवलयदल कोषाण्येव क्लृप्तानि याभ्यां । किमु किल कलनीयो देवि ताभ्यां जनोऽयम् ॥१३॥",
+     "h": "शशकभृदभिसारे नेत्र भृङ्गाञ्चलाभ्यां । दिशि विदिशि भयेनोद्घूर्णिताभ्यां वनानि । कुवलयदल कोषाण्येव क्लृप्तानि याभ्यां । किमु किल कलनीयो देवि ताभ्यां जनोऽयम् ॥१३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O my Goddess! When You go out to meet Kṛṣṇa in the moonlit night Your eyes fearfully move in all directions, like bumblebees turning the whole forest into blue lotus petal-interiors. Is this person not to be seen by these eyes? (13)",
+     "h": "हे मेरी देवी! जब आप चाँदनी रात में कृष्ण से मिलने निकलती हैं, तो आपकी आँखें डर से चारों ओर घूमती हैं, भौंरों की तरह, जो पूरे वन को नीले कमल-दलों के भीतरी भाग जैसा बना देती हैं। क्या यह जन इन आँखों से देखे जाने योग्य नहीं है? (13)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yad avadhi mama kācin mañjarī rūpa pūrvā / vrajabhuvi bata netra dvandva dīptiṁ cakāra / tad avadhi tava vṛndāraṇya-rājñi prakāmaṁ / caraṇa kamala lākṣā saṁdidṛkṣā mamābhūt (14)",
+     "v": "14",
+     "d": "यदवधि मम काचिन्मञ्जरी रूप पूर्वा । व्रजभुवि बत नेत्र द्वन्द्व दीप्तिं चकार । तदवधि तव वृन्दारण्य राज्ञि प्रकामं । चरण कमल लाक्षा संदिदृक्षा ममाभूत् ॥१४॥",
+     "h": "यदवधि मम काचिन्मञ्जरी रूप पूर्वा । व्रजभुवि बत नेत्र द्वन्द्व दीप्तिं चकार । तदवधि तव वृन्दारण्य राज्ञि प्रकामं । चरण कमल लाक्षा संदिदृक्षा ममाभूत् ॥१४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Queen of Vṛndāvana! Ever since some mañjarī named Rūpa filled my eyes with light in Vrajabhūmi, I have strongly desired to see the red lac on Your lotus feet! (14)",
+     "h": "हे वृन्दावन की रानी! जब से रूप नाम की किसी मञ्जरी ने व्रजभूमि में मेरी आँखों को प्रकाश से भर दिया है, तब से मुझे आपके चरण-कमलों का लाल महावर देखने की तीव्र इच्छा है! (14)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yadā tava sarovaraṁ sarasa bhṛṅga saṅghollasat / saroruha kulojjvalaṁ madhura vāri sampūritam / sphuṭat sarasijākṣi he nayana-yugma sākṣād vabhau / tadaiva mama lālasājani tavaiva dāsye rase (15)",
+     "v": "15",
+     "d": "यदा तव सरोवरं सरस भृङ्ग सङ्घोल्लसत् । सरोरुह कुलोज्ज्वलं मधुर वारि सम्पूरितम् । स्फुटत्सरसिजाक्षि हे नयन युग्म साक्षाद्वभौ । तदैव मम लालसाजनि तवैव दास्ये रसे ॥१५॥",
+     "h": "यदा तव सरोवरं सरस भृङ्ग सङ्घोल्लसत् । सरोरुह कुलोज्ज्वलं मधुर वारि सम्पूरितम् । स्फुटत्सरसिजाक्षि हे नयन युग्म साक्षाद्वभौ । तदैव मम लालसाजनि तवैव दास्ये रसे ॥१५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O blooming lotus-eyed girl (Rādhe)! When my eyes directly saw Your pond (Rādhākuṇḍa), which is filled with sweet water and lotus flowers surrounded by blissfully humming bees, then I really got the desire to taste the nectar of Your service! (15)",
+     "h": "हे खिले कमल जैसे नयनों वाली (राधे)! जब मेरी आँखों ने आपके कुण्ड (राधाकुण्ड) को साक्षात् देखा, जो मीठे जल से और आनन्द से गुनगुनाते भौंरों से घिरे कमलों से भरा है, तब मुझे सचमुच आपकी सेवा का अमृत चखने की इच्छा जागी! (15)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "pādābjayos tava vinā vara dāsyam eva / nānyat kadāpi samaye kila devi yāce / sakhyāya te mama namo'stu namo'stu nityaṁ / dāsyāya te mama raso'stu raso'stu satyam (16)",
+     "v": "16",
+     "d": "पादाब्जयोस्तव विना वर दास्यमेव । नान्यत्कदापि समये किल देवि याचे । सख्याय ते मम नमोऽस्तु नमोऽस्तु नित्यं । दास्याय ते मम रसोऽस्तु रसोऽस्तु सत्यम् ॥१६॥",
+     "h": "पादाब्जयोस्तव विना वर दास्यमेव । नान्यत्कदापि समये किल देवि याचे । सख्याय ते मम नमोऽस्तु नमोऽस्तु नित्यं । दास्याय ते मम रसोऽस्तु रसोऽस्तु सत्यम् ॥१६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "\"O Goddess! I shall never pray to You for anything else but the excellent service of Your lotus feet! I offer my constant obeisances to the idea of becoming Your friend, but I really relish the idea of becoming Your maidservant! (16)",
+     "h": "\"हे देवी! मैं आपसे आपके चरण-कमलों की उत्तम सेवा के सिवा और कुछ भी कभी नहीं माँगूँगी! आपकी सखी बनने के विचार को मैं निरन्तर प्रणाम करती हूँ, पर मुझे वास्तव में आपकी दासी बनने का विचार ही रसमय लगता है!\" (16)"
+    }
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Morning services: bath, dress and ornaments",
+   "title_hi": "प्रातःकाल की सेवा: स्नान, वस्त्र और आभूषण",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ati sulalita lākṣāśliṣṭa saubhāgya mudrā / tatibhir adhika tuṣṭyā cihnatī kṛtya bāhū / nakha dalita haridrā garvagauri priyaṁ me / caraṇa-kamala sevāṁ hā kadā dāsyasi tvam (17)",
+     "v": "17",
+     "d": "अति सुललित लाक्षाश्लिष्ट सौभाग्य मुद्रा । ततिभिरधिक तुष्ट्या चिह्नती कृत्य बाहू । नख दलित हरिद्रा गर्वगौरि प्रियं मे । चरण कमल सेवां हा कदा दास्यसि त्वम् ॥१७॥",
+     "h": "अति सुललित लाक्षाश्लिष्ट सौभाग्य मुद्रा । ततिभिरधिक तुष्ट्या चिह्नती कृत्य बाहू । नख दलित हरिद्रा गर्वगौरि प्रियं मे । चरण कमल सेवां हा कदा दास्यसि त्वम् ॥१७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O You whose golden hue possesses the pride of the color of a turmeric-bulb scratched by a fingernail! When will You, having, out of great satisfaction, marked my arms with Your emblems of good fortune that are anointed with Your very lovely footlac, bestow the service of Your lotus feet on me? (17)",
+     "h": "हे नख से खुरची हुई हल्दी की गाँठ के रंग के गर्व वाली सुनहरी कान्ति वाली! कब आप अत्यन्त प्रसन्न होकर अपने अति सुन्दर चरण-महावर से रँगे अपने सौभाग्य-चिह्नों से मेरी भुजाओं को अंकित करके मुझे अपने चरण-कमलों की सेवा प्रदान करेंगी? (17)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "praṇālīṁ kīlālair bahubhir abhisaṇkṣālya madhurair / mudā saṁmārja svair vivṛta kacavṛndaiḥ priyatayā / kadā bāhyāgāraṁ vara parimalair dhūpa nivahaiḥ / vidhāsye te devi prati-dinam aho vāsitam ahaṁ (18)",
+     "v": "18",
+     "d": "प्रणालीं कीलालैर्बहुभिरभिसण्क्षाल्य मधुरैर् । मुदा संमार्ज स्वैर्विवृत कचवृन्दैः प्रियतया । कदा बाह्यागारं वर परिमलैर्धूप निवहैः । विधास्ये ते देवि प्रति दिनमहो वासितमहं ॥१८॥",
+     "h": "प्रणालीं कीलालैर्बहुभिरभिसण्क्षाल्य मधुरैर् । मुदा संमार्ज स्वैर्विवृत कचवृन्दैः प्रियतया । कदा बाह्यागारं वर परिमलैर्धूप निवहैः । विधास्ये ते देवि प्रति दिनमहो वासितमहं ॥१८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O my Goddess! When may I, after joyfully rinsing Your drain with sweetly scented water and lovingly sweeping it with my loosened hair, considering it very dear, daily make Your latrine fragrant with nice incenses? (18)",
+     "h": "हे मेरी देवी! कब मैं आनन्द से आपकी नाली को मीठी सुगन्ध वाले जल से धोकर, उसे अत्यन्त प्रिय मानते हुए अपने खुले केशों से प्रेमपूर्वक बुहारकर, प्रतिदिन उत्तम धूप से आपके शौचालय को सुगन्धित करूँगी? (18)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prātaḥ sudhāṁśu militāṁ mṛdam atra yatnād / āhṛtya vāsita payaś ca gṛhāntare ca / pādāmbuje tava kadā jaladhārayā te / prakṣālya bhāvini kacair iha mārjayāmi (19)",
+     "v": "19",
+     "d": "प्रातः सुधांशु मिलितां मृदमत्र यत्नाद् । आहृत्य वासित पयश्च गृहान्तरे च । पादाम्बुजे तव कदा जलधारया ते । प्रक्षाल्य भाविनि कचैरिह मार्जयामि ॥१९॥",
+     "h": "प्रातः सुधांशु मिलितां मृदमत्र यत्नाद् । आहृत्य वासित पयश्च गृहान्तरे च । पादाम्बुजे तव कदा जलधारया ते । प्रक्षाल्य भाविनि कचैरिह मार्जयामि ॥१९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Bhāvini (beautiful or emotional girl)! When can I diligently bring clay mixed with camphor along with scented water into Your room, wash Your lotuslike feet with a stream of this water in a place suitable for washing Your lotus feet, and dry them with my hair? (19)",
+     "h": "हे भाविनी (सुन्दर या भावमयी)! कब मैं लगन से कपूर मिली मिट्टी और सुगन्धित जल आपके कक्ष में लाकर, चरण धोने योग्य स्थान पर इस जल की धारा से आपके कमल जैसे चरण धोकर, उन्हें अपने केशों से पोंछ सकूँगी? (19)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prakṣālya pāda kamalaṁ kṛta danta kāṣṭhāṁ / snānārtham anya sadane bhavatīṁ niviṣṭām / abhyajya gandhitatarair iha tailapūraiḥ / prodvartayiṣyati kadā kim u kiṅkarīyam (20)",
+     "v": "20",
+     "d": "प्रक्षाल्य पाद कमलं कृत दन्त काष्ठां । स्नानार्थमन्य सदने भवतीं निविष्टाम् । अभ्यज्य गन्धिततरैरिह तैलपूरैः । प्रोद्वर्तयिष्यति कदा किमु किङ्करीयम् ॥२०॥",
+     "h": "प्रक्षाल्य पाद कमलं कृत दन्त काष्ठां । स्नानार्थमन्य सदने भवतीं निविष्टाम् । अभ्यज्य गन्धिततरैरिह तैलपूरैः । प्रोद्वर्तयिष्यति कदा किमु किङ्करीयम् ॥२०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "When may this maidservant, after washing Your lotus feet and brushing Your teeth with a twig, seat You in the bathroom and, having anointed You with very fragrant oils, massage You there? (20)",
+     "h": "कब यह दासी आपके चरण-कमल धोकर और दातुन से आपके दाँत साफ़ करके, आपको स्नान-गृह में बिठाकर, अत्यन्त सुगन्धित तेलों से अभ्यंग करके वहाँ आपकी मालिश करेगी? (20)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ayi vimala jalānāṁ gandha karpūra puṣpair / jita vidhu mukha padme vāsitānāṁ ghaṭaughaiḥ / praṇaya lalita sakhyā dīyamanaiḥ purastāt / tava varam abhiṣekaṁ hā kadāhaṁ kariṣye (21)",
+     "v": "21",
+     "d": "अयि विमल जलानां गन्ध कर्पूर पुष्पैर् । जित विधु मुख पद्मे वासितानां घटौघैः । प्रणय ललित सख्या दीयमनैः पुरस्तात् । तव वरमभिषेकं हा कदाहं करिष्ये ॥२१॥",
+     "h": "अयि विमल जलानां गन्ध कर्पूर पुष्पैर् । जित विधु मुख पद्मे वासितानां घटौघैः । प्रणय ललित सख्या दीयमनैः पुरस्तात् । तव वरमभिषेकं हा कदाहं करिष्ये ॥२१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O You whose lotuslike face defeats the moon in beauty! When may I give You an excellent bath with many jugs of spotless water scented with camphor and flowers, brought in advance by a sakhī who is beautified by her love for You? (21)",
+     "h": "हे सौन्दर्य में चन्द्रमा को हराने वाले कमल-मुख वाली! कब मैं कपूर और फूलों से सुवासित निर्मल जल के अनेक घड़ों से आपको उत्तम स्नान कराऊँगी, जो आपके प्रेम से सुशोभित किसी सखी ने पहले से ला रखे हों? (21)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "pānīyaṁ cīnavastraiḥ śaśimukhi śanakaiḥ ramya mṛdvaṅgayaṣṭer / yatnād utsārya modād diśi-diśi vicalan netra mīnāñcalāyāḥ / śroṇau raktaṁ dukūlaṁ tad aparam atulaṁ cāru nīlaṁ śiro'grāt / sarvāṅgeṣu pramodāt pulakita vapuṣā kiṁ mayā te prayojyam (22)",
+     "v": "22",
+     "d": "पानीयं चीनवस्त्रैः शशिमुखि शनकैः रम्य मृद्वङ्गयष्टेर् । यत्नादुत्सार्य मोदाद्दिशि दिशि विचलन्नेत्र मीनाञ्चलायाः । श्रोणौ रक्तं दुकूलं तदपरमतुलं चारु नीलं शिरोऽग्रात् । सर्वाङ्गेषु प्रमोदात्पुलकित वपुषा किं मया ते प्रयोज्यम् ॥२२॥",
+     "h": "पानीयं चीनवस्त्रैः शशिमुखि शनकैः रम्य मृद्वङ्गयष्टेर् । यत्नादुत्सार्य मोदाद्दिशि दिशि विचलन्नेत्र मीनाञ्चलायाः । श्रोणौ रक्तं दुकूलं तदपरमतुलं चारु नीलं शिरोऽग्रात् । सर्वाङ्गेषु प्रमोदात्पुलकित वपुषा किं मया ते प्रयोज्यम् ॥२२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Śaśimukhi (moon-faced girl)! After Your bath, may I gently and carefully wipe the water from Your tender limbs with fine towels as the borders of Your fish-like eyes joyfully move in all directions and then, with goosepimples of ecstasy on my body, after covering Your hips with a red silken petticoat, may I cover all Your limbs, from Your head down, with an incomparibly beautiful blue sārī ? (22)",
+     "h": "हे शशिमुखी (चन्द्रमुखी)! आपके स्नान के बाद, जब आपकी मछली जैसी आँखों के कोने आनन्द से चारों ओर घूम रहे हों, क्या मैं महीन तौलियों से आपके कोमल अंगों का जल धीरे से और सावधानी से पोंछ सकूँगी, और फिर, आनन्द से रोमांचित शरीर के साथ, आपके नितम्बों को लाल रेशमी साये से ढककर, सिर से लेकर आपके सभी अंगों को एक अनुपम सुन्दर नीली साड़ी से ढक सकूँगी? (22)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prakṣālya pāda kamalaṁ tad anukramena / goṣṭhendra sūnu dayite tava keśa-pāśam / hā narmadā grathita sundara sūkṣma mālyair / veṇīṁ kariṣyati kadā praṇayair jano'yam (23)",
+     "v": "23",
+     "d": "प्रक्षाल्य पाद कमलं तदनुक्रमेन । गोष्ठेन्द्र सूनु दयिते तव केश पाशम् । हा नर्मदा ग्रथित सुन्दर सूक्ष्म माल्यैर् । वेणीं करिष्यति कदा प्रणयैर्जनोऽयम् ॥२३॥",
+     "h": "प्रक्षाल्य पाद कमलं तदनुक्रमेन । गोष्ठेन्द्र सूनु दयिते तव केश पाशम् । हा नर्मदा ग्रथित सुन्दर सूक्ष्म माल्यैर् । वेणीं करिष्यति कदा प्रणयैर्जनोऽयम् ॥२३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O beloved of the prince of Vraja! When will this person, after washing Your lotus feet, lovingly braid Your hair with the beautiful fine garlands made by the florist girl Narmadā? (23)",
+     "h": "हे व्रजराज-कुमार की प्रियतमा! कब यह जन आपके चरण-कमल धोकर, मालिन नर्मदा की बनाई सुन्दर महीन मालाओं से प्रेमपूर्वक आपकी वेणी गूँथेगा? (23)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "subhaga mṛgamadenākhaṇḍa śubhrāṁśuvat te / tilakam iha lalāṭe devi modād vidhāya / maṣṛṇa ghusṛṇa carcam arpayitvā ca gātre / stanayugam api gandhaiś citritaṁ kiṁ kariṣye (24)",
+     "v": "24",
+     "d": "सुभग मृगमदेनाखण्ड शुभ्रांशुवत्ते । तिलकमिह ललाटे देवि मोदाद्विधाय । मषृण घुसृण चर्चमर्पयित्वा च गात्रे । स्तनयुगमपि गन्धैश्चित्रितं किं करिष्ये ॥२४॥",
+     "h": "सुभग मृगमदेनाखण्ड शुभ्रांशुवत्ते । तिलकमिह ललाटे देवि मोदाद्विधाय । मषृण घुसृण चर्चमर्पयित्वा च गात्रे । स्तनयुगमपि गन्धैश्चित्रितं किं करिष्ये ॥२४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Goddess, may I then joyfully make a fullmoon-like tilaka on Your forehead, anoint Your body with fine glistening vermilion and make pictures on Your breasts with perfumes? (24)",
+     "h": "हे देवी, क्या मैं तब आनन्द से आपके माथे पर पूर्ण चन्द्रमा जैसा तिलक लगा सकूँगी, आपके शरीर पर महीन चमकता सिन्दूर लगा सकूँगी और सुगन्धित द्रव्यों से आपके वक्ष पर चित्र बना सकूँगी? (24)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sindūra rekhā sīmante devi ratna śalākayā / mayā yā kalpitā kiṁ te sālakaṁ śobhayiṣyati (25)",
+     "v": "25",
+     "d": "सिन्दूर रेखा सीमन्ते देवि रत्न शलाकया । मया या कल्पिता किं ते सालकं शोभयिष्यति ॥२५॥",
+     "h": "सिन्दूर रेखा सीमन्ते देवि रत्न शलाकया । मया या कल्पिता किं ते सालकं शोभयिष्यति ॥२५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Goddess! When will I make a stripe of sindūra (vermilion) on Your part with a jewelled pencil? That will make Your hairlocks so beautiful! (25)",
+     "h": "हे देवी! कब मैं रत्न-जड़ित सलाई से आपकी माँग में सिन्दूर की रेखा भरूँगी? उससे आपकी लटें कितनी सुन्दर लगेंगी! (25)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "hanta devi tilakasya samantād / bindavo'ruṇa sugandhi rasena / kṛṣṇa mādaka mahauṣadhi mukhyā / dhīra hastam iha kiṁ parikalpyāḥ (26)",
+     "v": "26",
+     "d": "हन्त देवि तिलकस्य समन्ताद् । बिन्दवोऽरुण सुगन्धि रसेन । कृष्ण मादक महौषधि मुख्या । धीर हस्तमिह किं परिकल्प्याः ॥२६॥",
+     "h": "हन्त देवि तिलकस्य समन्ताद् । बिन्दवोऽरुण सुगन्धि रसेन । कृष्ण मादक महौषधि मुख्या । धीर हस्तमिह किं परिकल्प्याः ॥२६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (Goddess), can I, with steady hand, make red fragrant spots all around Your tilaka that is the best enchanting herb for Kṛṣṇa? (26)",
+     "h": "हे देवी, क्या मैं स्थिर हाथ से आपके उस तिलक के चारों ओर लाल सुगन्धित बिन्दियाँ लगा सकूँगी, जो कृष्ण के लिए सबसे उत्तम मोहिनी-औषधि है? (26)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "goṣṭhendra putra mada citta karīndra rāja- / bandhāya puṣpa-dhanuṣaḥ kila bandha rajjoḥ / kiṁ karṇayos tava varoru varāvataṁsa / yugmena bhūṣaṇam ahaṁ sukhitā kariṣye (27)",
+     "v": "27",
+     "d": "गोष्ठेन्द्र पुत्र मद चित्त करीन्द्र राज । बन्धाय पुष्प धनुषः किल बन्ध रज्जोः । किं कर्णयोस्तव वरोरु वरावतंस । युग्मेन भूषणमहं सुखिता करिष्ये ॥२७॥",
+     "h": "गोष्ठेन्द्र पुत्र मद चित्त करीन्द्र राज । बन्धाय पुष्प धनुषः किल बन्ध रज्जोः । किं कर्णयोस्तव वरोरु वरावतंस । युग्मेन भूषणमहं सुखिता करिष्ये ॥२७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Varoru (nicely-thighed girl)! Your excellent earrings are like ropes that the flower-archer Cupid has placed to bind the mad elephant king of the prince of Vraja's heart! Can this happy girl hang these ornaments on Your ears? (27)",
+     "h": "हे वरोरु (सुन्दर जंघाओं वाली)! आपके उत्तम कुण्डल उन रस्सियों जैसे हैं जिन्हें पुष्प-धन्वा कामदेव ने व्रजराज-कुमार के हृदय रूपी मतवाले गजराज को बाँधने के लिए रखा है! क्या यह भाग्यशाली कन्या आपके कानों में ये आभूषण पहना सकेगी? (27)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yā te kañculir atra sundari mayā vakṣojayor arpitā / śyāmācchādana kāmyayā kila na sā satyeti vijñāyatām / kintu svāmini kṛṣṇa eva sahasā tat tām avāpya svayaṁ / prāṇebhyo'py adhikaṁ svakaṁ nidhi-yugaṁ saṅgopayaty eva hi (28)",
+     "v": "28",
+     "d": "या ते कञ्चुलिरत्र सुन्दरि मया वक्षोजयोरर्पिता । श्यामाच्छादन काम्यया किल न सा सत्येति विज्ञायताम् । किन्तु स्वामिनि कृष्ण एव सहसा तत्तामवाप्य स्वयं । प्राणेभ्योऽप्यधिकं स्वकं निधि युगं सङ्गोपयत्येव हि ॥२८॥",
+     "h": "या ते कञ्चुलिरत्र सुन्दरि मया वक्षोजयोरर्पिता । श्यामाच्छादन काम्यया किल न सा सत्येति विज्ञायताम् । किन्तु स्वामिनि कृष्ण एव सहसा तत्तामवाप्य स्वयं । प्राणेभ्योऽप्यधिकं स्वकं निधि युगं सङ्गोपयत्येव हि ॥२८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sundari (beautiful girl)! I did not desire that Śyāma would not see Your breasts when I placed this kañculī (bodice) on them, but, O Svāmini (mistress), I wanted Him to suddenly come to cover (hide) Your jewellike breasts, that are dearer to Him than His very life, and to become Your blouse Himself by firmly embracing You. (28)",
+     "h": "हे सुन्दरी! जब मैंने आपके वक्ष पर यह कञ्चुली (चोली) पहनाई, तो मेरी इच्छा यह नहीं थी कि श्याम उसे न देखें; बल्कि, हे स्वामिनी, मैं चाहती थी कि वे अचानक आकर आपके उन रत्न जैसे स्तनों को, जो उन्हें अपने प्राणों से भी प्यारे हैं, ढक लें, और आपको कसकर आलिंगन करके स्वयं आपकी चोली बन जाएँ। (28)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "nānā maṇi prakara gumphita cāru puṣṭyā / muktā srajas tava suvakṣasi hema-gauri / śrāntyābhṛtālasa mukunda sutūlikāyāṁ / kiṁ kalpayiṣyatitarāṁ tava dāsikeyam (29)",
+     "v": "29",
+     "d": "नाना मणि प्रकर गुम्फित चारु पुष्ट्या । मुक्ता स्रजस्तव सुवक्षसि हेम गौरि । श्रान्त्याभृतालस मुकुन्द सुतूलिकायां । किं कल्पयिष्यतितरां तव दासिकेयम् ॥२९॥",
+     "h": "नाना मणि प्रकर गुम्फित चारु पुष्ट्या । मुक्ता स्रजस्तव सुवक्षसि हेम गौरि । श्रान्त्याभृतालस मुकुन्द सुतूलिकायां । किं कल्पयिष्यतितरां तव दासिकेयम् ॥२९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Hemagauri (golden girl)! When You are tired of lovemaking You lie down on the pillow of Mukunda's chest, which is as soft as cotton. When can this maidservant decorate Your nice chest with a charming necklace of big pearls strung with different gems? (29)",
+     "h": "हे हेमगौरी (सुनहरी)! जब आप प्रेम-क्रीड़ा से थक जाती हैं, तो आप मुकुन्द के रुई जैसे कोमल वक्ष रूपी तकिए पर लेट जाती हैं। कब यह दासी आपके सुन्दर वक्ष को तरह-तरह के रत्नों में पिरोए बड़े मोतियों के मनोहर हार से सजा सकेगी? (29)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "maṇi-caya khacitābhir nīla cūḍāvalībhir / hari dayita kalāvid dvandvam indīvarākṣi / api bata tava divyair aṅgulīr aṅgulīyaiḥ / kvacid api kila kāle bhūṣayiṣyāmi kiṁ nu (30)",
+     "v": "30",
+     "d": "मणि चय खचिताभिर्नील चूडावलीभिर् । हरि दयित कलाविद्द्वन्द्वमिन्दीवराक्षि । अपि बत तव दिव्यैरङ्गुलीरङ्गुलीयैः । क्वचिदपि किल काले भूषयिष्यामि किं नु ॥३०॥",
+     "h": "मणि चय खचिताभिर्नील चूडावलीभिर् । हरि दयित कलाविद्द्वन्द्वमिन्दीवराक्षि । अपि बत तव दिव्यैरङ्गुलीरङ्गुलीयैः । क्वचिदपि किल काले भूषयिष्यामि किं नु ॥३०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Indīvarakṣi (girl with blue lotus-eyes)! Will there ever be a time when I can ornament You with blue bangles inset with many jewels? When can I adorn both Your hands, that are expert in all arts and that are very dear to Śrī Hari, with beautiful glistening rings? (30)",
+     "h": "हे इन्दीवराक्षी (नील-कमल जैसे नयनों वाली)! क्या कभी ऐसा समय आएगा जब मैं अनेक रत्नों से जड़े नीले कंगनों से आपको सजा सकूँगी? कब मैं सभी कलाओं में निपुण और श्री हरि को अत्यन्त प्रिय आपके दोनों हाथों को सुन्दर चमकती अँगूठियों से सजा सकूँगी? (30)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "pādāmbhoje maṇimaya tulakoṭi yugmena yatnād / abhyarce tad dala-kulam api preṣṭha pādāṅgulīyaiḥ / kañci-dāmnā kaṭi-taṭam idam prema-pīṭhaṁ sunetre / kaṁsārāter atulam acirād arcayiṣyāmi kiṁ te (31)",
+     "v": "31",
+     "d": "पादाम्भोजे मणिमय तुलकोटि युग्मेन यत्नाद् । अभ्यर्चे तद्दल कुलमपि प्रेष्ठ पादाङ्गुलीयैः । कञ्चि दाम्ना कटि तटमिदम्प्रेम पीठं सुनेत्रे । कंसारातेरतुलमचिरादर्चयिष्यामि किं ते ॥३१॥",
+     "h": "पादाम्भोजे मणिमय तुलकोटि युग्मेन यत्नाद् । अभ्यर्चे तद्दल कुलमपि प्रेष्ठ पादाङ्गुलीयैः । कञ्चि दाम्ना कटि तटमिदम्प्रेम पीठं सुनेत्रे । कंसारातेरतुलमचिरादर्चयिष्यामि किं ते ॥३१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sunetre (fair-eyed girl)! Will I soon worship Your lotus feet by carefully putting jewelled anklebells on them, and worship the petals of those lotuses (Your toes) with Your dearest toerings? Will I soon worship Your waist, which is Kṛṣṇa's matchless loveseat, with a golden sash of jingling bells? (31)",
+     "h": "हे सुनेत्रे (सुन्दर नयनों वाली)! क्या मैं शीघ्र ही सावधानी से रत्न-जड़ित नूपुर पहनाकर आपके चरण-कमलों की पूजा करूँगी, और आपके सबसे प्रिय बिछुओं से उन कमलों की पंखुड़ियों (आपकी उँगलियों) की पूजा करूँगी? क्या मैं शीघ्र ही झनझनाती घण्टियों वाली सोने की करधनी से आपकी कमर की पूजा करूँगी, जो कृष्ण का अनुपम प्रेमासन है? (31)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "lalitatara mṛṇālī kalpa bāhu dvayaṁ te / murajayi mati haṁsī dhairya vidhvaṁsa dakṣam / maṇi-kula racitābhyām aṅgadābhyāṁ purastāt / pramada-bhara vinamrā kalpayiṣyāmi kiṁ vā (32)",
+     "v": "32",
+     "d": "ललिततर मृणाली कल्प बाहु द्वयं ते । मुरजयि मति हंसी धैर्य विध्वंस दक्षम् । मणि कुल रचिताभ्यामङ्गदाभ्यां पुरस्तात् । प्रमद भर विनम्रा कल्पयिष्यामि किं वा ॥३२॥",
+     "h": "ललिततर मृणाली कल्प बाहु द्वयं ते । मुरजयि मति हंसी धैर्य विध्वंस दक्षम् । मणि कुल रचिताभ्यामङ्गदाभ्यां पुरस्तात् । प्रमद भर विनम्रा कल्पयिष्यामि किं वा ॥३२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "When can I humbly and joyfully decorate Your arms, that are like very lovely lotusstems that are expert in destroying the patience in the swan-like intelligence of Murajayi (Kṛṣṇa), with armlets studded with various jewels, or render any other service to You? (32)",
+     "h": "कब मैं विनम्रता और आनन्द से आपकी उन भुजाओं को, जो अति सुन्दर कमल-नालों जैसी हैं और मुरजयी (कृष्ण) की हंस जैसी बुद्धि का धैर्य नष्ट करने में निपुण हैं, तरह-तरह के रत्नों से जड़े बाजूबन्दों से सजा सकूँगी, या आपकी कोई दूसरी सेवा कर सकूँगी? (32)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "rāsotsave ya iha gokula-candra bāhu / sparśena saubhaga-bharaṁ nitarām avāpa / graiveyakeṇa kim u taṁ tava kaṇṭha deśaṁ / saṁpūjayiṣyati punaḥ subhage jano'yam (33)",
+     "v": "33",
+     "d": "रासोत्सवे य इह गोकुल चन्द्र बाहु । स्पर्शेन सौभग भरं नितरामवाप । ग्रैवेयकेण किमु तं तव कण्ठ देशं । संपूजयिष्यति पुनः सुभगे जनोऽयम् ॥३३॥",
+     "h": "रासोत्सवे य इह गोकुल चन्द्र बाहु । स्पर्शेन सौभग भरं नितरामवाप । ग्रैवेयकेण किमु तं तव कण्ठ देशं । संपूजयिष्यति पुनः सुभगे जनोऽयम् ॥३३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Subhage (beautiful, fortunate girl)! Will this person one day worship Your neck, which attained all good fortune when it was touched by Kṛṣṇa, the moon of Gokula, during the festival of the Rāsa-dance, with a Graiveya-ornament? (33)",
+     "h": "हे सुभगे (सुन्दर, भाग्यशालिनी)! क्या यह जन किसी दिन ग्रैवेय-आभूषण से आपकी उस ग्रीवा की पूजा करेगा, जिसने रास-महोत्सव में गोकुल के चन्द्रमा कृष्ण के स्पर्श से सारा सौभाग्य पा लिया? (33)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "dattaḥ pralamba-ripuṇodbhaṭa śaṅkhacūḍa / nāśāt pratoṣi hṛdayaṁ madhumaṅgalasya / hastena yaḥ sumukhi kaustubha mitram etaṁ / kiṁ te syamantaka maṇiṁ taralaṁ kariṣye (34)",
+     "v": "34",
+     "d": "दत्तः प्रलम्ब रिपुणोद्भट शङ्खचूड । नाशात्प्रतोषि हृदयं मधुमङ्गलस्य । हस्तेन यः सुमुखि कौस्तुभ मित्रमेतं । किं ते स्यमन्तक मणिं तरलं करिष्ये ॥३४॥",
+     "h": "दत्तः प्रलम्ब रिपुणोद्भट शङ्खचूड । नाशात्प्रतोषि हृदयं मधुमङ्गलस्य । हस्तेन यः सुमुखि कौस्तुभ मित्रमेतं । किं ते स्यमन्तक मणिं तरलं करिष्ये ॥३४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sumukhi (fair faced girl)! After Kṛṣṇa killed the proud Śaṅkhacūḍa-demon He gave the Syamantaka jewel, that He took from the demon's head, to His brother Balarāma (the enemy of Pralambāsura). With a happy heart Balarāma gave it to Madhumaṅgala and You received it from Madhumaṅgala's hand. When can I hang this Syamantaka jewel, which is the friend of Kṛṣṇa's Kaustubha-gem, in a locket around Your neck? (34)",
+     "h": "हे सुमुखी (सुन्दर मुख वाली)! अभिमानी शंखचूड असुर को मारने के बाद कृष्ण ने उस असुर के सिर से ली स्यमन्तक मणि अपने भाई बलराम (प्रलम्बासुर के शत्रु) को दे दी। प्रसन्न हृदय से बलराम ने उसे मधुमंगल को दे दिया और आपने उसे मधुमंगल के हाथ से प्राप्त किया। कब मैं कृष्ण की कौस्तुभ-मणि की सखी इस स्यमन्तक मणि को एक पदक में आपके गले में पहना सकूँगी? (34)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prānta-dvaye parivirājita guccha-yugma / vibhrājitena nava kāñcana ḍorakeṇa / kṣīṇaṁ truṭaty atha kṛśodari ced itīva / badhnāmi bhos tava kadāti bhayena madhyam (35)",
+     "v": "35",
+     "d": "प्रान्त द्वये परिविराजित गुच्छ युग्म । विभ्राजितेन नव काञ्चन डोरकेण । क्षीणं त्रुटत्यथ कृशोदरि चेदितीव । बध्नामि भोस्तव कदाति भयेन मध्यम् ॥३५॥",
+     "h": "प्रान्त द्वये परिविराजित गुच्छ युग्म । विभ्राजितेन नव काञ्चन डोरकेण । क्षीणं त्रुटत्यथ कृशोदरि चेदितीव । बध्नामि भोस्तव कदाति भयेन मध्यम् ॥३५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Kṛśodari (slender girl)! Your waist is so thin that I'm very much afraid that it will break when I bind it with a golden string with tassles at both ends! (35)",
+     "h": "हे कृशोदरी (पतली कमर वाली)! आपकी कमर इतनी पतली है कि मुझे बहुत डर लगता है कि जब मैं उसे दोनों सिरों पर फुँदनों वाली सोने की डोरी से बाँधूँगी, तो वह टूट जाएगी! (35)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kanaka guṇitam uccair mauktikaṁ mat karāt te / tila kusuma vijetrī nāsikā sā suvṛttam / madhu-mathana mahāli kṣobhakaṁ hema-gauri / prakaṭatara maranda prāyam ādāsyate kim (36)",
+     "v": "36",
+     "d": "कनक गुणितमुच्चैर्मौक्तिकं मत्करात्ते । तिल कुसुम विजेत्री नासिका सा सुवृत्तम् । मधु मथन महालि क्षोभकं हेम गौरि । प्रकटतर मरन्द प्रायमादास्यते किम् ॥३६॥",
+     "h": "कनक गुणितमुच्चैर्मौक्तिकं मत्करात्ते । तिल कुसुम विजेत्री नासिका सा सुवृत्तम् । मधु मथन महालि क्षोभकं हेम गौरि । प्रकटतर मरन्द प्रायमादास्यते किम् ॥३६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Hema-Gauri (golden girl)! When will Your nose, that defeats the beauty of a sesame flower, take a great, round nosepearl, attached to a golden string, from my hand? The great bee Madhumathana (Kṛṣṇa) will be very agitated by the honey that appears thus! (36)",
+     "h": "हे हेम-गौरी (सुनहरी)! कब तिल के फूल की शोभा को हराने वाली आपकी नासिका सोने की डोरी में लगा एक बड़ा, गोल नथ का मोती मेरे हाथ से लेगी? इस प्रकार प्रकट होने वाले मधु से महान् भ्रमर मधुमथन (कृष्ण) अत्यन्त व्याकुल हो उठेंगे! (36)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "aṅgadena tava vāma doḥ sthale / svarṇa-gauri nava ratna-mālikām / paṭṭa guccha pariśobhitām imām / ājñayā pariṇayāmi te kadā (37)",
+     "v": "37",
+     "d": "अङ्गदेन तव वाम दोः स्थले । स्वर्ण गौरि नव रत्न मालिकाम् । पट्ट गुच्छ परिशोभितामिमाम् । आज्ञया परिणयामि ते कदा ॥३७॥",
+     "h": "अङ्गदेन तव वाम दोः स्थले । स्वर्ण गौरि नव रत्न मालिकाम् । पट्ट गुच्छ परिशोभितामिमाम् । आज्ञया परिणयामि ते कदा ॥३७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Svarṇagauri (golden girl)! When will I, on Your order, marry (join) the armlet on Your left arm with a string of nine auspicious jewels, beautified by a silken tassle? (37)",
+     "h": "हे स्वर्णगौरी (सुनहरी)! कब मैं आपकी आज्ञा से आपकी बाईं भुजा के बाजूबन्द को रेशमी फुँदने से सुशोभित नौ मंगल-रत्नों की डोरी से जोड़ूँगी (उनका विवाह कराऊँगी)? (37)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "karṇayor upari cakra-śalāke / cañcalākṣi nihite mayakā te / kṣobhakaṁ nikhila gopa vadhūnāṁ / cakravad bhramayataṁ mura-śatrum (38)",
+     "v": "38",
+     "d": "कर्णयोरुपरि चक्र शलाके । चञ्चलाक्षि निहिते मयका ते । क्षोभकं निखिल गोप वधूनां । चक्रवद्भ्रमयतं मुर शत्रुम् ॥३८॥",
+     "h": "कर्णयोरुपरि चक्र शलाके । चञ्चलाक्षि निहिते मयका ते । क्षोभकं निखिल गोप वधूनां । चक्रवद्भ्रमयतं मुर शत्रुम् ॥३८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Cañcalākṣi (restless-eyed girl)! Although Muraśatru (Kṛṣṇa) agitates all the gopīs, I make Him spin like a disc with the disc-shaped hairpins that I place above Your ears! (38)",
+     "h": "हे चञ्चलाक्षी (चंचल नयनों वाली)! यद्यपि मुरशत्रु (कृष्ण) सब गोपियों को व्याकुल कर देते हैं, फिर भी आपके कानों के ऊपर लगाई गई चक्र जैसी केश-पिनों से मैं उन्हें चक्र की तरह घुमा देती हूँ! (38)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kadā te mṛga śāvākṣi cibuke mṛga nābhinā / bindum ullāsayiṣyāmi mukundāmoda mandire (39)",
+     "v": "39",
+     "d": "कदा ते मृग शावाक्षि चिबुके मृग नाभिना । बिन्दुमुल्लासयिष्यामि मुकुन्दामोद मन्दिरे ॥३९॥",
+     "h": "कदा ते मृग शावाक्षि चिबुके मृग नाभिना । बिन्दुमुल्लासयिष्यामि मुकुन्दामोद मन्दिरे ॥३९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Mṛga Śāvākṣi (fawn-eyed girl)! When can I beautify Your chin, that is the abode of Mukunda's bliss, with a drop of musk? (39)",
+     "h": "हे मृग-शावाक्षी (हिरण के बच्चे जैसी आँखों वाली)! कब मैं मुकुन्द के आनन्द के धाम आपकी ठोड़ी को कस्तूरी की एक बिन्दी से सजा सकूँगी? (39)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "daśanaṁs te kadā rakta rekhābhir bhūṣayāmy aham / devi muktāphalānīha padmarāga guṇair iva (40)",
+     "v": "40",
+     "d": "दशनंस्ते कदा रक्त रेखाभिर्भूषयाम्यहम् । देवि मुक्ताफलानीह पद्मराग गुणैरिव ॥४०॥",
+     "h": "दशनंस्ते कदा रक्त रेखाभिर्भूषयाम्यहम् । देवि मुक्ताफलानीह पद्मराग गुणैरिव ॥४०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (Goddess)! When will I decorate Your teeth with reddish lines, making them look just like pearls with lines of ruby on them? (40)",
+     "h": "हे देवी! कब मैं आपके दाँतों को लाल रेखाओं से सजाऊँगी, जिससे वे बिल्कुल माणिक की रेखाओं वाले मोतियों जैसे लगें? (40)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "utkhādireṇa nava candra virājitena / rāgeṇa te vara sudhādhara bimba-yugme / gāṅgeya-gātri mayakā parirañjite'smin / daṁśaṁ vidhāsyati haṭhāt kim u kṛṣṇa-kīra (41)",
+     "v": "41",
+     "d": "उत्खादिरेण नव चन्द्र विराजितेन । रागेण ते वर सुधाधर बिम्ब युग्मे । गाङ्गेय गात्रि मयका परिरञ्जितेऽस्मिन् । दंशं विधास्यति हठात्किमु कृष्ण कीर ॥४१॥",
+     "h": "उत्खादिरेण नव चन्द्र विराजितेन । रागेण ते वर सुधाधर बिम्ब युग्मे । गाङ्गेय गात्रि मयका परिरञ्जितेऽस्मिन् । दंशं विधास्यति हठात्किमु कृष्ण कीर ॥४१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Gāṅgeya Gātri (girl with a golden body)! When will I colour Your excellent nectarlike lips, that are red like Bimbafruits, with lipstick of catechu mixed with fresh camphor? Will the Kṛṣṇa-parrot suddenly come then and forcibly bite them? (41)",
+     "h": "हे गांगेय-गात्री (सुनहरे शरीर वाली)! कब मैं बिम्ब-फल जैसे लाल आपके उत्तम अमृतमय होंठों को ताज़े कपूर मिले कत्थे के रंग से रँगूँगी? क्या तब कृष्ण-तोता अचानक आकर उन्हें बलपूर्वक काट लेगा? (41)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yat prānta-deśa lava-leśa vighūrṇitena / baddhaḥ kṣanād bhavati kṛṣṇa-karīndra uccaiḥ / tat khañjarīṭa-jayi netra-yugaṁ kadāyam / saṁpūjyayiṣyati janas tava kajjalena (42)",
+     "v": "42",
+     "d": "यत्प्रान्त देश लव लेश विघूर्णितेन । बद्धः क्षनाद्भवति कृष्ण करीन्द्र उच्चैः । तत्खञ्जरीट जयि नेत्र युगं कदायम् । संपूज्ययिष्यति जनस्तव कज्जलेन ॥४२॥",
+     "h": "यत्प्रान्त देश लव लेश विघूर्णितेन । बद्धः क्षनाद्भवति कृष्ण करीन्द्र उच्चैः । तत्खञ्जरीट जयि नेत्र युगं कदायम् । संपूज्ययिष्यति जनस्तव कज्जलेन ॥४२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "With even the slightest blink from the corners of Your eyes You immediately tie down the king of elephants Kṛṣṇa tightly. When will this person worship those two eyes, that defeat the fickleness of the wagtailbird, with eyeliner? (42)",
+     "h": "अपनी आँखों के कोनों की ज़रा-सी झपक से ही आप गजराज कृष्ण को तुरन्त कसकर बाँध लेती हैं। खञ्जन पक्षी की चंचलता को हराने वाली उन दोनों आँखों की कब यह जन काजल से पूजा करेगा? (42)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yasyāṅka rañjita śiras tava māna bhaṅge / goṣṭhendra sūnur adhikāṁ suṣamām upaiti / lākṣā-rasaḥ sa ca kadā padayor adhas te / nyasto mayā'py atitarāṁ chabim āpsyatīha (43)",
+     "v": "43",
+     "d": "यस्याङ्क रञ्जित शिरस्तव मान भङ्गे । गोष्ठेन्द्र सूनुरधिकां सुषमामुपैति । लाक्षा रसः स च कदा पदयोरधस्ते । न्यस्तो मयाऽप्यतितरां छबिमाप्स्यतीह ॥४३॥",
+     "h": "यस्याङ्क रञ्जित शिरस्तव मान भङ्गे । गोष्ठेन्द्र सूनुरधिकां सुषमामुपैति । लाक्षा रसः स च कदा पदयोरधस्ते । न्यस्तो मयाऽप्यतितरां छबिमाप्स्यतीह ॥४३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "Just to soothe Your proud pique, the prince of Vraja places Your feet on His head, thus making it even more beautiful with the mark of Your footlac! When will I make Your feet most splendid with this nectarean footlac? (43)",
+     "h": "आपका मान शान्त करने के लिए ही व्रजराज-कुमार आपके चरणों को अपने सिर पर रख लेते हैं, और इस प्रकार आपके महावर के चिह्न से उसे और भी सुन्दर बना लेते हैं! कब मैं इस अमृतमय महावर से आपके चरणों को परम शोभायमान बनाऊँगी? (43)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kalāvati natāṁsayoḥ pracura kāma puñjojjvalat / kalānidhi mura-dviṣaḥ prakaṭa rāsa sambhāvayoḥ / bhramad bhramara jhaṅkṛtair madhura malli mālāṁ mudā / kadā tava tayoḥ samarpayati devi dāsī-janaḥ (44)",
+     "v": "44",
+     "d": "कलावति नतांसयोः प्रचुर काम पुञ्जोज्ज्वलत् । कलानिधि मुर द्विषः प्रकट रास सम्भावयोः । भ्रमद्भ्रमर झङ्कृतैर्मधुर मल्लि मालां मुदा । कदा तव तयोः समर्पयति देवि दासी जनः ॥४४॥",
+     "h": "कलावति नतांसयोः प्रचुर काम पुञ्जोज्ज्वलत् । कलानिधि मुर द्विषः प्रकट रास सम्भावयोः । भ्रमद्भ्रमर झङ्कृतैर्मधुर मल्लि मालां मुदा । कदा तव तयोः समर्पयति देवि दासी जनः ॥४४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi, when He touches Your lowered shoulders in the Rāsa- dance, Kṛṣṇa, the enemy of Mura, looks like a full moon (Kalānidhi) shining with an abundance of lust. O Kalāvati (artistic girl)! When will this maidservant joyfully place a garland of sweet jasmine flowers, surrounded by wandering humming bees, on those shoulders? (44)",
+     "h": "हे देवी, जब रास-नृत्य में मुर के शत्रु कृष्ण आपके झुके हुए कन्धों को छूते हैं, तो वे प्रचुर काम से चमकते पूर्ण चन्द्रमा (कलानिधि) जैसे लगते हैं। हे कलावती (कलामयी)! कब यह दासी आनन्द से उन कन्धों पर मधुर चमेली के फूलों की माला पहनाएगी, जिसके चारों ओर गुनगुनाते भौंरे मँडरा रहे हों? (44)"
+    }
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Sun worship, sweets and meals",
+   "title_hi": "सूर्य-पूजा, मिठाइयाँ और भोजन",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sūryāya sūryamaṇi nirmita vedi madhye / mugdhāṅgi bhāvata ihāli-kulair vṛtāyāḥ / arghyaṁ samarpayitum utka dhiyas tavārāt / sajjāni kiṁ sumukhi dāsyati dāsikeyam (45)",
+     "v": "45",
+     "d": "सूर्याय सूर्यमणि निर्मित वेदि मध्ये । मुग्धाङ्गि भावत इहालि कुलैर्वृतायाः । अर्घ्यं समर्पयितुमुत्क धियस्तवारात् । सज्जानि किं सुमुखि दास्यति दासिकेयम् ॥४५॥",
+     "h": "सूर्याय सूर्यमणि निर्मित वेदि मध्ये । मुग्धाङ्गि भावत इहालि कुलैर्वृतायाः । अर्घ्यं समर्पयितुमुत्क धियस्तवारात् । सज्जानि किं सुमुखि दास्यति दासिकेयम् ॥४५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Mugdhāṅgi (beautiful-limbed girl) Sumukhi (fair-faced girl)! When will this maidservant sit close by You and lovingly hand You the paraphernalia when You offer formal oblations to the Sungod, sitting on an altar made of sunstones, surrounded by Your friends? (45)",
+     "h": "हे मुग्धांगी (सुन्दर अंगों वाली) सुमुखी (सुन्दर मुख वाली)! जब आप अपनी सखियों से घिरी, सूर्यकान्त मणियों से बनी वेदी पर बैठकर सूर्य-देव को विधिपूर्वक अर्घ्य देती हैं, तब कब यह दासी आपके पास बैठकर प्रेम से आपको पूजा की सामग्री देगी? (45)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "vrajapura pati rājñyā ājñayā miṣṭam annaṁ / bahu vidham ati yatnāt svena pakkaṁ varoru / sapadi nija sakhīnāṁ mad vidhānāṁ ca hastair / madhumathana nimittaṁ kiṁ tvayā sannidhāpyam (46)",
+     "v": "46",
+     "d": "व्रजपुर पति राज्ञ्या आज्ञया मिष्टमन्नं । बहु विधमति यत्नात्स्वेन पक्कं वरोरु । सपदि निज सखीनां मद्विधानां च हस्तैर् । मधुमथन निमित्तं किं त्वया सन्निधाप्यम् ॥४६॥",
+     "h": "व्रजपुर पति राज्ञ्या आज्ञया मिष्टमन्नं । बहु विधमति यत्नात्स्वेन पक्कं वरोरु । सपदि निज सखीनां मद्विधानां च हस्तैर् । मधुमथन निमित्तं किं त्वया सन्निधाप्यम् ॥४६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Varoru (nicely thighed girl)! After You very carefully cook many kinds of sweets for Madhumathana (Kṛṣṇa) on the order of the Queen of Vraja, Yaśodā, You hand them to Your girlfriends like me (to bring them to Kṛṣṇa). (46)",
+     "h": "हे वरोरु (सुन्दर जंघाओं वाली)! व्रज की रानी यशोदा की आज्ञा से मधुमथन (कृष्ण) के लिए बड़ी सावधानी से तरह-तरह की मिठाइयाँ पकाने के बाद आप उन्हें मुझ जैसी अपनी सखियों को (कृष्ण तक पहुँचाने के लिए) सौंपती हैं। (46)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "nītānna mad-vidha lalāṭa-taṭe lalāṭaṁ / prītyā pradāya muditā vrajarāja rājñī / premṇā prasūr iva bhavat kuśalasya pṛcchāṁ / bhavye vidhāsyati kadā mayi tāvakatvāt (47)",
+     "v": "47",
+     "d": "नीतान्न मद्विध ललाट तटे ललाटं । प्रीत्या प्रदाय मुदिता व्रजराज राज्ञी । प्रेम्णा प्रसूरिव भवत्कुशलस्य पृच्छां । भव्ये विधास्यति कदा मयि तावकत्वात् ॥४७॥",
+     "h": "नीतान्न मद्विध ललाट तटे ललाटं । प्रीत्या प्रदाय मुदिता व्रजराज राज्ञी । प्रेम्णा प्रसूरिव भवत्कुशलस्य पृच्छां । भव्ये विधास्यति कदा मयि तावकत्वात् ॥४७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Bhavye (beautiful, auspicious girl)! When will the Queen of Vraja, as I bring her the sweets, hold her forehead on my forehead in loving joy as if she is my mother, and inquire about Your wellbeing, knowing me to be Yours? (47)",
+     "h": "हे भव्ये (सुन्दर, मंगलमयी)! कब व्रज की रानी, जब मैं उनके पास मिठाइयाँ लाऊँ, मुझे आपकी जानकर, मेरी माँ की तरह प्रेम-भरे आनन्द से अपना माथा मेरे माथे से लगाएँगी और आपका कुशल-क्षेम पूछेंगी? (47)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kṛṣṇa vaktrāmbujocchiṣṭaṁ prasādaṁ param ādarāt / dattaṁ dhaniṣṭhayā devi kim aneṣyāmi te'grataḥ (48)",
+     "v": "48",
+     "d": "कृष्ण वक्त्राम्बुजोच्छिष्टं प्रसादं परमादरात् । दत्तं धनिष्ठया देवि किमनेष्यामि तेऽग्रतः ॥४८॥",
+     "h": "कृष्ण वक्त्राम्बुजोच्छिष्टं प्रसादं परमादरात् । दत्तं धनिष्ठया देवि किमनेष्यामि तेऽग्रतः ॥४८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (goddess)! When will I most affectionately bring the remnants from Kṛṣṇa's lotuslike mouth, that were given to me by Dhaniṣṭhā, before You? (48)",
+     "h": "हे देवी! कब मैं धनिष्ठा द्वारा मुझे दिए गए कृष्ण के कमल-मुख के अवशेष (अधरामृत) अत्यन्त स्नेह से आपके सामने लाऊँगी? (48)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "nānā vidhair amṛta sāra rasāyanais taiḥ / kṛṣṇa prasāda militair iha bhojya peyaiḥ / hā kuṅkumāṅgi lalitādi sakhīvṛtā tvaṁ / yatnān mayā kim utarām upabhojanīyā (49)",
+     "v": "49",
+     "d": "नाना विधैरमृत सार रसायनैस्तैः । कृष्ण प्रसाद मिलितैरिह भोज्य पेयैः । हा कुङ्कुमाङ्गि ललितादि सखीवृता त्वं । यत्नान्मया किमुतरामुपभोजनीया ॥४९॥",
+     "h": "नाना विधैरमृत सार रसायनैस्तैः । कृष्ण प्रसाद मिलितैरिह भोज्य पेयैः । हा कुङ्कुमाङ्गि ललितादि सखीवृता त्वं । यत्नान्मया किमुतरामुपभोजनीया ॥४९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Kuṅkumāṅgi (girl whose body shines like vermilion)! When will I carefully serve You the many kinds of remnants left by Kṛṣṇa, that are like an elixir of the quintessence of nectar, mixed with other eatables and drinks, as You sit down, surrounded by Lalitā and other girlfriends? (49)",
+     "h": "हे कुंकुमांगी (सिन्दूर जैसी चमकती देह वाली)! जब आप ललिता आदि सखियों से घिरी बैठी होंगी, तब कब मैं सावधानी से आपको कृष्ण के छोड़े हुए अनेक प्रकार के अवशेष परोसूँगी, जो अमृत के सार के रसायन जैसे हैं, दूसरे भोज्य-पदार्थों और पेयों के साथ मिले हुए? (49)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "pānāya vāri madhuraṁ nava pāṭalādi / karpūra vāsitataraṁ taralākṣi dattvā / kāle kadā tava mayācamanīya danta- / kāṣṭhādikaṁ praṇayataḥ param arpaṇīyam (50)",
+     "v": "50",
+     "d": "पानाय वारि मधुरं नव पाटलादि । कर्पूर वासिततरं तरलाक्षि दत्त्वा । काले कदा तव मयाचमनीय दन्त । काष्ठादिकं प्रणयतः परमर्पणीयम् ॥५०॥",
+     "h": "पानाय वारि मधुरं नव पाटलादि । कर्पूर वासिततरं तरलाक्षि दत्त्वा । काले कदा तव मयाचमनीय दन्त । काष्ठादिकं प्रणयतः परमर्पणीयम् ॥५०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Taralākṣi (restless eyed girl)! When will the time come when I can offer You sweet drinking water scented with fresh roses and camphor for flushing Your mouth, along with a twig for brushing Your teeth? (50)",
+     "h": "हे तरलाक्षी (चंचल नयनों वाली)! कब वह समय आएगा जब मैं आपको मुख धोने के लिए ताज़े गुलाब और कपूर से सुवासित मीठा जल, और दाँत साफ़ करने के लिए दातुन दे सकूँगी? (50)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "bhojanasya samaye tava yatnād / devi dhūpa nivahān vara gandhān / vījanādyam api tat kṣaṇa yogyaṁ / hā kadā praṇayataḥ praṇayāmi (51)",
+     "v": "51",
+     "d": "भोजनस्य समये तव यत्नाद् । देवि धूप निवहान्वर गन्धान् । वीजनाद्यमपि तत्क्षण योग्यं । हा कदा प्रणयतः प्रणयामि ॥५१॥",
+     "h": "भोजनस्य समये तव यत्नाद् । देवि धूप निवहान्वर गन्धान् । वीजनाद्यमपि तत्क्षण योग्यं । हा कदा प्रणयतः प्रणयामि ॥५१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (goddess)! When can I, while You are eating, lovingly and attentively light a lot of nicely fragrant incense, fan You or render other services appropriate for that moment? (51)",
+     "h": "हे देवी! कब मैं आपके भोजन करते समय प्रेम से और ध्यानपूर्वक बहुत-सी उत्तम सुगन्ध वाली धूप जलाऊँगी, आपको पंखा झलूँगी या उस क्षण के योग्य दूसरी सेवाएँ करूँगी? (51)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "karpūra pūra paripūrita nāgavallī / parṇādi pūga parikalpita vīṭikāṁ te / vaktrāmbuje madhura gātri mudā kadāhaṁ / protphulla roma nikaraiḥ param arpayāmi (52)",
+     "v": "52",
+     "d": "कर्पूर पूर परिपूरित नागवल्ली । पर्णादि पूग परिकल्पित वीटिकां ते । वक्त्राम्बुजे मधुर गात्रि मुदा कदाहं । प्रोत्फुल्ल रोम निकरैः परमर्पयामि ॥५२॥",
+     "h": "कर्पूर पूर परिपूरित नागवल्ली । पर्णादि पूग परिकल्पित वीटिकां ते । वक्त्राम्बुजे मधुर गात्रि मुदा कदाहं । प्रोत्फुल्ल रोम निकरैः परमर्पयामि ॥५२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Madhura Gātri (sweet-limbed girl)! When will my hair stand on end of ecstasy when I place a betelleaf with camphor, catechu, cloves and guvak into Your lotuslike mouth? (52)",
+     "h": "हे मधुर-गात्री (मधुर अंगों वाली)! कब कपूर, कत्था, लौंग और सुपारी वाला पान आपके कमल जैसे मुख में रखते समय आनन्द से मेरे रोंगटे खड़े हो जाएँगे? (52)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ārātrikeṇa bhavatīṁ kim u devi devīṁ / nirmañchayiṣyatitarāṁ lalitā pramodāt / anyālayaś ca nava maṅgala gāna puṣpaiḥ / prāṇārbudair api kacair api dāsikeyam (53)",
+     "v": "53",
+     "d": "आरात्रिकेण भवतीं किमु देवि देवीं । निर्मञ्छयिष्यतितरां ललिता प्रमोदात् । अन्यालयश्च नव मङ्गल गान पुष्पैः । प्राणार्बुदैरपि कचैरपि दासिकेयम् ॥५३॥",
+     "h": "आरात्रिकेण भवतीं किमु देवि देवीं । निर्मञ्छयिष्यतितरां ललिता प्रमोदात् । अन्यालयश्च नव मङ्गल गान पुष्पैः । प्राणार्बुदैरपि कचैरपि दासिकेयम् ॥५३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (goddess)! While Lalitā joyfully performs the ārati- ceremony to You, and the other sakhīs worship You with new, auspicious songs and flowers, can this maidservant, to whom You are dearer than billions of lives, worship You with her hair? (53)",
+     "h": "हे देवी! जब ललिता आनन्द से आपकी आरती करती हैं, और दूसरी सखियाँ नए मंगल-गीतों और फूलों से आपकी पूजा करती हैं, तब क्या यह दासी, जिसे आप करोड़ों प्राणों से भी प्यारी हैं, अपने केशों से आपकी पूजा कर सकेगी? (53)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ālīkulena lalitā pramukhena sārdham / ātanvatī tvam iha nirbhara narma goṣṭhīm / mat pāṇi kalpita manohara keli-talpam / ābhūṣayiṣyasi kadā svapanena devi (54)",
+     "v": "54",
+     "d": "आलीकुलेन ललिता प्रमुखेन सार्धम् । आतन्वती त्वमिह निर्भर नर्म गोष्ठीम् । मत्पाणि कल्पित मनोहर केलि तल्पम् । आभूषयिष्यसि कदा स्वपनेन देवि ॥५४॥",
+     "h": "आलीकुलेन ललिता प्रमुखेन सार्धम् । आतन्वती त्वमिह निर्भर नर्म गोष्ठीम् । मत्पाणि कल्पित मनोहर केलि तल्पम् । आभूषयिष्यसि कदा स्वपनेन देवि ॥५४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (goddess)! While You are absorbed in an intimate joking discussion with Your girlfriends, headed by Lalitā, I will make a beautiful playbed for You with my own hands. When will You decorate that bed by dreaming on it? (54)",
+     "h": "हे देवी! जब आप ललिता आदि सखियों के साथ अन्तरंग हँसी-मज़ाक की बातों में डूबी होंगी, तब मैं अपने हाथों से आपके लिए एक सुन्दर केलि-शय्या बनाऊँगी। कब आप उस शय्या पर सपने देखते हुए उसे सुशोभित करेंगी? (54)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "samvāhayiṣyati padau tava kiṅkarīyaṁ / hā rūpa mañjarir asau ca karāmbuje dve / yasmin manojña hṛdaye sadaye'nayo kiṁ / śrīmān bhaviṣyatitarāṁ śubha vāsaraḥ saḥ (55)",
+     "v": "55",
+     "d": "सम्वाहयिष्यति पदौ तव किङ्करीयं । हा रूप मञ्जरिरसौ च कराम्बुजे द्वे । यस्मिन्मनोज्ञ हृदये सदयेऽनयो किं । श्रीमान्भविष्यतितरां शुभ वासरः सः ॥५५॥",
+     "h": "सम्वाहयिष्यति पदौ तव किङ्करीयं । हा रूप मञ्जरिरसौ च कराम्बुजे द्वे । यस्मिन्मनोज्ञ हृदये सदयेऽनयो किं । श्रीमान्भविष्यतितरां शुभ वासरः सः ॥५५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Manojña Hṛdaye (girl with a beautiful heart) O Sadaye (merciful girl)! Will that beautiful, blessed day come when this maidservant of Yours will massage Your feet and Śrī Rūpa Mañjarī takes care of Your hands? (55)",
+     "h": "हे मनोज्ञ-हृदये (सुन्दर हृदय वाली), हे सदये (दयामयी)! क्या वह सुन्दर, धन्य दिन आएगा जब आपकी यह दासी आपके चरणों की मालिश करेगी और श्री रूप मञ्जरी आपके हाथों की सेवा करेंगी? (55)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "tavodgīrṇaṁ bhojyaṁ sumukhi kila kallola salilaṁ / tathā pādāmbhojāmṛtam iha mayā bhakti latayā / ayi premṇā sārdhaṁ praṇayi jana vargair bahu vidhair / aho labdhavyaṁ kiṁ pracuratara bhāgyodaya balaiḥ (56)",
+     "v": "56",
+     "d": "तवोद्गीर्णं भोज्यं सुमुखि किल कल्लोल सलिलं । तथा पादाम्भोजामृतमिह मया भक्ति लतया । अयि प्रेम्णा सार्धं प्रणयि जन वर्गैर्बहु विधैर् । अहो लब्धव्यं किं प्रचुरतर भाग्योदय बलैः ॥५६॥",
+     "h": "तवोद्गीर्णं भोज्यं सुमुखि किल कल्लोल सलिलं । तथा पादाम्भोजामृतमिह मया भक्ति लतया । अयि प्रेम्णा सार्धं प्रणयि जन वर्गैर्बहु विधैर् । अहो लब्धव्यं किं प्रचुरतर भाग्योदय बलैः ॥५६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sumukhi (fair-faced girl)! When will I, like a vine of devotion, on the strength of great arising fortune, obtain the remnants of food that You spat out along with Your gargling water and the water that has washed Your lotuslike feet? With love I shall enjoy it in so many ways along with Your other loving friends! (56)",
+     "h": "हे सुमुखी (सुन्दर मुख वाली)! कब मैं, भक्ति की एक लता की तरह, उदित होते महान् सौभाग्य के बल पर, आपके कुल्ले के जल के साथ थूके गए भोजन के अवशेष और आपके कमल जैसे चरणों को धोने वाला जल प्राप्त करूँगी? आपकी दूसरी प्रेममयी सखियों के साथ मैं प्रेम से उसका अनेक प्रकार से आस्वादन करूँगी! (56)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "bhojanāvasare devi snehena sva mukhāmbujāt / mahyaṁ tvad gata cittāyai kiṁ sudhās tvaṁ pradāsyasi (57)",
+     "v": "57",
+     "d": "भोजनावसरे देवि स्नेहेन स्व मुखाम्बुजात् । मह्यं त्वद्गत चित्तायै किं सुधास्त्वं प्रदास्यसि ॥५७॥",
+     "h": "भोजनावसरे देवि स्नेहेन स्व मुखाम्बुजात् । मह्यं त्वद्गत चित्तायै किं सुधास्त्वं प्रदास्यसि ॥५७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (goddess)! When will You, while You are eating, affectionately give me, whose heart is dedicated to You, the nectarean remnants from Your lotuslike mouth? (57)",
+     "h": "हे देवी! कब आप भोजन करते समय मुझे, जिसका हृदय आपको समर्पित है, स्नेह से अपने कमल-मुख का अमृतमय अवशेष देंगी? (57)"
+    }
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Cooking at Nandīśvara and Yaśodā’s love",
+   "title_hi": "नन्दीश्वर में रसोई और यशोदा का स्नेह",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "api bata rasavatyāḥ siddhaye mādhavasya / vrajapati puram udyad roma romā vrajantī / skhalita gatir udañcat svānta saukhyena kiṁ me / kvacid api nayanābhyāṁ lapsyase svāmini tvam (58)",
+     "v": "58",
+     "d": "अपि बत रसवत्याः सिद्धये माधवस्य । व्रजपति पुरमुद्यद्रोम रोमा व्रजन्ती । स्खलित गतिरुदञ्चत्स्वान्त सौख्येन किं मे । क्वचिदपि नयनाभ्यां लप्स्यसे स्वामिनि त्वम् ॥५८॥",
+     "h": "अपि बत रसवत्याः सिद्धये माधवस्य । व्रजपति पुरमुद्यद्रोम रोमा व्रजन्ती । स्खलित गतिरुदञ्चत्स्वान्त सौख्येन किं मे । क्वचिदपि नयनाभ्यां लप्स्यसे स्वामिनि त्वम् ॥५८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Svāmini (mistress)! Can I ever catch You with my eyes as You walk to the city of the king of Vraja to cook for Mādhava (Kṛṣṇa), Your gait faltering and Your hair standing on end out of joy? (58)",
+     "h": "हे स्वामिनी! क्या मैं कभी अपनी आँखों से आपको देख पाऊँगी, जब आप माधव (कृष्ण) के लिए रसोई बनाने व्रजराज की नगरी को जाती हैं, आपकी चाल लड़खड़ाती है और आनन्द से आपके रोंगटे खड़े हो जाते हैं? (58)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "pārśva-dvaye lalitayātha viśākhayā ca / tvaṁ sarvataḥ parijanaiś ca paraiḥ parītām / paścān mayā vibhṛta bhaṅgura madhya bhāgāṁ / kiṁ rūpa mañjarir iyaṁ pathi neṣyatīha (59)",
+     "v": "59",
+     "d": "पार्श्व द्वये ललितयाथ विशाखया च । त्वं सर्वतः परिजनैश्च परैः परीताम् । पश्चान्मया विभृत भङ्गुर मध्य भागां । किं रूप मञ्जरिरियं पथि नेष्यतीह ॥५९॥",
+     "h": "पार्श्व द्वये ललितयाथ विशाखया च । त्वं सर्वतः परिजनैश्च परैः परीताम् । पश्चान्मया विभृत भङ्गुर मध्य भागां । किं रूप मञ्जरिरियं पथि नेष्यतीह ॥५९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "Will Rūpa Mañjarī lead You on the path with Lalitā and Viśākhā on Your two sides, Your friends all around You, and me holding Your brittle waist from behind ? (59)",
+     "h": "क्या रूप मञ्जरी आपको मार्ग पर ले चलेंगी, आपके दोनों ओर ललिता और विशाखा होंगी, चारों ओर आपकी सखियाँ होंगी, और मैं पीछे से आपकी कोमल कमर थामे रहूँगी? (59)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "hamvā-ravair iha gavām api ballabānāṁ / kolāhalair vividha vandi kalāvatāṁ taiḥ / sambhrājate priyatayā vrajarāja sūnor / govardhanād api gurur vraja vanditād yaḥ (60)",
+     "v": "60",
+     "d": "हम्वा रवैरिह गवामपि बल्लबानां । कोलाहलैर्विविध वन्दि कलावतां तैः । सम्भ्राजते प्रियतया व्रजराज सूनोर् । गोवर्धनादपि गुरुर्व्रज वन्दिताद्यः ॥६०॥",
+     "h": "हम्वा रवैरिह गवामपि बल्लबानां । कोलाहलैर्विविध वन्दि कलावतां तैः । सम्भ्राजते प्रियतया व्रजराज सूनोर् । गोवर्धनादपि गुरुर्व्रज वन्दिताद्यः ॥६०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "Thus You arrive at Nandīśvara, the great abode of Nanda, the king of Vraja, which is filled with the bellowing of cows, the shouts of the cowherders and the different songs of panegyrists and artists, and which shines with love, being dearer to the prince of Vraja (Kṛṣṇa) than even Govardhana. (60)",
+     "h": "इस प्रकार आप व्रजराज नन्द के महान् धाम नन्दीश्वर पहुँचती हैं, जो गायों के रँभाने, ग्वालों की पुकारों और स्तुति-गायकों तथा कलाकारों के तरह-तरह के गीतों से भरा है, और जो प्रेम से दमकता है, क्योंकि वह व्रजराज-कुमार (कृष्ण) को गोवर्धन से भी अधिक प्यारा है। (60)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prāptāṁ nija praṇayinī prakaraiḥ parītāṁ / nandīśvaraṁ vraja mahendra mahālayaṁ tam / dūre nirīkṣya muditā tvaritaṁ dhaniṣṭhā / tvām ānayiṣyati kadā praṇayair mamāgre (61)",
+     "v": "61",
+     "d": "प्राप्तां निज प्रणयिनी प्रकरैः परीतां । नन्दीश्वरं व्रज महेन्द्र महालयं तम् । दूरे निरीक्ष्य मुदिता त्वरितं धनिष्ठा । त्वामानयिष्यति कदा प्रणयैर्ममाग्रे ॥६१॥",
+     "h": "प्राप्तां निज प्रणयिनी प्रकरैः परीतां । नन्दीश्वरं व्रज महेन्द्र महालयं तम् । दूरे निरीक्ष्य मुदिता त्वरितं धनिष्ठा । त्वामानयिष्यति कदा प्रणयैर्ममाग्रे ॥६१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "When You arrive in Nandīśvara You are surrounded by Your loving friends. When will I then see Dhaniṣṭhā quickly and lovingly taking You inside in front of me, after she sees You coming from afar? (61)",
+     "h": "जब आप नन्दीश्वर पहुँचती हैं, तो आप अपनी प्रेममयी सखियों से घिरी होती हैं। तब कब मैं देखूँगी कि धनिष्ठा आपको दूर से आते देखकर, मेरे सामने ही, जल्दी से और प्रेम से आपको भीतर ले जा रही हैं? (61)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prakṣālya pādakamale kuśale praviṣṭā / natvā vrajeśa mahiṣī prabhṛtī gurus tāḥ / hā kurvatī rasavatīṁ rasabhāk kadā tvaṁ / saṁmajjayiṣyasi kadā sukha sāgare mām (62)",
+     "v": "62",
+     "d": "प्रक्षाल्य पादकमले कुशले प्रविष्टा । नत्वा व्रजेश महिषी प्रभृती गुरुस्ताः । हा कुर्वती रसवतीं रसभाक्कदा त्वं । संमज्जयिष्यसि कदा सुख सागरे माम् ॥६२॥",
+     "h": "प्रक्षाल्य पादकमले कुशले प्रविष्टा । नत्वा व्रजेश महिषी प्रभृती गुरुस्ताः । हा कुर्वती रसवतीं रसभाक्कदा त्वं । संमज्जयिष्यसि कदा सुख सागरे माम् ॥६२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Kuśale (beautiful, auspicious girl)! You are an expert cook! After I washed Your lotuslike feet You enter into the kitchen and offer Your obeisances to the queen of Vraja (Yaśodā) and other superiors. When will You drown me in an ocean of bliss by doing this? (62)",
+     "h": "हे कुशले (सुन्दर, मंगलमयी)! आप निपुण रसोइया हैं! जब मैं आपके कमल जैसे चरण धो चुकती हूँ, तो आप रसोई में प्रवेश करती हैं और व्रज की रानी (यशोदा) तथा दूसरे बड़ों को प्रणाम करती हैं। कब आप ऐसा करके मुझे आनन्द के सागर में डुबो देंगी? (62)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "mādhavāya natavaktram ādṛtā bhojyapeya rasasañcayaṁ kramāt / tanvatī tvam iha rohiṇī kare devi phulla-vadanaṁ kadekṣyase (63)",
+     "v": "63",
+     "d": "माधवाय नतवक्त्रमादृता भोज्यपेय रससञ्चयं क्रमात् । तन्वती त्वमिह रोहिणी करे देवि फुल्ल वदनं कदेक्ष्यसे ॥६३॥",
+     "h": "माधवाय नतवक्त्रमादृता भोज्यपेय रससञ्चयं क्रमात् । तन्वती त्वमिह रोहिणी करे देवि फुल्ल वदनं कदेक्ष्यसे ॥६३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi, when can I see Your lowered blushing face affectionately looking at Mādhava while You collect all His food and drinks and place them in Rohiṇī's hands? (63)",
+     "h": "हे देवी, कब मैं आपका झुका हुआ, लज्जा से लाल मुख देखूँगी, जो माधव को स्नेह से निहार रहा हो, जब आप उनका सारा भोजन और पेय इकट्ठा करके रोहिणी के हाथों में रखती हैं? (63)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "bhojane guru sabhāsu kathañcin / mādhavena natadṛṣṭi madotkam / vīkṣyamānam iha te mukhapadmaṁ / modayiṣyasi kadā madhure mām (64)",
+     "v": "64",
+     "d": "भोजने गुरु सभासु कथञ्चिन् । माधवेन नतदृष्टि मदोत्कम् । वीक्ष्यमानमिह ते मुखपद्मं । मोदयिष्यसि कदा मधुरे माम् ॥६४॥",
+     "h": "भोजने गुरु सभासु कथञ्चिन् । माधवेन नतदृष्टि मदोत्कम् । वीक्ष्यमानमिह ते मुखपद्मं । मोदयिष्यसि कदा मधुरे माम् ॥६४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Madhure (sweet girl)! When will You gladden me when I see Mādhava glancing at Your joyful and eager lotusface with lowered eyes as He sits in the dining room with His superiors? (64)",
+     "h": "हे मधुरे (मधुर कन्या)! कब आप मुझे आनन्दित करेंगी, जब मैं देखूँगी कि अपने बड़ों के साथ भोजन-कक्ष में बैठे माधव झुकी आँखों से आपके आनन्दित और उत्सुक कमल-मुख की ओर देख रहे हैं? (64)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ayi vipinam aṭantaṁ saurabheyī kulānāṁ / vraja nṛpati kumāraṁ rakṣaṇe dīkṣitaṁ tam / vikala mati jananyā lālyamānaṁ kadā tvaṁ / smita madhura kapolaṁ vīkṣyase vīkṣyamāṇā (65)",
+     "v": "65",
+     "d": "अयि विपिनमटन्तं सौरभेयी कुलानां । व्रज नृपति कुमारं रक्षणे दीक्षितं तम् । विकल मति जनन्या लाल्यमानं कदा त्वं । स्मित मधुर कपोलं वीक्ष्यसे वीक्ष्यमाणा ॥६५॥",
+     "h": "अयि विपिनमटन्तं सौरभेयी कुलानां । व्रज नृपति कुमारं रक्षणे दीक्षितं तम् । विकल मति जनन्या लाल्यमानं कदा त्वं । स्मित मधुर कपोलं वीक्ष्यसे वीक्ष्यमाणा ॥६५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "When will the prince of Vraja (Kṛṣṇa) glance at You with His smiling face as He goes out to wander in the forest with the Surabhī- cows, in whose care He was initiated, being cuddled by His worried mother? (65)",
+     "h": "कब व्रजराज-कुमार (कृष्ण) मुस्कुराते मुख से आपकी ओर देखेंगे, जब वे अपनी चिन्तित माँ के दुलार के बीच उन सुरभी गायों के साथ वन में घूमने निकलते हैं, जिनकी देखभाल की दीक्षा उन्हें दी गई है? (65)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "goṣṭheśayātha kutukāc chapathādi pūrvaṁ / susnigdhayā sumukhi mātṛ parārdhato'pi / hā hrīmati priya-gaṇaiḥ saha bhojyamānāṁ / kiṁ tvāṁ nirīkṣya hṛdaye mudam adya lapsye (66)",
+     "v": "66",
+     "d": "गोष्ठेशयाथ कुतुकाच्छपथादि पूर्वं । सुस्निग्धया सुमुखि मातृ परार्धतोऽपि । हा ह्रीमति प्रिय गणैः सह भोज्यमानां । किं त्वां निरीक्ष्य हृदये मुदमद्य लप्स्ये ॥६६॥",
+     "h": "गोष्ठेशयाथ कुतुकाच्छपथादि पूर्वं । सुस्निग्धया सुमुखि मातृ परार्धतोऽपि । हा ह्रीमति प्रिय गणैः सह भोज्यमानां । किं त्वां निरीक्ष्य हृदये मुदमद्य लप्स्ये ॥६६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Hrīmati (shy girl) Sumukhi (fair-faced girl)! When will my heart feel great joy when I see the Queen of Vraja (Yaśodā), who is more affectionate than billions of mothers, taking eager oaths to make You sit down to eat with Your friends? (66)",
+     "h": "हे ह्रीमती (लज्जाशील) सुमुखी! कब मेरा हृदय बड़े आनन्द का अनुभव करेगा, जब मैं देखूँगी कि करोड़ों माताओं से भी अधिक स्नेहमयी व्रज की रानी (यशोदा) आपको सखियों के साथ भोजन पर बिठाने के लिए उत्सुकता से सौगन्धें दे रही हैं? (66)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "āliṅganena śirasaḥ paricumbanena / snehāvalokana bhareṇa ca khañjanākṣi / goṣṭheśayā nava vadhūm iva lālyamānāṁ / tvaṁ prekṣya kiṁ hṛdi mahotsavam ātaniṣye (67)",
+     "v": "67",
+     "d": "आलिङ्गनेन शिरसः परिचुम्बनेन । स्नेहावलोकन भरेण च खञ्जनाक्षि । गोष्ठेशया नव वधूमिव लाल्यमानां । त्वं प्रेक्ष्य किं हृदि महोत्सवमातनिष्ये ॥६७॥",
+     "h": "आलिङ्गनेन शिरसः परिचुम्बनेन । स्नेहावलोकन भरेण च खञ्जनाक्षि । गोष्ठेशया नव वधूमिव लाल्यमानां । त्वं प्रेक्ष्य किं हृदि महोत्सवमातनिष्ये ॥६७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Khañjanākṣi (girl with eyes as restless as wagtail birds) ! When will I feel a great festival of joy in my heart when I see You being cuddled by the Queen of Vraja, who embraces You, kisses Your head and lovingly stares at You as if You are Her newly married daughter-in-law? (67)",
+     "h": "हे खञ्जनाक्षी (खञ्जन पक्षी जैसी चंचल आँखों वाली)! कब मेरे हृदय में आनन्द का महोत्सव होगा, जब मैं देखूँगी कि व्रज की रानी आपको दुलार रही हैं — आपको गले लगा रही हैं, आपका सिर चूम रही हैं और प्रेम से आपको ऐसे निहार रही हैं मानो आप उनकी नई ब्याही बहू हों? (67)"
+    }
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Midday pastimes at Rādhā-kuṇḍa",
+   "title_hi": "राधाकुण्ड पर मध्याह्न-लीलाएँ",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ha rūpa mañjari sakhi praṇayena devīṁ / tvad bāhu datta bhuja vallarim āyatākṣīm / paścād ahaṁ kalita kāma taraṅga raṅgāṁ / neṣyāmi kiṁ hari-vibhūṣita keli-kuñjam (68)",
+     "v": "68",
+     "d": "ह रूप मञ्जरि सखि प्रणयेन देवीं । त्वद्बाहु दत्त भुज वल्लरिमायताक्षीम् । पश्चादहं कलित काम तरङ्ग रङ्गां । नेष्यामि किं हरि विभूषित केलि कुञ्जम् ॥६८॥",
+     "h": "ह रूप मञ्जरि सखि प्रणयेन देवीं । त्वद्बाहु दत्त भुज वल्लरिमायताक्षीम् । पश्चादहं कलित काम तरङ्ग रङ्गां । नेष्यामि किं हरि विभूषित केलि कुञ्जम् ॥६८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O my dear friend Rūpa Mañjari! When can I walk behind you when you lovingly take wide-eyed goddess Rādhikā, who is moved by waves of desire, to the playgrove that is decorated by Śrī Hari, as She holds Her vine-like arm with yours? (68)",
+     "h": "मेरी प्यारी सखी रूप मञ्जरी! कब मैं तुम्हारे पीछे-पीछे चल सकूँगी, जब तुम कामना की लहरों से विह्वल, बड़ी-बड़ी आँखों वाली देवी राधिका को, जो अपनी लता जैसी भुजा तुम्हारी भुजा में डाले हैं, प्रेम से श्री हरि द्वारा सजाए गए केलि-कुञ्ज में ले जाओगी? (68)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sākaṁ tvayā sakhi nikuñja-gṛhe sarasyāḥ / svasyās taṭe kusuma-bhāvita bhūṣaṇena / śṛṅgāritaṁ vidadhatī priyam īśvarī sā / hā hā bhaviṣyati mad īkṣaṇa gocaraḥ kim (69)",
+     "v": "69",
+     "d": "साकं त्वया सखि निकुञ्ज गृहे सरस्याः । स्वस्यास्तटे कुसुम भावित भूषणेन । शृङ्गारितं विदधती प्रियमीश्वरी सा । हा हा भविष्यति मदीक्षण गोचरः किम् ॥६९॥",
+     "h": "साकं त्वया सखि निकुञ्ज गृहे सरस्याः । स्वस्यास्तटे कुसुम भावित भूषणेन । शृङ्गारितं विदधती प्रियमीश्वरी सा । हा हा भविष्यति मदीक्षण गोचरः किम् ॥६९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "My dear friend Rūpa Mañjari! When will I be able to see you with my mistress decorating Her dearest One with flower-ornaments in the grove-cottage on the bank of Her own lake ? (69)",
+     "h": "मेरी प्यारी सखी रूप मञ्जरी! कब मैं तुम्हें मेरी स्वामिनी के साथ उनके अपने कुण्ड के तट पर कुञ्ज-कुटीर में उनके प्रियतम को फूलों के आभूषणों से सजाते हुए देख सकूँगी? (69)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "śrutvā vicakṣaṇa mukhād vrajarāja sūnoḥ / śastābhisāra samayaṁ subhage'tra hṛṣṭā / sūkṣmāmbaraiḥ kusuma saṅskṛta karṇapūra / hārādibhiś ca bhavatīṁ kim alaṅkariṣye (70)",
+     "v": "70",
+     "d": "श्रुत्वा विचक्षण मुखाद्व्रजराज सूनोः । शस्ताभिसार समयं सुभगेऽत्र हृष्टा । सूक्ष्माम्बरैः कुसुम सङ्स्कृत कर्णपूर । हारादिभिश्च भवतीं किमलङ्करिष्ये ॥७०॥",
+     "h": "श्रुत्वा विचक्षण मुखाद्व्रजराज सूनोः । शस्ताभिसार समयं सुभगेऽत्र हृष्टा । सूक्ष्माम्बरैः कुसुम सङ्स्कृत कर्णपूर । हारादिभिश्च भवतीं किमलङ्करिष्ये ॥७०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Subhage (beautiful or auspicious girl)! Can I joyfully decorate You with fine garments, floral earrings, necklaces and so after hearing from the parrot Vicakṣaṇa that the prince of Vraja has gone out for His excellent noontime meeting with You? (70)",
+     "h": "हे सुभगे (सुन्दर या मंगलमयी)! क्या मैं तोते विचक्षण से यह सुनकर कि व्रजराज-कुमार आपके साथ अपने उत्तम मध्याह्न-मिलन के लिए निकल पड़े हैं, आनन्द से आपको महीन वस्त्रों, फूलों के कुण्डलों, हारों आदि से सजा सकूँगी? (70)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "nānā puṣpair kvaṇita madhupair devi saṁbhāvitābhir / mālābhis tad ghusṛṇa vilasat kāma-citrālibhiś ca / rājad dvāre sapadi madanānandadābhikhya gehe / mallī-jātaiḥ śaśimukhi kadā talpam ākalpayāmi (71)",
+     "v": "71",
+     "d": "नाना पुष्पैर्क्वणित मधुपैर्देवि संभाविताभिर् । मालाभिस्तद्घुसृण विलसत्काम चित्रालिभिश्च । राजद्द्वारे सपदि मदनानन्ददाभिख्य गेहे । मल्ली जातैः शशिमुखि कदा तल्पमाकल्पयामि ॥७१॥",
+     "h": "नाना पुष्पैर्क्वणित मधुपैर्देवि संभाविताभिर् । मालाभिस्तद्घुसृण विलसत्काम चित्रालिभिश्च । राजद्द्वारे सपदि मदनानन्ददाभिख्य गेहे । मल्ली जातैः शशिमुखि कदा तल्पमाकल्पयामि ॥७१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Śaśimukhi (moonfaced girl)! O Devi (goddess)! When will I make a bed of Jasmine-flowers for You in the cottage in Madanānandada-kuñja (the grove which gives joy to Cupid) which has beautiful gates and erotic vermilion pictures hanging in it, hung with garlands made of various flowers surrounded by humming bees? (71)",
+     "h": "हे शशिमुखी (चन्द्रमुखी)! हे देवी! कब मैं मदनानन्दद-कुञ्ज (कामदेव को आनन्द देने वाले कुञ्ज) की उस कुटिया में आपके लिए चमेली के फूलों की शय्या बनाऊँगी, जिसके द्वार सुन्दर हैं, जिसमें सिन्दूर से बने शृंगारिक चित्र टँगे हैं, और जो गुनगुनाते भौंरों से घिरी तरह-तरह के फूलों की मालाओं से सजी है? (71)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "śrī rūpa mañjari karārcita pādapadma / goṣṭhendra-nandana bhujārpita mastakāyāḥ / hā modataḥ kanaka-gauri padāravinda / samvāhanāni śanakais tava kiṁ kariṣye (72)",
+     "v": "72",
+     "d": "श्री रूप मञ्जरि करार्चित पादपद्म । गोष्ठेन्द्र नन्दन भुजार्पित मस्तकायाः । हा मोदतः कनक गौरि पदारविन्द । सम्वाहनानि शनकैस्तव किं करिष्ये ॥७२॥",
+     "h": "श्री रूप मञ्जरि करार्चित पादपद्म । गोष्ठेन्द्र नन्दन भुजार्पित मस्तकायाः । हा मोदतः कनक गौरि पदारविन्द । सम्वाहनानि शनकैस्तव किं करिष्ये ॥७२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Kanaka Gauri (golden girl)! Can I carefully and happily massage Your lotus feet while Śrī Rūpa Mañjarī massages the lotus feet of the prince of Vraja (Kṛṣṇa), in whose arm You have placed Your head? (72)",
+     "h": "हे कनक-गौरी (सुनहरी)! क्या मैं सावधानी से और आनन्द से आपके चरण-कमलों की मालिश कर सकूँगी, जबकि श्री रूप मञ्जरी व्रजराज-कुमार (कृष्ण) के चरण-कमलों की मालिश कर रही हों, जिनकी भुजा पर आपने अपना सिर रखा है? (72)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "govardhanādri nikaṭe mukuṭena narma / līlā vidagdha śirasāṁ madhusūdanena / dānac chalena bhavatīm avaruddhyamānāṁ / drakṣyāmi kiṁ bhrukuṭi darpita netra-yugmām (73)",
+     "v": "73",
+     "d": "गोवर्धनाद्रि निकटे मुकुटेन नर्म । लीला विदग्ध शिरसां मधुसूदनेन । दानच्छलेन भवतीमवरुद्ध्यमानां । द्रक्ष्यामि किं भ्रुकुटि दर्पित नेत्र युग्माम् ॥७३॥",
+     "h": "गोवर्धनाद्रि निकटे मुकुटेन नर्म । लीला विदग्ध शिरसां मधुसूदनेन । दानच्छलेन भवतीमवरुद्ध्यमानां । द्रक्ष्यामि किं भ्रुकुटि दर्पित नेत्र युग्माम् ॥७३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "Madhusūdana is the crest-jewel of clever pranksters! One day He obstructs Your path on the pretext of collecting tax from You as You are walking near Govardhana Hill! Will I then see Your proud eyes crowned with frowned eyebrows? (73)",
+     "h": "मधुसूदन चतुर नटखटों के शिरोमणि हैं! एक दिन जब आप गोवर्धन पर्वत के पास से जा रही होती हैं, तो वे आपसे कर (दान) वसूलने के बहाने आपका रास्ता रोक लेते हैं! क्या तब मैं तनी हुई भौंहों से सजी आपकी गर्व-भरी आँखें देखूँगी? (73)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "tava tanuvara gandhāsaṅgi vātena candrā- / vali kara kṛta mallī-keli-talpāc chalena / madhura-mukhi mukundaṁ kuṇḍatīre milantaṁ / madhupam iva kadāhaṁ vīkṣya darpaṁ kariṣye (74)",
+     "v": "74",
+     "d": "तव तनुवर गन्धासङ्गि वातेन चन्द्रा । वलि कर कृत मल्ली केलि तल्पाच्छलेन । मधुर मुखि मुकुन्दं कुण्डतीरे मिलन्तं । मधुपमिव कदाहं वीक्ष्य दर्पं करिष्ये ॥७४॥",
+     "h": "तव तनुवर गन्धासङ्गि वातेन चन्द्रा । वलि कर कृत मल्ली केलि तल्पाच्छलेन । मधुर मुखि मुकुन्दं कुण्डतीरे मिलन्तं । मधुपमिव कदाहं वीक्ष्य दर्पं करिष्ये ॥७४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Madhura-mukhi (sweet-faced girl)! When the wind carries Your excellent bodily fragrance to Candrāvalī's handmade playbed, where Mukunda enjoys with her, Kṛṣṇa finds a clever excuse to meet You on the shore of Your lake (Rādhākuṇḍa), like a bumblebee leaving an inferior flower. When will I proudly witness this? (74)",
+     "h": "हे मधुर-मुखी (मधुर मुख वाली)! जब हवा आपकी उत्तम देह-सुगन्ध को चन्द्रावली की हाथ से बनी केलि-शय्या तक ले जाती है, जहाँ मुकुन्द उसके साथ विहार कर रहे होते हैं, तो कृष्ण किसी घटिया फूल को छोड़ने वाले भौंरे की तरह, कोई चतुर बहाना बनाकर आपसे आपके कुण्ड (राधाकुण्ड) के तट पर मिलने आ जाते हैं। कब मैं गर्व से यह देखूँगी? (74)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "samantād unmatta bhramara-kula jhaṅkāra nikarair / lasat padma stomair api vihaga rāvair api param / sakhīvṛndaiḥ svīyaiḥ sarasi madhure prāṇapatinā / kadā drakṣyāmas te śaśimukhi navaṁ keli nivaham (75)",
+     "v": "75",
+     "d": "समन्तादुन्मत्त भ्रमर कुल झङ्कार निकरैर् । लसत्पद्म स्तोमैरपि विहग रावैरपि परम् । सखीवृन्दैः स्वीयैः सरसि मधुरे प्राणपतिना । कदा द्रक्ष्यामस्ते शशिमुखि नवं केलि निवहम् ॥७५॥",
+     "h": "समन्तादुन्मत्त भ्रमर कुल झङ्कार निकरैर् । लसत्पद्म स्तोमैरपि विहग रावैरपि परम् । सखीवृन्दैः स्वीयैः सरसि मधुरे प्राणपतिना । कदा द्रक्ष्यामस्ते शशिमुखि नवं केलि निवहम् ॥७५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Śaśimukhi (moonfaced girl)! When will we witness Your ever- fresh water sports with the Lord of Your heart and Your friends all together in Your own sweet lake, which is filled with many lotus flowers and surrounded by singing birds and humming bees? (75)",
+     "h": "हे शशिमुखी (चन्द्रमुखी)! कब हम आपको आपके प्राणनाथ और आपकी सखियों के साथ मिलकर आपके अपने मधुर सरोवर में नित्य-नवीन जल-क्रीड़ा करते देखेंगी, जो अनेक कमलों से भरा है और गाते पक्षियों तथा गुनगुनाते भौंरों से घिरा है? (75)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sarovara lasat taṭe madhupa guñji kuñjāntare / sphuṭat kusuma saṅkule vividha puṣpa saṅghair mudā / ariṣṭajayinā kadā tava varoru bhūṣāvidhir / vidhāsyata iha priyaṁ mama sukhābdhim ātanvatā (76)",
+     "v": "76",
+     "d": "सरोवर लसत्तटे मधुप गुञ्जि कुञ्जान्तरे । स्फुटत्कुसुम सङ्कुले विविध पुष्प सङ्घैर्मुदा । अरिष्टजयिना कदा तव वरोरु भूषाविधिर् । विधास्यत इह प्रियं मम सुखाब्धिमातन्वता ॥७६॥",
+     "h": "सरोवर लसत्तटे मधुप गुञ्जि कुञ्जान्तरे । स्फुटत्कुसुम सङ्कुले विविध पुष्प सङ्घैर्मुदा । अरिष्टजयिना कदा तव वरोरु भूषाविधिर् । विधास्यत इह प्रियं मम सुखाब्धिमातन्वता ॥७६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Varoru (nicely thighed girl)! When will the ocean of my bliss expand when I see You being decorated with flowers by joyful Kṛṣṇa, the victor over Ariṣṭāsura, in a grove with many blooming flowers and humming bees on the beautiful bank of Your lake? (76)",
+     "h": "हे वरोरु (सुन्दर जंघाओं वाली)! कब मेरे आनन्द का सागर उमड़ उठेगा, जब मैं देखूँगी कि आपके कुण्ड के सुन्दर तट पर, अनेक खिले फूलों और गुनगुनाते भौंरों वाले कुञ्ज में, अरिष्टासुर को जीतने वाले आनन्दित कृष्ण आपको फूलों से सजा रहे हैं? (76)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sphītasvāntaṁ kayācit sarabhasam acireṇārpyamāṇair darodyan / nānā puṣporu guñjā-phala nikara lasat keki-piñcha prapañcaiḥ / sotkampaṁ racyamānaḥ kṛtaruci hariṇotphullamaṅgaṁ vahantyāḥ / svāminyāḥ keśapāśaḥ kim u mama nayanānandam uccair vidhātā (77)",
+     "v": "77",
+     "d": "स्फीतस्वान्तं कयाचित्सरभसमचिरेणार्प्यमाणैर्दरोद्यन् । नाना पुष्पोरु गुञ्जा फल निकर लसत्केकि पिञ्छ प्रपञ्चैः । सोत्कम्पं रच्यमानः कृतरुचि हरिणोत्फुल्लमङ्गं वहन्त्याः । स्वामिन्याः केशपाशः किमु मम नयनानन्दमुच्चैर्विधाता ॥७७॥",
+     "h": "स्फीतस्वान्तं कयाचित्सरभसमचिरेणार्प्यमाणैर्दरोद्यन् । नाना पुष्पोरु गुञ्जा फल निकर लसत्केकि पिञ्छ प्रपञ्चैः । सोत्कम्पं रच्यमानः कृतरुचि हरिणोत्फुल्लमङ्गं वहन्त्याः । स्वामिन्याः केशपाशः किमु मम नयनानन्दमुच्चैर्विधाता ॥७७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "Will the joy of my eyes increase when I see one maiden swiftly and happily bringing various blooming flowers, big guñjā-beads and peacockfeathers? While Hari makes the braid of my Svāminī with this He shivers and Her whole body blooms up with goosepimples! (77)",
+     "h": "क्या मेरी आँखों का आनन्द बढ़ेगा, जब मैं देखूँगी कि एक कन्या जल्दी-जल्दी और प्रसन्नता से तरह-तरह के खिले फूल, बड़े गुंजा-फल और मोर-पंख ला रही है? इनसे मेरी स्वामिनी की वेणी गूँथते समय हरि काँप उठते हैं और स्वामिनी का पूरा शरीर रोमांच से खिल उठता है! (77)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "mādhavaṁ madana keli vibhrame / mattayā sarasijena bhavatyā / tāḍitaṁ sumukhi vīkṣya kim tv iyaṁ / gūḍha hāsya vadanā bhaviṣyati (78)",
+     "v": "78",
+     "d": "माधवं मदन केलि विभ्रमे । मत्तया सरसिजेन भवत्या । ताडितं सुमुखि वीक्ष्य किम्त्वियं । गूढ हास्य वदना भविष्यति ॥७८॥",
+     "h": "माधवं मदन केलि विभ्रमे । मत्तया सरसिजेन भवत्या । ताडितं सुमुखि वीक्ष्य किम्त्वियं । गूढ हास्य वदना भविष्यति ॥७८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sumukhi (fairfaced girl)! When will I secretly smile when I see You proudly and in excitement beating Mādhava with Your playlotus during Your lovesports? (78)",
+     "h": "हे सुमुखी! कब मैं छिपकर मुस्कुराऊँगी, जब मैं देखूँगी कि प्रेम-क्रीड़ा में आप गर्व और उत्तेजना से अपने लीला-कमल से माधव को मार रही हैं? (78)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sulalita nija bāhvāśliṣṭa goṣṭhendra sūnoḥ / subalitatara bāhvāśleṣa dīvyan natāṁsa / madhura madana gānaṁ tanvatī tena sārddhaṁ / subhaga-mukhi mudaṁ me hā kadā dāsyasi tvam (79)",
+     "v": "79",
+     "d": "सुललित निज बाह्वाश्लिष्ट गोष्ठेन्द्र सूनोः । सुबलिततर बाह्वाश्लेष दीव्यन्नतांस । मधुर मदन गानं तन्वती तेन सार्द्धं । सुभग मुखि मुदं मे हा कदा दास्यसि त्वम् ॥७९॥",
+     "h": "सुललित निज बाह्वाश्लिष्ट गोष्ठेन्द्र सूनोः । सुबलिततर बाह्वाश्लेष दीव्यन्नतांस । मधुर मदन गानं तन्वती तेन सार्द्धं । सुभग मुखि मुदं मे हा कदा दास्यसि त्वम् ॥७९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Subhaga Mukhi (fairfaced girl)! When will You give me great joy, singing sweet lovesongs with the prince of Vraja, while You embrace Him with Your very graceful arms and He holds His strong arm on Your low shoulders? (79)",
+     "h": "हे सुभग-मुखी (सुन्दर मुख वाली)! कब आप मुझे बड़ा आनन्द देंगी, व्रजराज-कुमार के साथ मधुर प्रेम-गीत गाते हुए, जब आप अपनी अति ललित भुजाओं से उन्हें आलिंगन किए होंगी और वे अपनी बलिष्ठ भुजा आपके झुके कन्धों पर रखे होंगे? (79)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "jitvā pāśaka khelāyām ācchidya muralīṁ hareḥ / kṣiptāṁ mayi tvayā devi gopayiṣyāmi tāṁ kadā (80)",
+     "v": "80",
+     "d": "जित्वा पाशक खेलायामाच्छिद्य मुरलीं हरेः । क्षिप्तां मयि त्वया देवि गोपयिष्यामि तां कदा ॥८०॥",
+     "h": "जित्वा पाशक खेलायामाच्छिद्य मुरलीं हरेः । क्षिप्तां मयि त्वया देवि गोपयिष्यामि तां कदा ॥८०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi, when You defeat Hari in a dice game You snatch away His flute. When will You throw it to me, so that I can hide it somewhere? (80)",
+     "h": "हे देवी, जब आप पासों के खेल में हरि को हराकर उनकी बाँसुरी छीन लेती हैं, तो कब आप उसे मेरी ओर फेंकेंगी, ताकि मैं उसे कहीं छिपा दूँ? (80)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ayi sumukhi kadāhaṁ mālatī kelitalpe / madhura madhura goṣṭhīṁ vibhratīṁ vallabhena / manasija sukhade'smin mandire smera gaṇḍāṁ / sa pulaka tanur eṣa tvaṁ kadā vījayāmi (81)",
+     "v": "81",
+     "d": "अयि सुमुखि कदाहं मालती केलितल्पे । मधुर मधुर गोष्ठीं विभ्रतीं वल्लभेन । मनसिज सुखदेऽस्मिन्मन्दिरे स्मेर गण्डां । स पुलक तनुरेष त्वं कदा वीजयामि ॥८१॥",
+     "h": "अयि सुमुखि कदाहं मालती केलितल्पे । मधुर मधुर गोष्ठीं विभ्रतीं वल्लभेन । मनसिज सुखदेऽस्मिन्मन्दिरे स्मेर गण्डां । स पुलक तनुरेष त्वं कदा वीजयामि ॥८१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sumukhi (fair-faced girl)! When will I have goosepimples of ecstasy all over my body as I fan You in a temple that gives bliss to Cupid, where You enjoy ever-so-sweet talks with Your lover, Your cheeks blossoming with a smile as You lie on a playbed made of Mālatī-flowers? (81)",
+     "h": "हे सुमुखी! कब मेरे पूरे शरीर पर आनन्द से रोमांच हो उठेगा, जब मैं कामदेव को आनन्द देने वाले उस मन्दिर में आपको पंखा झलूँगी, जहाँ आप मालती-फूलों की केलि-शय्या पर लेटी, मुस्कान से खिले गालों के साथ, अपने प्रियतम से अत्यन्त मधुर बातें करती हैं? (81)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "āyātodyat kamala-vadane hanta līlābhisārād / gatyāṭopaiḥ śrama vilulitaṁ devi pādābja yugmam / snehāt samvāhayitum api hrī puñja mūrte'py alajjaṁ / nāma grāhaṁ nija janam imaṁ hā kadā notsyasi tvam (82)",
+     "v": "82",
+     "d": "आयातोद्यत्कमल वदने हन्त लीलाभिसाराद् । गत्याटोपैः श्रम विलुलितं देवि पादाब्ज युग्मम् । स्नेहात्सम्वाहयितुमपि ह्री पुञ्ज मूर्तेऽप्यलज्जं । नाम ग्राहं निज जनमिमं हा कदा नोत्स्यसि त्वम् ॥८२॥",
+     "h": "आयातोद्यत्कमल वदने हन्त लीलाभिसाराद् । गत्याटोपैः श्रम विलुलितं देवि पादाब्ज युग्मम् । स्नेहात्सम्वाहयितुमपि ह्री पुञ्ज मूर्तेऽप्यलज्जं । नाम ग्राहं निज जनमिमं हा कदा नोत्स्यसि त्वम् ॥८२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Rādhe with a face like a fully blooming lotus flower! When You go out to meet Kṛṣṇa at night Your swiftly moving feet become afflicted with fatigue. O Devi! When will You, although You are shyness personified, call me by name to massage those lotus feet? Then I know that You have accepted me as Your own! (82)",
+     "h": "हे खिले कमल जैसे मुख वाली राधे! जब आप रात को कृष्ण से मिलने निकलती हैं, तो तेज़ी से चलते आपके चरण थकान से पीड़ित हो जाते हैं। हे देवी! कब आप, लज्जा की साक्षात् मूर्ति होते हुए भी, उन चरण-कमलों की मालिश के लिए मुझे नाम से पुकारेंगी? तब मैं जानूँगी कि आपने मुझे अपना लिया है! (82)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "hā naptri rādhe tava sūrya bhakteḥ / kālaḥ samutpanna itaḥ kuto'si / itīva roṣān mukharā lapanti / sudheva kiṁ māṁ sukhayiṣyatīha (83)",
+     "v": "83",
+     "d": "हा नप्त्रि राधे तव सूर्य भक्तेः । कालः समुत्पन्न इतः कुतोऽसि । इतीव रोषान्मुखरा लपन्ति । सुधेव किं मां सुखयिष्यतीह ॥८३॥",
+     "h": "हा नप्त्रि राधे तव सूर्य भक्तेः । कालः समुत्पन्न इतः कुतोऽसि । इतीव रोषान्मुखरा लपन्ति । सुधेव किं मां सुखयिष्यतीह ॥८३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "\"O Rādhe! O Granddaughter! The time has come for Your worship of the sungod! Where are You?\" Will these angry words of Mukharā sound like nectar to me and make me happy? (83)",
+     "h": "\"ओ राधे! ओ नातिन! तुम्हारी सूर्य-पूजा का समय हो गया है! कहाँ हो तुम?\" क्या मुखरा के ये क्रोध भरे वचन मुझे अमृत जैसे लगेंगे और मुझे प्रसन्न करेंगे? (83)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "devi bhāṣita pīyūṣaṁ smita karpūra vāsitam / śrotrābhyāṁ nayanābhyāṁ te kiṁ nu seviṣyate mayā (84)",
+     "v": "84",
+     "d": "देवि भाषित पीयूषं स्मित कर्पूर वासितम् । श्रोत्राभ्यां नयनाभ्यां ते किं नु सेविष्यते मया ॥८४॥",
+     "h": "देवि भाषित पीयूषं स्मित कर्पूर वासितम् । श्रोत्राभ्यां नयनाभ्यां ते किं नु सेविष्यते मया ॥८४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi (goddess)! Can I serve Your nectarean words with My ears and Your camphor-scented smile with My eyes? (84)",
+     "h": "हे देवी! क्या मैं अपने कानों से आपके अमृतमय वचनों की और अपनी आँखों से आपकी कपूर-सुगन्धित मुस्कान की सेवा कर सकूँगी? (84)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kusuma cayana khelāṁ kurvatī tvaṁ parītā / rasa kuṭila sakhībhiḥ prāṇanāthena sārdham / kapaṭa kalaha kelyā kvāpi roṣeṇa bhinnā / mama mudam ativelaṁ dhāsyase suvrate kim (85)",
+     "v": "85",
+     "d": "कुसुम चयन खेलां कुर्वती त्वं परीता । रस कुटिल सखीभिः प्राणनाथेन सार्धम् । कपट कलह केल्या क्वापि रोषेण भिन्ना । मम मुदमतिवेलं धास्यसे सुव्रते किम् ॥८५॥",
+     "h": "कुसुम चयन खेलां कुर्वती त्वं परीता । रस कुटिल सखीभिः प्राणनाथेन सार्धम् । कपट कलह केल्या क्वापि रोषेण भिन्ना । मम मुदमतिवेलं धास्यसे सुव्रते किम् ॥८५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Suvrate (dedicated girl)! Will you increase my bliss by falsely and angrily quarreling with the Lord of Your heart, being supported by Your girlfriends, who are expert in helping You in Your loving tricks while You play the flowerpicking game? (85)",
+     "h": "हे सुव्रते (समर्पित कन्या)! फूल चुनने के खेल में, प्रेम की चालबाज़ियों में आपकी सहायता करने में निपुण सखियों का साथ पाकर, अपने प्राणनाथ से झूठ-मूठ क्रोध से झगड़कर क्या आप मेरा आनन्द बढ़ाएँगी? (85)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "nānā vidhaiḥ pṛthula kāku-bharair asahyaiḥ / saṁprārthitaḥ priyatayā tava mādhavena / tvan māna-bhaṅga vidhaye sadaye jano'yaṁ / vyagraḥ patiṣyati kadā lalitā padānte (86)",
+     "v": "86",
+     "d": "नाना विधैः पृथुल काकु भरैरसह्यैः । संप्रार्थितः प्रियतया तव माधवेन । त्वन्मान भङ्ग विधये सदये जनोऽयं । व्यग्रः पतिष्यति कदा ललिता पदान्ते ॥८६॥",
+     "h": "नाना विधैः पृथुल काकु भरैरसह्यैः । संप्रार्थितः प्रियतया तव माधवेन । त्वन्मान भङ्ग विधये सदये जनोऽयं । व्यग्रः पतिष्यति कदा ललिता पदान्ते ॥८६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sadaye (merciful girl)! When will this maiden, after Mādhava piteously petitioned her in so many unbearable ways. knowing her to be very dear to You, anxiously fall at Lalitā's feet to plead for Him, trying to soothe Your pique at Him? (86)",
+     "h": "हे सदये (दयामयी)! कब यह कन्या, जब माधव उसे आपकी अत्यन्त प्रिय जानकर अनेक असहनीय ढंग से दीनता से विनती कर चुके होंगे, उनकी ओर से आपका मान शान्त करने के लिए व्याकुल होकर ललिता के चरणों में गिरकर उनके लिए विनती करेगी? (86)"
+    }
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Festivals, lessons and secret services",
+   "title_hi": "उत्सव, शिक्षा और गुप्त सेवाएँ",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "prītyā maṅgala gīta nṛtya vilasad vīṇādi vādyotsavaiḥ / śuddhānāṁ payasāṁ ghaṭair bahu vidhaiḥ saṁvāsitānāṁ bhṛśam / vṛndāraṇya mahādhipatya vidhaye yaḥ paurṇamāsyā svayaṁ / dhīre saṁvihitaḥ sa kiṁ tava mahāseko mayā drakṣyate (87)",
+     "v": "87",
+     "d": "प्रीत्या मङ्गल गीत नृत्य विलसद्वीणादि वाद्योत्सवैः । शुद्धानां पयसां घटैर्बहु विधैः संवासितानां भृशम् । वृन्दारण्य महाधिपत्य विधये यः पौर्णमास्या स्वयं । धीरे संविहितः स किं तव महासेको मया द्रक्ष्यते ॥८७॥",
+     "h": "प्रीत्या मङ्गल गीत नृत्य विलसद्वीणादि वाद्योत्सवैः । शुद्धानां पयसां घटैर्बहु विधैः संवासितानां भृशम् । वृन्दारण्य महाधिपत्य विधये यः पौर्णमास्या स्वयं । धीरे संविहितः स किं तव महासेको मया द्रक्ष्यते ॥८७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Dhīre (grave, calm girl)! When will I see Your great ceremonial bathing as You are being crowned as the queen of Vṛndāvana by Paurṇamāsī's personal arrangement? Then there is a great festival of love with dancing, singing of auspicious songs and playing of vīṇās and other instruments while You're being bathed with so many jugs of pure fragrant water! (87)",
+     "h": "हे धीरे (गम्भीर, शान्त कन्या)! कब मैं आपका वह महान् अभिषेक-स्नान देखूँगी, जब पौर्णमासी की अपनी व्यवस्था से आपका वृन्दावन की रानी के रूप में राज्याभिषेक होगा? तब नृत्य, मंगल-गीतों और वीणा आदि वाद्यों के साथ प्रेम का महान् उत्सव होगा, जबकि शुद्ध सुगन्धित जल के अनेक घड़ों से आपको स्नान कराया जा रहा होगा! (87)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "bhrātrā go'yutam atra mañju-vadane snehena dattvālayaṁ / śrīdāmnā kṛpaṇāṁ pratoṣya jaṭilāṁ rakṣākhya rākā-kṣaṇe / nītāyāḥ sukha śoka rodana bharais te saṁdravantyāḥ paraṁ / vātsalyāj janakau vidhāsyata itaḥ kiṁ lālanāṁ me'grataḥ (88)",
+     "v": "88",
+     "d": "भ्रात्रा गोऽयुतमत्र मञ्जु वदने स्नेहेन दत्त्वालयं । श्रीदाम्ना कृपणां प्रतोष्य जटिलां रक्षाख्य राका क्षणे । नीतायाः सुख शोक रोदन भरैस्ते संद्रवन्त्याः परं । वात्सल्याज्जनकौ विधास्यत इतः किं लालनां मेऽग्रतः ॥८८॥",
+     "h": "भ्रात्रा गोऽयुतमत्र मञ्जु वदने स्नेहेन दत्त्वालयं । श्रीदाम्ना कृपणां प्रतोष्य जटिलां रक्षाख्य राका क्षणे । नीतायाः सुख शोक रोदन भरैस्ते संद्रवन्त्याः परं । वात्सल्याज्जनकौ विधास्यत इतः किं लालनां मेऽग्रतः ॥८८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Mañju-vadane (fair-faced girl)! On the full moon day of Śrāvana (August) named Rakṣa Pūrṇimā Your brother Śrīdāma comes to Yāvata with ten thousand cows to satisfy the greedy Jaṭilā before affectionately taking You along to Varṣānā, where Your parents lovingly cuddle You in front of me as You melt with weeping from happiness and sorrow. (88)",
+     "h": "हे मञ्जु-वदने (सुन्दर मुख वाली)! श्रावण (अगस्त) की रक्षा-पूर्णिमा के दिन आपके भाई श्रीदामा लालची जटिला को सन्तुष्ट करने के लिए दस हज़ार गायें लेकर यावट आते हैं, और फिर स्नेह से आपको वर्षाना ले जाते हैं, जहाँ मेरे सामने ही आपके माता-पिता आपको प्रेम से दुलारते हैं और आप सुख और दुःख के आँसुओं से पिघल जाती हैं। (88)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "lajjayāli purataḥ parato māṁ / gahvaraṁ giripater bata nītvā / divya gānam api tat svara-bhedaṁ / śikṣayiṣyasi kadā sadaye tvam (89)",
+     "v": "89",
+     "d": "लज्जयालि पुरतः परतो मां । गह्वरं गिरिपतेर्बत नीत्वा । दिव्य गानमपि तत्स्वर भेदं । शिक्षयिष्यसि कदा सदये त्वम् ॥८९॥",
+     "h": "लज्जयालि पुरतः परतो मां । गह्वरं गिरिपतेर्बत नीत्वा । दिव्य गानमपि तत्स्वर भेदं । शिक्षयिष्यसि कदा सदये त्वम् ॥८९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Sadaye (merciful girl)! When will You shyly take me far away from Your girlfriends to a cave of Govardhana Hill to teach me beautiful songs in different tunes there? (89)",
+     "h": "हे सदये (दयामयी)! कब आप लज्जा से मुझे अपनी सखियों से दूर गोवर्धन पर्वत की एक गुफा में ले जाकर वहाँ तरह-तरह की धुनों में सुन्दर गीत सिखाएँगी? (89)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "yācitā lalitayā kila devyā / lajjayā nata-mukhīṁ gaṇato mām / devi divya rasa-kāvya kadambaṁ / pāṭhayiṣyasi kadā praṇayena (90)",
+     "v": "90",
+     "d": "याचिता ललितया किल देव्या । लज्जया नत मुखीं गणतो माम् । देवि दिव्य रस काव्य कदम्बं । पाठयिष्यसि कदा प्रणयेन ॥९०॥",
+     "h": "याचिता ललितया किल देव्या । लज्जया नत मुखीं गणतो माम् । देवि दिव्य रस काव्य कदम्बं । पाठयिष्यसि कदा प्रणयेन ॥९०॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi, when will I shyly lower my head in the assembly as You are requested by Lalitā-devī to lovingly read some beautiful romantic poetry to me? (90)",
+     "h": "हे देवी, कब मैं सभा में लज्जा से सिर झुका लूँगी, जब ललिता-देवी आपसे अनुरोध करेंगी कि आप प्रेम से मुझे कोई सुन्दर शृंगार-रस की कविता पढ़कर सुनाएँ? (90)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "nija kuṇḍatatī kuñje guñjad bhramara saṅkule / devi tvaṁ kacchapī śikṣāṁ kadā māṁ kārayiṣyasi (91)",
+     "v": "91",
+     "d": "निज कुण्डतती कुञ्जे गुञ्जद्भ्रमर सङ्कुले । देवि त्वं कच्छपी शिक्षां कदा मां कारयिष्यसि ॥९१॥",
+     "h": "निज कुण्डतती कुञ्जे गुञ्जद्भ्रमर सङ्कुले । देवि त्वं कच्छपी शिक्षां कदा मां कारयिष्यसि ॥९१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi! When will You teach me how to play the Kacchapī (a kind of vīṇā) in a grove that is filled with humming bees, on the shore of Your lake? (91)",
+     "h": "हे देवी! कब आप अपने कुण्ड के तट पर गुनगुनाते भौंरों से भरे कुञ्ज में मुझे कच्छपी (एक प्रकार की वीणा) बजाना सिखाएँगी? (91)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "vihārais truṭitaṁ hāraṁ gumphitaṁ dayitaṁ kadā / sakhīnāṁ lajjayā devi saṁjñayā māṁ nidekṣyasi (92)",
+     "v": "92",
+     "d": "विहारैस्त्रुटितं हारं गुम्फितं दयितं कदा । सखीनां लज्जया देवि संज्ञया मां निदेक्ष्यसि ॥९२॥",
+     "h": "विहारैस्त्रुटितं हारं गुम्फितं दयितं कदा । सखीनां लज्जया देवि संज्ञया मां निदेक्ष्यसि ॥९२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi! When will You, being shy before Your girlfriends, order me through a hint to restring Your dear necklace which broke during Your loving pastimes with Kṛṣṇa? (92)",
+     "h": "हे देवी! कब आप सखियों के सामने लज्जा के कारण केवल संकेत से मुझे आज्ञा देंगी कि कृष्ण के साथ प्रेम-लीला में टूटा आपका प्रिय हार मैं फिर से पिरो दूँ? (92)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sva mukhān man mukhe devi kadā tāmbūla carvitam / snehāt sarva diśo vīkṣya samaye tvaṁ pradasyasi (93)",
+     "v": "93",
+     "d": "स्व मुखान्मन्मुखे देवि कदा ताम्बूल चर्वितम् । स्नेहात्सर्व दिशो वीक्ष्य समये त्वं प्रदस्यसि ॥९३॥",
+     "h": "स्व मुखान्मन्मुखे देवि कदा ताम्बूल चर्वितम् । स्नेहात्सर्व दिशो वीक्ष्य समये त्वं प्रदस्यसि ॥९३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi! When will You affectionately give me the remnants of Your chewed betel from Your mouth into mine, looking all around (to check if anybody sees it)? (93)",
+     "h": "हे देवी! कब आप (कोई देख तो नहीं रहा, यह जाँचने के लिए) चारों ओर देखकर स्नेह से अपने मुख से चबाए हुए पान का अवशेष मेरे मुख में देंगी? (93)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "niviḍa madana yuddhe prāṇanāthena sārdhaṁ / dayita madhura kāñcī yā madād vismṛtāsīt / śaśimukhi samaye tvaṁ hanta sambhālya bhaṅgyā / tvaritam iha tad arthaṁ kiṁ tvayāhaṁ praheyā (94)",
+     "v": "94",
+     "d": "निविड मदन युद्धे प्राणनाथेन सार्धं । दयित मधुर काञ्ची या मदाद्विस्मृतासीत् । शशिमुखि समये त्वं हन्त सम्भाल्य भङ्ग्या । त्वरितमिह तदर्थं किं त्वयाहं प्रहेया ॥९४॥",
+     "h": "निविड मदन युद्धे प्राणनाथेन सार्धं । दयित मधुर काञ्ची या मदाद्विस्मृतासीत् । शशिमुखि समये त्वं हन्त सम्भाल्य भङ्ग्या । त्वरितमिह तदर्थं किं त्वयाहं प्रहेया ॥९४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Śaśimukhi (moonfaced girl)! During intense love-pastimes with the Lord of Your heart You become bewildered, so You forget Your dear sweet sash of bells there. When will You give me a wink to go quickly back and fetch it? (94)",
+     "h": "हे शशिमुखी (चन्द्रमुखी)! अपने प्राणनाथ के साथ गहरी प्रेम-लीलाओं में आप विह्वल हो जाती हैं, इसलिए अपनी प्यारी मधुर घुँघरुओं वाली करधनी वहीं भूल आती हैं। कब आप मुझे आँख से इशारा करेंगी कि जल्दी जाकर उसे ले आऊँ? (94)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kenāpi doṣa lava-mātra lavena devi / santāḍyamāna iha dhīramate tvayoccaiḥ / roṣena tal lalitayā kila nīyamānaḥ / saṁdrakṣyate kim u manāk sadayaṁ jano'yam (95)",
+     "v": "95",
+     "d": "केनापि दोष लव मात्र लवेन देवि । सन्ताड्यमान इह धीरमते त्वयोच्चैः । रोषेन तल्ललितया किल नीयमानः । संद्रक्ष्यते किमु मनाक्सदयं जनोऽयम् ॥९५॥",
+     "h": "केनापि दोष लव मात्र लवेन देवि । सन्ताड्यमान इह धीरमते त्वयोच्चैः । रोषेन तल्ललितया किल नीयमानः । संद्रक्ष्यते किमु मनाक्सदयं जनोऽयम् ॥९५॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Devi! Although You are generally very grave, You once severely rebuke me and send me away for committing just the tiniest mistake. When will You cast a slight glance on this pitiful person after Lalitā brought her back to You? (95)",
+     "h": "हे देवी! यद्यपि आप सामान्यतः बहुत गम्भीर हैं, फिर भी एक बार ज़रा-सी भूल पर आप मुझे कड़ी फटकार लगाकर दूर भेज देती हैं। जब ललिता इसे वापस आपके पास ले आएँगी, तब कब आप इस दीन जन पर हल्की-सी दृष्टि डालेंगी? (95)"
+    }
+   ]
+  },
+  {
+   "ch": 8,
+   "title": "Final lamentations",
+   "title_hi": "अन्तिम विलाप",
+   "lines": [
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "tavaivāsmi tavaivāsmi / na jīvāmi tvayā vinā / iti vijñāya devi tvaṁ / naya māṁ caraṇāntikam (96)",
+     "v": "96",
+     "d": "तवैवास्मि तवैवास्मि । न जीवामि त्वया विना । इति विज्ञाय देवि त्वं । नय मां चरणान्तिकम् ॥९६॥",
+     "h": "तवैवास्मि तवैवास्मि । न जीवामि त्वया विना । इति विज्ञाय देवि त्वं । नय मां चरणान्तिकम् ॥९६॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "I am Yours, I am Yours! I cannot live without You! O Devi! Knowing this, please take me to Your lotus feet! (96)",
+     "h": "मैं आपकी हूँ, मैं आपकी हूँ! मैं आपके बिना जी नहीं सकती! हे देवी! यह जानकर कृपया मुझे अपने चरण-कमलों में ले लीजिए! (96)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "sva kuṇḍaṁ tava lolākṣi sapriyāyāḥ sadāspadam / atraiva mama saṁvāsa ihaiva mama saṁsthitiḥ (97)",
+     "v": "97",
+     "d": "स्व कुण्डं तव लोलाक्षि सप्रियायाः सदास्पदम् । अत्रैव मम संवास इहैव मम संस्थितिः ॥९७॥",
+     "h": "स्व कुण्डं तव लोलाक्षि सप्रियायाः सदास्पदम् । अत्रैव मम संवास इहैव मम संस्थितिः ॥९७॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Lolākṣi (restless eyed girl)! Your lake is always the dwelling place of You and Your Beloved. Here only I will live and here alone I will stay! (97)",
+     "h": "हे लोलाक्षी (चंचल नयनों वाली)! आपका कुण्ड सदा आपका और आपके प्रियतम का निवास-स्थान है। यहीं मैं रहूँगी और यहीं ठहरूँगी! (97)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "he śrī sarovara sadā tvayi sā mad īśā / preṣṭhena sārdham iha khelati kāma raṅgaiḥ / tvaṁ cet priyāt priyam atīva tayor itīmāṁ / ha darśayādya kṛpayā mama jīvitaṁ tām (98)",
+     "v": "98",
+     "d": "हे श्री सरोवर सदा त्वयि सा मदीशा । प्रेष्ठेन सार्धमिह खेलति काम रङ्गैः । त्वं चेत्प्रियात्प्रियमतीव तयोरितीमां । ह दर्शयाद्य कृपया मम जीवितं ताम् ॥९८॥",
+     "h": "हे श्री सरोवर सदा त्वयि सा मदीशा । प्रेष्ठेन सार्धमिह खेलति काम रङ्गैः । त्वं चेत्प्रियात्प्रियमतीव तयोरितीमां । ह दर्शयाद्य कृपया मम जीवितं ताम् ॥९८॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O beautiful lake (Rādhākuṇḍa)! My mistress always plays erotic games in you with Her beloved Krsna. If you are dearer to Them than the dearest, then please show me my mistress, who is my very life! (98)",
+     "h": "हे सुन्दर सरोवर (राधाकुण्ड)! मेरी स्वामिनी तुममें सदा अपने प्रियतम कृष्ण के साथ शृंगारिक क्रीड़ाएँ करती हैं। यदि तुम उन्हें प्रियतम से भी प्यारे हो, तो कृपया मुझे मेरी स्वामिनी के दर्शन कराओ, जो मेरे प्राण हैं! (98)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "kṣaṇam api tava saṅgaṁ na tyajed eva devī / tvam asi samavayastvān narma-bhūmir yad asyāḥ / iti sumukhi viśākhe darśayitvā mad īśāṁ / mama viraha hatāyāḥ prāṇa-rakṣāṁ kuruṣva (99)",
+     "v": "99",
+     "d": "क्षणमपि तव सङ्गं न त्यजेदेव देवी । त्वमसि समवयस्त्वान्नर्म भूमिर्यदस्याः । इति सुमुखि विशाखे दर्शयित्वा मदीशां । मम विरह हतायाः प्राण रक्षां कुरुष्व ॥९९॥",
+     "h": "क्षणमपि तव सङ्गं न त्यजेदेव देवी । त्वमसि समवयस्त्वान्नर्म भूमिर्यदस्याः । इति सुमुखि विशाखे दर्शयित्वा मदीशां । मम विरह हतायाः प्राण रक्षां कुरुष्व ॥९९॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O fair-faced Viśākhe! My Queen will not leave your company for even a moment! Because You are of the same age you are the realm of Her joking pastimes. Please save my life from the affliction of separation and show me my mistress! (99)",
+     "h": "हे सुन्दर मुख वाली विशाखे! मेरी रानी क्षण-भर के लिए भी तुम्हारा साथ नहीं छोड़तीं! समान आयु की होने के कारण तुम उनकी हँसी-ठिठोली की लीलाओं का क्षेत्र हो। कृपया विरह की पीड़ा से मेरे प्राण बचाओ और मुझे मेरी स्वामिनी के दर्शन कराओ! (99)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "hā nātha gokula sudhākara suprasanna / vaktrāravinda madhura smita he kṛpārdra / yatra tvayā viharate praṇayair priyārāt / tatraiva mām api naya priya sevanāya (100)",
+     "v": "100",
+     "d": "हा नाथ गोकुल सुधाकर सुप्रसन्न । वक्त्रारविन्द मधुर स्मित हे कृपार्द्र । यत्र त्वया विहरते प्रणयैर्प्रियारात् । तत्रैव मामपि नय प्रिय सेवनाय ॥१००॥",
+     "h": "हा नाथ गोकुल सुधाकर सुप्रसन्न । वक्त्रारविन्द मधुर स्मित हे कृपार्द्र । यत्र त्वया विहरते प्रणयैर्प्रियारात् । तत्रैव मामपि नय प्रिय सेवनाय ॥१००॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Lord, O Nectar-moon of Gokula! O You who are melting with compassion! O You whose lotuslike face smiles sweetly and satisfied! Wherever You go to enjoy loving pastimes with Your beloved, please take me there, so that I can affectionately serve You there! (100)",
+     "h": "हे प्रभु, हे गोकुल के अमृत-चन्द्र! हे करुणा से पिघलने वाले! हे मधुर और सन्तुष्ट मुस्कान वाले कमल-मुख वाले! आप अपनी प्रियतमा के साथ प्रेम-लीला करने जहाँ भी जाएँ, कृपया मुझे वहाँ ले चलिए, ताकि मैं वहाँ स्नेह से आपकी सेवा कर सकूँ! (100)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "lakṣmīr yad aṅghri kamalasya nakhāñcalasya / saundarya bindum api nārhati labdham īśe / sā tvaṁ vidhāsyasi na cen mama netra-dānaṁ / kiṁ jīvitena mama duḥkha davāgnidena (101)",
+     "v": "101",
+     "d": "लक्ष्मीर्यदङ्घ्रि कमलस्य नखाञ्चलस्य । सौन्दर्य बिन्दुमपि नार्हति लब्धमीशे । सा त्वं विधास्यसि न चेन्मम नेत्र दानं । किं जीवितेन मम दुःख दवाग्निदेन ॥१०१॥",
+     "h": "लक्ष्मीर्यदङ्घ्रि कमलस्य नखाञ्चलस्य । सौन्दर्य बिन्दुमपि नार्हति लब्धमीशे । सा त्वं विधास्यसि न चेन्मम नेत्र दानं । किं जीवितेन मम दुःख दवाग्निदेन ॥१०१॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Īśe (goddess)! The goddess of fortune cannot attain even a drop of the beauty of the tips of Your lotuslike footnails! If You do not bestow the gift of Your audience to my eyes, then what is the use of this life, that just burns in a forestfire of sorrow? (101)",
+     "h": "हे ईशे (देवी)! लक्ष्मी-देवी भी आपके कमल जैसे चरण-नखों के अग्रभाग की शोभा की एक बूँद तक नहीं पा सकतीं! यदि आप मेरी आँखों को अपने दर्शन का दान नहीं देंगी, तो दुःख के दावानल में जलते इस जीवन का क्या प्रयोजन? (101)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "āśābharair amṛta-sindhumayaiḥ kathañcit / kālo mayātigamitaḥ kila sāṁprataṁ hi / tvaṁ cet kṛpāṁ mayi vidhāsyasi naiva kiṁ me / prāṇair vrajena ca varoru bakāriṇāpi (102)",
+     "v": "102",
+     "d": "आशाभरैरमृत सिन्धुमयैः कथञ्चित् । कालो मयातिगमितः किल सांप्रतं हि । त्वं चेत्कृपां मयि विधास्यसि नैव किं मे । प्राणैर्व्रजेन च वरोरु बकारिणापि ॥१०२॥",
+     "h": "आशाभरैरमृत सिन्धुमयैः कथञ्चित् । कालो मयातिगमितः किल सांप्रतं हि । त्वं चेत्कृपां मयि विधास्यसि नैव किं मे । प्राणैर्व्रजेन च वरोरु बकारिणापि ॥१०२॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Varoru (nicely thighed girl)! Thus I somehow spent this time here aspiring after oceans of nectar. Now if You are not merciful to me, then what is the use of my life, my living in Vraja and even Kṛṣṇa to me? (102)",
+     "h": "हे वरोरु (सुन्दर जंघाओं वाली)! इस प्रकार अमृत के सागरों की आशा में मैंने किसी तरह यहाँ यह समय बिताया। अब यदि आप मुझ पर कृपा नहीं करेंगी, तो मेरे प्राणों का, मेरे व्रज-वास का, और कृष्ण का भी मेरे लिए क्या प्रयोजन? (102)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "tvaṁ cet kṛpāmayi kṛpāṁ mayi duḥkhitāyāṁ / naivātanor atitarāṁ kim iha pralāpaiḥ / tvat kuṇḍa madhyam api tat bahu kālam eva / saṁsevyamānam api kiṁ nu kariṣyatīha (103)",
+     "v": "103",
+     "d": "त्वं चेत्कृपामयि कृपां मयि दुःखितायां । नैवातनोरतितरां किमिह प्रलापैः । त्वत्कुण्ड मध्यमपि तत्बहु कालमेव । संसेव्यमानमपि किं नु करिष्यतीह ॥१०३॥",
+     "h": "त्वं चेत्कृपामयि कृपां मयि दुःखितायां । नैवातनोरतितरां किमिह प्रलापैः । त्वत्कुण्ड मध्यमपि तत्बहु कालमेव । संसेव्यमानमपि किं नु करिष्यतीह ॥१०३॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Kṛpāmayi (merciful girl)! If You are not kind upon this suffering girl then what was the use of all these lamentations and all my service to Your lake for such a long time? (103)",
+     "h": "हे कृपामयी! यदि आप इस दुःखी कन्या पर दया नहीं करेंगी, तो इन सब विलापों का, और इतने लम्बे समय तक आपके कुण्ड की मेरी सारी सेवा का क्या प्रयोजन था? (103)"
+    },
+    {
+     "who": "raghunatha",
+     "k": "verse",
+     "t": "ayi praṇaya-śālini praṇaya puṣṭa dāsyāptaye / prakāmam ati rodanaiḥ pracura duḥkha dagdhātmanā / vilāpa kusumāñjalir hṛdi nidhāya pādāmbuje / mayā bata samarpitas tava tanotu tuṣṭiṁ manāk (104)",
+     "v": "104",
+     "d": "अयि प्रणय शालिनि प्रणय पुष्ट दास्याप्तये । प्रकाममति रोदनैः प्रचुर दुःख दग्धात्मना । विलाप कुसुमाञ्जलिर्हृदि निधाय पादाम्बुजे । मया बत समर्पितस्तव तनोतु तुष्टिं मनाक् ॥१०४॥",
+     "h": "अयि प्रणय शालिनि प्रणय पुष्ट दास्याप्तये । प्रकाममति रोदनैः प्रचुर दुःख दग्धात्मना । विलाप कुसुमाञ्जलिर्हृदि निधाय पादाम्बुजे । मया बत समर्पितस्तव तनोतु तुष्टिं मनाक् ॥१०४॥"
+    },
+    {
+     "who": "raghunatha",
+     "k": "nar",
+     "t": "O Praṇaya-śālini (abode of pure love)! Thus I am loudly crying, desiring to attain Your mature loving service! Holding Your lotus feet to my heart, which is burning out of intense agony, I'm offering these lamentations to them as a bouquet of flowers. May they be the cause of even the slightest satisfaction to You...... (104)",
+     "h": "हे प्रणय-शालिनी (शुद्ध प्रेम की धाम)! इस प्रकार मैं आपकी परिपक्व प्रेममयी सेवा पाने की इच्छा से ज़ोर-ज़ोर से रो रही हूँ! आपके चरण-कमलों को तीव्र वेदना से जलते अपने हृदय में धारण करके मैं इन विलापों को पुष्पाञ्जलि के रूप में उन्हें अर्पित कर रही हूँ। ये आपकी ज़रा-सी भी प्रसन्नता का कारण बनें...... (104)"
+    }
+   ]
+  }
+ ]
+}
