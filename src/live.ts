@@ -1,0 +1,297 @@
+// The live voice conversation with Śrī Rādhe (Gemini Live API), kept open while you talk,
+// put to sleep when quiet, woken by your voice or her own reminders. She can hand you to any person of the pastimes.
+import { Type } from '@google/genai';
+import { supabase } from './supabase';
+import { getSettings, kv } from './store';
+import { systemPrompt } from './prompt';
+import { voiceOf, nameOf, CAST } from './voices';
+import { setMicHandler, startMic, playPcm, flushVoice, voiceBusy } from './audio';
+import { kalaAt, kalaOf, KEYS, type KalaKey } from './kala';
+import { items, indexNow, savedPos, playSegment, stopPastime, passage, type Item } from './pastime';
+import { openLive, sendText as send, rateOf } from './livecore';
+import { startTalk, talkAudio, endTalk, closeReaders, resolveWho, talkingWith } from './castlive';
+
+export type State = 'off' | 'sleep' | 'connecting' | 'live' | 'pastime' | 'char';
+type Msg = { who: 'me' | 'her'; text: string; by?: string };
+export const ui = { state: 'off' as State, talk: [] as Msg[], line: null as Item | null, period: kalaAt().k as string, error: '', micLevel: 0, char: '', paused: false };
+const subs = new Set<() => void>();
+export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+const emit = () => subs.forEach((f) => f());
+const set = (p: Partial<typeof ui>) => { Object.assign(ui, p); emit(); };
+
+const IDLE_MS = 4 * 60 * 1000;      // quiet this long → she "sleeps" (connection closed to save credit)
+let session: any = null;
+let handle: string | undefined;     // lets a dropped connection resume the same conversation
+let closing = false;
+let suspended = false;              // the app is closed or hidden: nobody speaks or connects
+let lastActivity = Date.now();
+export let lastTalk = kv.get<number>('lastTalk', 0); // last time anyone spoke
+const preroll: string[] = [];       // your words while she is waking up (100 ms chunks)
+let loud = 0, loudP = 0;
+let voiceStop = false;
+let handedOver = false;              // a person was chosen while the book played: the reading ends quietly              // the reading was paused by your voice: your words go to her
+const queue: string[] = [];         // events waiting until a pastime or a character talk ends
+let micMuted = false;
+let paused: { k: KalaKey; at: number } | null = null; // where the reading stopped, for "continue" and for answers from the book
+
+const touch = () => { lastActivity = Date.now(); lastTalk = Date.now(); kv.set('lastTalk', lastTalk); };
+export const isSuspended = () => suspended;
+
+function addTalk(who: 'me' | 'her', text: string, by = 'radhe') {
+  const t = ui.talk.slice(-40);
+  const lastMsg = t[t.length - 1];
+  if (lastMsg && lastMsg.who === who && (who === 'me' || lastMsg.by === by)) lastMsg.text += text; else t.push({ who, text, by });
+  set({ talk: t });
+}
+function saveRecent() {
+  const r = ui.talk.slice(-16).map((m) => `${m.who === 'me' ? 'Rasika' : nameOf(m.by || 'radhe', false)}: ${m.text.trim().slice(0, 200)}`);
+  kv.set('recent', r);
+}
+
+const TOOLS = [{ functionDeclarations: [
+  { name: 'play_pastime', description: 'Play the book pastime aloud, each person in her own voice. Use instead of telling any pastime yourself. Stay silent while it plays.',
+    parameters: { type: Type.OBJECT, properties: {
+      period: { type: Type.STRING, enum: KEYS, description: 'Period of the day; omit for the current one' },
+      from: { type: Type.STRING, enum: ['now', 'start', 'continue'], description: 'now = what is happening at this moment; start = beginning of the period; continue = where it last stopped' } } } },
+  { name: 'talk_to_character', description: 'Hand Rasika over to a person of the pastimes (Kṛṣṇa, Lalitā, Viśākhā, Vṛndā, Rūpa Mañjarī, Madhumaṅgala, Subala, Yaśodā or anyone in the book) when she wants to talk with them or asks them something. They answer in their own voice. Say one short loving line first.',
+    parameters: { type: Type.OBJECT, properties: { who: { type: Type.STRING, description: 'Name of the person, e.g. "Kṛṣṇa", "Lalitā"' }, question: { type: Type.STRING, description: 'Her question to them, in her words, if she asked one' } }, required: ['who'] } },
+  { name: 'remember', description: 'Save a short fact Rasika told you about herself.',
+    parameters: { type: Type.OBJECT, properties: { fact: { type: Type.STRING } }, required: ['fact'] } },
+  { name: 'set_reminder', description: 'Set a reminder Rasika asked for, in her local time.',
+    parameters: { type: Type.OBJECT, properties: { date: { type: Type.STRING, description: 'YYYY-MM-DD' }, time: { type: Type.STRING, description: 'HH:MM 24-hour' }, text: { type: Type.STRING } }, required: ['date', 'time', 'text'] } },
+  { name: 'get_time', description: 'Current local date, time and period of the day.' },
+  { name: 'get_scene_now', description: "The book's chapter and its own words for what is happening in Goloka at this moment. Quote these words only; add nothing." },
+] }];
+
+async function context() {
+  const [m, r] = await Promise.all([
+    supabase.from('memories').select('fact').order('created_at', { ascending: false }).limit(80),
+    supabase.from('reminders').select('at,text').gte('at', new Date().toISOString()).order('at').limit(20),
+  ]);
+  if (m.error) console.warn('memories load failed', m.error.message);
+  if (r.error) console.warn('reminders load failed', r.error.message);
+  return systemPrompt((m.data || []).map((x: any) => x.fact), (r.data || []).map((x: any) => `${new Date(x.at).toLocaleString()} — ${x.text}`), kv.get<string[]>('recent', []));
+}
+
+async function connect(): Promise<boolean> {
+  if (session) return true;
+  if (suspended || dialing) return false;
+  dialing = true;
+  try { return await dial(); } finally { dialing = false; }
+}
+let dialing = false;
+async function dial(): Promise<boolean> {
+  set({ state: 'connecting', error: '' });
+  const instruction = await context();
+  let mine: any = null;
+  try {
+    mine = await openLive({
+      voice: voiceOf('radhe'), instruction, tools: TOOLS, transcribe: true, handle,
+      onMessage: (m) => { if (mine && mine === session) onMsg(m); },
+      onClose: (e) => { console.warn('live closed', e?.code, e?.reason); if (mine && mine === session) dropped(); },
+    });
+  } catch (e: any) {
+    handle = undefined;
+    console.warn('live connect failed', e?.message);
+    set({ state: 'sleep', error: 'connect-failed' });
+    return false;
+  }
+  if (suspended) { try { mine.close(); } catch { /* closed */ } set({ state: 'sleep' }); return false; }
+  session = mine; closing = false; touch();
+  set({ state: 'live' });
+  return true;
+}
+
+function dropped() {
+  session = null;
+  if (ui.state === 'live') flushVoice();
+  if (closing || suspended || ui.state === 'off') { if (ui.state === 'live' || ui.state === 'connecting') set({ state: 'sleep' }); return; }
+  if (ui.state === 'live') { set({ state: 'sleep' }); setTimeout(() => connect(), 600); } // the service ends connections every few minutes; resume quietly
+}
+
+function onMsg(m: any) {
+  const sc = m.serverContent;
+  for (const p of sc?.modelTurn?.parts || []) {
+    if (p.inlineData?.data && ui.state === 'live') playPcm(p.inlineData.data, rateOf(p.inlineData.mimeType));
+  }
+  if (sc?.interrupted) flushVoice();
+  if (sc?.inputTranscription?.text) { touch(); addTalk('me', sc.inputTranscription.text); }
+  if (sc?.outputTranscription?.text && ui.state === 'live') { touch(); addTalk('her', sc.outputTranscription.text); }
+  if (sc?.turnComplete) { touch(); saveRecent(); }
+  if (m.toolCall?.functionCalls) tools(m.toolCall.functionCalls);
+  if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) handle = m.sessionResumptionUpdate.newHandle;
+  if (m.goAway) console.info('live: server will close soon, resuming');
+}
+
+function sendText(text: string) { if (session) send(session, text); }
+function sendAudio(b64: string) {
+  try { session?.sendRealtimeInput({ audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } }); } catch (e: any) { console.warn('send audio failed', e?.message); }
+}
+function flushPreroll() { for (const a of preroll.splice(0)) sendAudio(a); }
+
+async function tools(calls: any[]) {
+  const responses: any[] = [];
+  let pastime: any = null, chat: { who: string; q: string } | null = null;
+  for (const c of calls) {
+    let result: any = { ok: true };
+    try {
+      if (c.name === 'get_time') { const k = kalaAt(); result = { now: new Date().toString(), period: k.k }; }
+      else if (c.name === 'get_scene_now') {
+        const k = kalaAt(); const list = items(k.k); const at = list.length ? indexNow(k.k, list) : -1;
+        const hi = getSettings().lang === 'hi';
+        result = at < 0 ? { ok: false } : { period: k.k, chapter: list[at].ch, title: list[at].title, book_words: (hi && list[at].line.h) || list[at].line.t };
+      }
+      else if (c.name === 'remember') {
+        const fact = String(c.args?.fact || '').slice(0, 300);
+        const { error } = fact ? await supabase.from('memories').insert({ fact }) : { error: { message: 'empty' } };
+        result = error ? { ok: false, error: error.message } : { ok: true };
+      } else if (c.name === 'set_reminder') {
+        const at = new Date(`${c.args?.date}T${c.args?.time}:00`);
+        if (isNaN(+at)) result = { ok: false, error: 'bad date or time' };
+        else { const { error } = await supabase.from('reminders').insert({ at: at.toISOString(), text: String(c.args?.text || '').slice(0, 200) }); result = error ? { ok: false, error: error.message } : { ok: true, at: at.toString() }; }
+      } else if (c.name === 'play_pastime') { pastime = c.args || {}; result = { ok: true, note: 'Playing now. Stay silent until the app tells you it has finished.' }; }
+      else if (c.name === 'talk_to_character') {
+        const who = resolveWho(String(c.args?.who || ''), CAST);
+        if (!who || who === 'radhe' || who === 'note' || who === 'narrator' || who === 'unnamed') result = { ok: false, error: 'Unknown person; ask her whom she means.' };
+        else { chat = { who, q: String(c.args?.question || '').slice(0, 400) }; result = { ok: true, note: `${nameOf(who, false)} will now speak with her in their own voice. Stay silent.` }; }
+      }
+      else result = { ok: false, error: 'unknown tool' };
+    } catch (e: any) { console.warn('tool failed', c.name, e?.message); result = { ok: false, error: e?.message }; }
+    responses.push({ id: c.id, name: c.name, response: { result } });
+  }
+  try { session?.sendToolResponse({ functionResponses: responses }); } catch (e: any) { console.warn('tool response failed', e?.message); }
+  const afterHer = async () => { await new Promise((r) => setTimeout(r, 1200)); while (voiceBusy()) await new Promise((r) => setTimeout(r, 150)); };
+  if (chat) { const c = chat; afterHer().then(() => talkTo(c.who, c.q)); }
+  else if (pastime) afterHer().then(() => runPastime(pastime.period, pastime.from));
+}
+
+export async function runPastime(period?: string, from?: string, at?: number) {
+  if (suspended) return;
+  if (ui.state === 'char') endTalk();
+  if (ui.state === 'pastime') { handedOver = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
+  const k = (KEYS.includes(period as KalaKey) ? period : kalaAt().k) as KalaKey;
+  const list = items(k);
+  if (!list.length) { sendText(`[EVENT: The app has no book text for the ${k} period. Tell her lovingly.]`); return; }
+  const start = typeof at === 'number' ? Math.max(0, Math.min(list.length - 1, at)) : from === 'continue' ? (paused?.k === k ? paused.at : savedPos(k)) % list.length : from === 'start' ? 0 : indexNow(k, list);
+  while (voiceBusy()) await new Promise((r) => setTimeout(r, 200));
+  flushVoice();
+  voiceStop = false; handedOver = false; preroll.length = 0;
+  set({ state: 'pastime', period: k, char: '', paused: false });
+  const r = await playSegment(k, start, (it) => set({ line: it }));
+  touch();
+  paused = { k, at: r.end };
+  set({ state: session ? 'live' : 'sleep', line: null, paused: r.end < r.total });
+  if (suspended || handedOver) return;
+  const atLine = list[Math.min(r.end, list.length - 1)];
+  const byVoice = voiceStop;
+  if (byVoice && !session) set({ state: 'connecting' }); // your words are kept while she connects
+  if (!(await connect())) { voiceStop = false; return; }
+  const said = atLine ? `${atLine.line.k === 'dlg' ? nameOf(atLine.line.who, false) : 'Narration'}: "${((getSettings().lang === 'hi' && atLine.line.h) || atLine.line.t).slice(0, 300)}"` : '';
+  if (byVoice) {
+    sendText(`[EVENT: Rasika has just interrupted the book reading of the ${kalaOf(k)!.en} period (chapter ${atLine?.ch}), at this line — ${said}. She is speaking now; listen to her words. If she speaks to, or asks about, a person of the pastime, call talk_to_character with that person and her question. If she wants the reading to go on, call play_pastime with from "continue". Otherwise answer her lovingly. Do not retell the pastime.]`);
+    flushPreroll();
+  } else {
+    sendText(`[EVENT: The book pastime for the ${kalaOf(k)!.en} period ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'That period’s pastime is complete.' : 'Ask her lovingly, in one or two sentences, whether she wants to hear more (then call play_pastime with from "continue"), or wants to ask anyone in it something.'} Do not retell anything.]`);
+  }
+  voiceStop = false;
+  while (queue.length) sendText(queue.shift()!);
+}
+export function stopNow() { stopPastime(); }
+
+// talk with a person of the pastimes, in their own live voice; they answer from the book only
+export async function talkTo(who: string, question = '') {
+  if (suspended) return;
+  if (ui.state === 'pastime') { handedOver = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
+  const hi = getSettings().lang === 'hi';
+  const k = paused?.k || kalaAt().k;
+  const at = paused?.k === k ? Math.max(0, paused.at - 1) : (() => { const l = items(k); return l.length ? indexNow(k, l) : 0; })();
+  flushVoice();
+  set({ state: 'char', char: who, error: '' });
+  const opener = question
+    ? `[Rasika asks you: "${question}". Answer her now, in your own voice, from the book passage only.]`
+    : `[Rasika has come to talk with you. Greet her lovingly in one or two sentences${hi ? ' in Hindi' : ''}, and ask what she would like to know.]`;
+  const err = await startTalk(who, passage(k, at), opener, {
+    onText: (w, t) => { touch(); addTalk(w, t, w === 'her' ? who : 'radhe'); },
+    onEnd: (next) => backFromTalk(who, next),
+  });
+  if (err && err !== 'cancelled') {
+    console.warn('character talk failed', who, err);
+    set({ state: session ? 'live' : 'sleep', char: '', error: 'connect-failed' });
+    wake(`[EVENT: You tried to bring ${nameOf(who, false)} to talk with Rasika, but the connection failed. Tell her lovingly to try again in a moment.]`);
+  }
+}
+function backFromTalk(who: string, next: string) {
+  set({ state: session ? 'live' : 'sleep', char: '' });
+  saveRecent();
+  if (suspended) return;
+  if (next === 'continue_reading' && paused) { runPastime(paused.k, 'continue'); return; }
+  wake(`[EVENT: Rasika has come back to you after talking with ${nameOf(who, false)}. Welcome her back in one loving sentence.]`);
+  while (queue.length) sendText(queue.shift()!);
+}
+export function leaveCharacter(next: 'radhe' | 'continue_reading' = 'radhe') {
+  const who = talkingWith(); if (!who) return;
+  endTalk(); backFromTalk(who, next);
+}
+
+// your voice → whoever you are talking with; your voice wakes her; speaking over the book pauses it so you can ask
+function onMic(b64: string, level: number) {
+  ui.micLevel = level;
+  const th = getSettings().sensitivity;
+  if (micMuted || suspended || ui.state === 'off') return;
+  if (ui.state === 'char') { talkAudio(b64); if (level > th) touch(); return; }
+  if (ui.state === 'live' && session) { sendAudio(b64); if (level > th) touch(); return; }
+  if (ui.state === 'connecting') { preroll.push(b64); if (preroll.length > 80) preroll.shift(); return; } // bounds: 8 s of your words
+  if (ui.state === 'sleep') {
+    if (voiceStop) { preroll.push(b64); if (preroll.length > 80) preroll.shift(); return; }
+    preroll.push(b64); if (preroll.length > 30) preroll.shift(); // your first 3 s are kept while she wakes
+    loud = level > th ? loud + 1 : Math.max(0, loud - 1);
+    if (loud >= 3) { loud = 0; wake(); }
+    return;
+  }
+  if (ui.state === 'pastime') {
+    preroll.push(b64); if (preroll.length > 25) preroll.shift();
+    loudP = level > th * 2.5 ? loudP + 1 : 0;
+    if (loudP >= 7 && !voiceStop) { loudP = 0; voiceStop = true; stopPastime(); } // you talk over the book ~0.7 s → it pauses and listens
+  }
+}
+
+// wake her: connect if needed, replay your first words, or speak an event
+export async function wake(event?: string) {
+  if (suspended) return;
+  if (ui.state === 'pastime' || ui.state === 'char') { if (event) queue.push(event); return; }
+  const fresh = !session;
+  if (!(await connect())) return;
+  if (fresh && !event) flushPreroll();
+  if (event) sendText(event);
+}
+
+let idleTimer = 0;
+export async function start(): Promise<string | null> {
+  setMicHandler(onMic);
+  const err = await startMic();
+  if (err) { console.warn('mic failed, she still speaks', err); set({ error: err }); } // she can greet without the mic
+  set({ state: 'sleep' });
+  clearInterval(idleTimer);
+  idleTimer = window.setInterval(() => { // sleep when quiet
+    if (ui.state === 'live' && session && !voiceBusy() && Date.now() - lastActivity > IDLE_MS) { closing = true; try { session.close(); } catch { /* closed */ } session = null; set({ state: 'sleep' }); closeReaders(); }
+  }, 10000);
+  return err;
+}
+export function setMuted(v: boolean) { micMuted = v; emit(); }
+export const isMuted = () => micMuted;
+export function sleepNow() {
+  if (session) { closing = true; try { session.close(); } catch { /* closed */ } session = null; }
+  flushVoice();
+  if (ui.state !== 'off') set({ state: 'sleep' });
+}
+// the app is hidden or closing: everyone stops at once — nothing speaks, listens or spends while it is not open
+export function pauseAll() {
+  suspended = true;
+  if (ui.state === 'pastime') stopPastime();
+  endTalk();
+  closeReaders();
+  sleepNow();
+  preroll.length = 0; queue.length = 0;
+  set({ char: '' });
+}
+export function resumeAll() { suspended = false; }

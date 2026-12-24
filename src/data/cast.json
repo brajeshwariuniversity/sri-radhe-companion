@@ -1,0 +1,239 @@
+{
+ "radhe": {
+  "en": "Śrī Rādhe",
+  "hi": "श्री राधे",
+  "img": "radhe",
+  "g": "f"
+ },
+ "vrinda": {
+  "en": "Vṛndā-devī",
+  "hi": "वृन्दा-देवी",
+  "g": "f"
+ },
+ "narrator": {
+  "en": "Kṛṣṇadāsa Kavirāja (author)",
+  "hi": "कृष्णदास कविराज (ग्रन्थकार)",
+  "g": "m"
+ },
+ "krsna": {
+  "en": "Śrī Kṛṣṇa",
+  "hi": "श्री कृष्ण",
+  "g": "m"
+ },
+ "lalita": {
+  "en": "Lalitā",
+  "hi": "ललिता",
+  "img": "s_lalita",
+  "g": "f"
+ },
+ "rupa": {
+  "en": "Rūpa Mañjarī",
+  "hi": "रूप मंजरी",
+  "g": "f"
+ },
+ "manjubhasini": {
+  "en": "Mañjubhāṣiṇī (śārikā)",
+  "hi": "मंजुभाषिणी (शारिका)",
+  "g": "f"
+ },
+ "vicaksana": {
+  "en": "Vicakṣaṇa (parrot)",
+  "hi": "विचक्षण (शुक)",
+  "g": "m"
+ },
+ "suksmadhi": {
+  "en": "Sūkṣmadhī (śārikā)",
+  "hi": "सूक्ष्मधी (शारिका)",
+  "g": "f"
+ },
+ "daksa": {
+  "en": "Dakṣa (parrot)",
+  "hi": "दक्ष (शुक)",
+  "g": "m"
+ },
+ "subha": {
+  "en": "Śubhā (śārikā)",
+  "hi": "शुभा (शारिका)",
+  "g": "f"
+ },
+ "kakkhati": {
+  "en": "Kakkhaṭī (old monkey)",
+  "hi": "कक्खटी (वृद्धा वानरी)",
+  "g": "f"
+ },
+ "note": {
+  "en": "Translator's note",
+  "hi": "अनुवादक की टिप्पणी",
+  "g": "m"
+ },
+ "yasoda": {
+  "en": "Yaśodā",
+  "hi": "यशोदा",
+  "g": "f"
+ },
+ "nanda": {
+  "en": "Nanda Mahārāja",
+  "hi": "नन्द महाराज",
+  "g": "m"
+ },
+ "visakha": {
+  "en": "Viśākhā",
+  "hi": "विशाखा",
+  "g": "f"
+ },
+ "citra": {
+  "en": "Citrā",
+  "hi": "चित्रा",
+  "g": "f"
+ },
+ "campakalata": {
+  "en": "Campakalatā",
+  "hi": "चम्पकलता",
+  "g": "f"
+ },
+ "tungavidya": {
+  "en": "Tuṅgavidyā",
+  "hi": "तुङ्गविद्या",
+  "g": "f"
+ },
+ "indulekha": {
+  "en": "Indulekhā",
+  "hi": "इन्दुलेखा",
+  "g": "f"
+ },
+ "rangadevi": {
+  "en": "Raṅgadevī",
+  "hi": "रङ्गदेवी",
+  "g": "f"
+ },
+ "sudevi": {
+  "en": "Sudevī",
+  "hi": "सुदेवी",
+  "g": "f"
+ },
+ "rati": {
+  "en": "Rati Mañjarī",
+  "hi": "रति मंजरी",
+  "g": "f"
+ },
+ "kundalata": {
+  "en": "Kundalatā",
+  "hi": "कुन्दलता",
+  "g": "f"
+ },
+ "dhanistha": {
+  "en": "Dhaniṣṭhā",
+  "hi": "धनिष्ठा",
+  "g": "f"
+ },
+ "rohini": {
+  "en": "Rohiṇī",
+  "hi": "रोहिणी",
+  "g": "f"
+ },
+ "madhumangala": {
+  "en": "Madhumaṅgala",
+  "hi": "मधुमंगल",
+  "g": "m"
+ },
+ "subala": {
+  "en": "Subala",
+  "hi": "सुबल",
+  "g": "m"
+ },
+ "balarama": {
+  "en": "Balarāma",
+  "hi": "बलराम",
+  "g": "m"
+ },
+ "jatila": {
+  "en": "Jaṭilā",
+  "hi": "जटिला",
+  "g": "f"
+ },
+ "kutila": {
+  "en": "Kuṭilā",
+  "hi": "कुटिला",
+  "g": "f"
+ },
+ "mukhara": {
+  "en": "Mukharā",
+  "hi": "मुखरा",
+  "g": "f"
+ },
+ "paurnamasi": {
+  "en": "Paurṇamāsī",
+  "hi": "पौर्णमासी",
+  "g": "f"
+ },
+ "nandimukhi": {
+  "en": "Nāndīmukhī",
+  "hi": "नान्दीमुखी",
+  "g": "f"
+ },
+ "kirtida": {
+  "en": "Kīrtidā",
+  "hi": "कीर्तिदा",
+  "g": "f"
+ },
+ "sukha": {
+  "en": "Sukhadā",
+  "hi": "सुखदा",
+  "g": "f"
+ },
+ "candravali": {
+  "en": "Candrāvalī",
+  "hi": "चन्द्रावली",
+  "g": "f"
+ },
+ "padma": {
+  "en": "Padmā",
+  "hi": "पद्मा",
+  "g": "f"
+ },
+ "saibya": {
+  "en": "Śaibyā",
+  "hi": "शैब्या",
+  "g": "f"
+ },
+ "dhanya": {
+  "en": "Dhanyā",
+  "hi": "धन्या",
+  "g": "f"
+ },
+ "unnamed": {
+  "en": "Speaker (not named in the book)",
+  "hi": "वक्ता (ग्रन्थ में नाम नहीं)",
+  "g": "f"
+ },
+ "sakhis": {
+  "en": "The sakhīs",
+  "hi": "सखियाँ",
+  "g": "f"
+ },
+ "sakhas": {
+  "en": "Kṛṣṇa's friends",
+  "hi": "सखा",
+  "g": "m"
+ },
+ "suka": {
+  "en": "A parrot (śuka)",
+  "hi": "शुक (तोता)",
+  "g": "m"
+ },
+ "sarika": {
+  "en": "A śārikā",
+  "hi": "शारिका",
+  "g": "f"
+ },
+ "dasi": {
+  "en": "A maidservant",
+  "hi": "दासी",
+  "g": "f"
+ },
+ "tulasi": {
+  "en": "Tulasī",
+  "hi": "तुलसी",
+  "g": "f"
+ }
+}

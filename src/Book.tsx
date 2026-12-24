@@ -1,0 +1,65 @@
+// The book view: choose any period and chapter, tap any part, and it is read from there in each person's voice.
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { KALAS, kalaAt, type KalaKey } from './kala';
+import { items } from './pastime';
+import { nameOf } from './voices';
+import { ui, runPastime, stopNow } from './live';
+
+export function Book({ hi, onClose }: { hi: boolean; onClose: () => void }) {
+  const [k, setK] = useState<KalaKey>((ui.line && (ui.period as KalaKey)) || kalaAt().k);
+  const list = useMemo(() => items(k), [k]);
+  const chapters = useMemo(() => [...new Set(list.map((x) => x.ch))], [list]);
+  const [ch, setCh] = useState<number>(ui.line?.ch ?? chapters[0]);
+  useEffect(() => { if (!chapters.includes(ch)) setCh(chapters[0]); }, [chapters]);
+  const box = useRef<HTMLDivElement>(null);
+  const playing = ui.state === 'pastime' && ui.line && ui.period === k ? ui.line : null;
+  useEffect(() => { // follow the line being read
+    if (playing && playing.ch === ch) box.current?.querySelector(`[data-i="${playing.i}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [playing?.ch, playing?.i]);
+
+  const rows = list.map((it, idx) => ({ it, idx })).filter((r) => r.it.ch === ch);
+  const title = rows[0]?.it.title || '';
+  return (
+    <div className="fixed inset-0 z-40 flex flex-col bg-[#FFF7FB] text-[#3A1630]">
+      <header className="flex items-center justify-between px-4 py-3 border-b border-[#F3C6DD]">
+        <b className="text-[#D9127F] text-lg">📖 {hi ? 'गोविन्द-लीलामृत' : 'Govinda-līlāmṛta'}</b>
+        <div className="flex gap-2">
+          {ui.state === 'pastime' && <button onClick={stopNow} className="rounded-full px-4 py-1 bg-[#D9127F] text-white font-semibold">■ {hi ? 'रोको' : 'Pause'}</button>}
+          <button onClick={onClose} className="rounded-full px-4 py-1 border border-[#D9127F] text-[#D9127F] font-semibold">✕</button>
+        </div>
+      </header>
+      <div className="flex flex-wrap gap-2 px-4 pt-3">
+        {KALAS.map((x) => (
+          <button key={x.k} onClick={() => setK(x.k)} className={`rounded-full px-3 py-1 text-sm border ${x.k === k ? 'bg-[#D9127F] text-white border-[#D9127F]' : 'bg-white text-[#D9127F] border-[#F3C6DD]'}`}>{hi ? x.hi : x.en}</button>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2 px-4 pt-2">
+        {chapters.map((c) => (
+          <button key={c} onClick={() => setCh(c)} className={`rounded-full px-3 py-1 text-sm border ${c === ch ? 'bg-[#B8860B] text-white border-[#B8860B]' : 'bg-white text-[#B8860B] border-[#E9D49A]'}`}>{hi ? 'अध्याय ' : 'Ch. '}{c}</button>
+        ))}
+      </div>
+      <p className="px-4 pt-2 text-sm text-[#7A5A6E]">{title}</p>
+      <p className="px-4 pb-2 text-sm text-[#B8860B]">{hi ? '👆 किसी भी हिस्से को छुओ — वहीं से सुनो' : '👆 Tap any part to hear it from there'}</p>
+      <div ref={box} className="flex-1 overflow-y-auto px-4 pb-8 space-y-2">
+        {!rows.length && <p className="text-[#7A5A6E]">{hi ? 'इस काल की लीला अभी नहीं है।' : 'No pastime text for this period yet.'}</p>}
+        {rows.map(({ it, idx }) => {
+          const l = it.line;
+          const kind = l.k || (l.who === 'note' ? 'note' : 'nar');
+          const on = playing && playing.ch === it.ch && playing.i === it.i;
+          const label = kind === 'verse' ? (hi ? 'श्लोक' : 'Verse') : kind === 'note' ? (hi ? 'टिप्पणी' : 'Footnote') : kind === 'dlg' ? nameOf(l.who, hi) : (hi ? 'वर्णन' : 'Narration');
+          const style = kind === 'verse' ? 'bg-[#FFF6DD] border border-[#B8860B] text-center'
+            : kind === 'note' ? 'bg-[#F4F1EA] border border-dashed border-[#B9A98A] text-sm italic'
+            : kind === 'dlg' ? 'bg-[#FFE3F0] border-l-4 border-[#D9127F] ml-4' : 'bg-white';
+          return (
+            <div key={idx} data-i={it.i} onClick={() => kind !== 'note' && runPastime(k, 'at', idx)}
+              className={`rounded-2xl p-3 ${style} ${kind !== 'note' ? 'cursor-pointer hover:brightness-95' : ''} ${on ? 'ring-2 ring-[#D9127F]' : ''}`}>
+              <div className="text-xs font-bold text-[#D9127F] text-left">{label}{l.v ? ` · ${it.ch}.${l.v}` : ''}</div>
+              {kind === 'verse' && l.d && <div className="text-lg leading-8">{l.d}</div>}
+              {!(kind === 'verse' && l.d && hi) && <div className={kind === 'verse' && l.d ? 'text-sm text-[#7A5A6E] italic' : ''}>{kind === 'verse' && l.d ? l.t : (hi && l.h) || l.t}</div>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

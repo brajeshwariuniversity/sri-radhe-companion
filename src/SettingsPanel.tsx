@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import { useSettings, setSettings } from './store';
+import { supabase, fn } from './supabase';
+import { CAST, TONES_F, TONES_M, gender, voiceOf } from './voices';
+import { playClip } from './audio';
+import { sleepNow } from './live';
+import { toMin } from './kala';
+
+const MAIN = ['radhe', 'vrinda', 'lalita', 'visakha', 'rupa', 'tulasi', 'citra', 'campakalata', 'tungavidya', 'indulekha', 'rangadevi', 'sudevi', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
+
+export function SettingsPanel({ onClose }: { onClose: () => void }) {
+  const s = useSettings();
+  const hi = s.lang === 'hi';
+  const [msg, setMsg] = useState('');
+  const [more, setMore] = useState(false);
+
+  async function test(who: string) {
+    const { data, error } = await fn<{ audio: string }>('speak', { text: hi ? 'राधे राधे, रसिका! <laugh> मैं कब से तुम्हारी राह देख रही थी… कहाँ थी तू?' : 'Rādhe Rādhe, Rasika! <laugh> I was waiting for you… where were you?', voice: voiceOf(who), lang: hi ? 'hi' : 'en', mood: 'playful and loving, smiling' });
+    if (error || !data?.audio) return setMsg(error || 'voice failed');
+    playClip(data.audio);
+  }
+  function pick(who: string, v: string) {
+    setSettings((x) => ({ ...x, voices: { ...x.voices, [who]: v } }));
+    if (who === 'radhe') sleepNow(); // her live voice changes on the next wake
+    setTimeout(() => test(who), 30);
+  }
+  const time = (label: string, val: string, put: (v: string) => void) => (
+    <label className="flex items-center justify-between gap-3 py-1">
+      <span>{label}</span>
+      <input className="w-24 rounded-lg border border-[#F3C6DE] px-2 py-1" defaultValue={val}
+        onBlur={(e) => { const v = e.target.value.trim(); if (toMin(v) < 0) { setMsg(hi ? 'समय HH:MM में लिखो' : 'Use HH:MM'); e.target.value = val; } else put(v); }} />
+    </label>
+  );
+  const num = (label: string, val: number, min: number, max: number, step: number, put: (v: number) => void) => (
+    <label className="flex items-center justify-between gap-3 py-1">
+      <span>{label}</span>
+      <input type="number" className="w-24 rounded-lg border border-[#F3C6DE] px-2 py-1" min={min} max={max} step={step} defaultValue={val}
+        onBlur={(e) => { const v = Number(e.target.value); if (!(v >= min && v <= max)) { e.target.value = String(val); setMsg(`${min}–${max}`); } else put(v); }} />
+    </label>
+  );
+  const who = more ? MAIN : MAIN.slice(0, 6);
+
+  return (
+    <div className="fixed inset-0 bg-black/30 flex justify-end z-10" onClick={onClose}>
+      <div className="w-full max-w-md h-full overflow-y-auto bg-[#FFEEF7] p-4 text-[#3A1630]" onClick={(e) => e.stopPropagation()}>
+        <div className="flex justify-between items-center mb-3">
+          <h2 className="text-xl font-bold text-[#D9127F]">{hi ? 'सेटिंग्स' : 'Settings'}</h2>
+          <button className="text-2xl text-[#D9127F]" onClick={onClose}>✕</button>
+        </div>
+        {!!msg && <p className="text-sm text-[#D9127F] mb-2">{msg}</p>}
+
+        <Card title={hi ? 'भाषा' : 'Language'}>
+          <div className="flex gap-2">{(['hi', 'en'] as const).map((l) => (
+            <Chip key={l} on={s.lang === l} onClick={() => { setSettings((x) => ({ ...x, lang: l })); sleepNow(); }}>{l === 'hi' ? 'हिन्दी' : 'English'}</Chip>))}</div>
+        </Card>
+
+        <Card title={hi ? 'तुम्हारी बात' : 'Your speaking'}>
+          <label className="flex items-center justify-between py-1 gap-3"><span>{hi ? 'रुकने पर कितनी देर बाद उत्तर दें' : 'Wait after you pause'}: <b>{((s.waitMs || 1800) / 1000).toFixed(1)} s</b></span>
+            <input type="range" min={1000} max={4000} step={250} value={s.waitMs || 1800} onChange={(e) => setSettings((x) => ({ ...x, waitMs: Number(e.target.value) }))} /></label>
+          <p className="text-xs text-[#7A5A6E]">{hi ? 'अगर वह तुम्हारी पूरी बात से पहले बोल पड़ें, इसे बढ़ाओ। अगले बार जागने पर लागू होगा।' : 'If she answers before you finish, make it longer. Applies from her next wake.'}</p>
+        </Card>
+
+        <Card title={hi ? 'लीला की आवाज़ें' : 'Pastime voices'}>
+          <label className="flex items-center justify-between py-1"><span>{hi ? 'हर पात्र की लाइव आवाज़ (तुरन्त)' : "Each person's live voice (instant)"}</span>
+            <input type="checkbox" checked={s.liveBook !== false} onChange={(e) => setSettings((x) => ({ ...x, liveBook: e.target.checked }))} /></label>
+          <p className="text-xs text-[#7A5A6E]">{hi ? 'बन्द करने पर धीमी पढ़ने वाली आवाज़ें — शब्द हमेशा ठीक किताब जैसे, पर रोज़ की सीमा कम।' : 'Off: the slower read-aloud voices — always word-exact, but a small daily limit.'}</p>
+        </Card>
+
+        <Card title={hi ? 'वह स्वयं कब बात करें' : 'When she speaks first'}>
+          <label className="flex items-center justify-between py-1"><span>{hi ? 'इस डिवाइस पर स्वयं बात करें' : 'Speaks first on this device'}</span>
+            <input type="checkbox" checked={s.proactive} onChange={(e) => setSettings((x) => ({ ...x, proactive: e.target.checked }))} /></label>
+          {time(hi ? 'नाश्ता' : 'Breakfast', s.meals.breakfast, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, breakfast: v } })))}
+          {time(hi ? 'दोपहर का खाना' : 'Lunch', s.meals.lunch, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, lunch: v } })))}
+          {time(hi ? 'रात का खाना' : 'Dinner', s.meals.dinner, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, dinner: v } })))}
+          {time(hi ? 'शान्त समय से' : 'Quiet from', s.quiet.from, (v) => setSettings((x) => ({ ...x, quiet: { ...x.quiet, from: v } })))}
+          {time(hi ? 'शान्त समय तक' : 'Quiet until', s.quiet.to, (v) => setSettings((x) => ({ ...x, quiet: { ...x.quiet, to: v } })))}
+          {num(hi ? 'चुप्पी के इतने घण्टे बाद हाल पूछें' : 'Check on me after hours of silence', s.careHours, 0.5, 12, 0.5, (v) => setSettings((x) => ({ ...x, careHours: v })))}
+          {num(hi ? 'अभी की लीला हर इतने मिनट (0 = बन्द)' : 'Pastime now every minutes (0 = off)', s.pastimeEveryMin, 0, 600, 15, (v) => setSettings((x) => ({ ...x, pastimeEveryMin: v })))}
+          {num(hi ? 'माइक संवेदनशीलता (कम = अधिक संवेदनशील)' : 'Mic sensitivity (lower = more sensitive)', s.sensitivity, 0.005, 0.2, 0.005, (v) => setSettings((x) => ({ ...x, sensitivity: v })))}
+        </Card>
+
+        <Card title={hi ? 'आवाज़ें — हर आवाज़ हिन्दी बोलती है' : 'Voices — every voice speaks Hindi'}>
+          {who.map((w) => (
+            <div key={w} className="mb-3">
+              <p className="font-semibold">{CAST[w]?.[hi ? 'hi' : 'en'] || w} <span className="text-xs text-[#7A5A6E]">({voiceOf(w)})</span></p>
+              <div className="flex flex-wrap gap-2 mt-1">
+                {(gender(w) === 'm' ? TONES_M : TONES_F).map(([h, e, v]) => <Chip key={v} on={voiceOf(w) === v} onClick={() => pick(w, v)}>{hi ? h : e}</Chip>)}
+                <Chip onClick={() => test(w)}>▶</Chip>
+              </div>
+            </div>
+          ))}
+          <button className="text-[#D9127F] underline" onClick={() => setMore(!more)}>{more ? (hi ? 'कम दिखाओ' : 'Show fewer') : (hi ? 'सबकी आवाज़ें' : 'All voices')}</button>
+        </Card>
+
+        <button className="w-full rounded-xl border border-[#D9127F] text-[#D9127F] py-3 mt-2" onClick={() => { sleepNow(); supabase.auth.signOut().catch((e) => console.warn('sign out failed', e?.message)); }}>{hi ? 'साइन आउट' : 'Sign out'}</button>
+      </div>
+    </div>
+  );
+}
+const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <section className="bg-white rounded-2xl p-4 mb-3"><h3 className="font-bold text-[#B8860B] mb-2">{title}</h3>{children}</section>
+);
+const Chip = ({ on, onClick, children }: { on?: boolean; onClick: () => void; children: React.ReactNode }) => (
+  <button onClick={onClick} className={`rounded-full px-3 py-1 border border-[#D9127F] text-sm font-semibold ${on ? 'bg-[#D9127F] text-white' : 'bg-white text-[#D9127F]'}`}>{children}</button>
+);

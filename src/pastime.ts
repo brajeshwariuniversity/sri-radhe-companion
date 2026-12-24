@@ -1,0 +1,113 @@
+// Plays the book's pastime (Govinda-līlāmṛta) exactly as written, each character in her own voice.
+// Śrī Rādhe speaks her own lines and asks Vṛndā or the sakhīs to tell theirs.
+import lila from './data/lila.json';
+import { fn } from './supabase';
+import { getSettings, kv } from './store';
+import { kalaOf, progress, type KalaKey } from './kala';
+import { voiceOf, nameOf } from './voices';
+import { playClip, stopClip } from './audio';
+import { readLive, warmReader, stopReading } from './castlive';
+
+export type Line = { who: string; k?: string; t: string; h?: string; d?: string; v?: string };
+type Scene = { ch: number; title: string; lines: Line[] };
+export type Item = { ch: number; title: string; i: number; line: Line };
+const LILA = lila as unknown as Record<string, Scene[]>;
+
+export function items(k: KalaKey): Item[] {
+  return (LILA[k] || []).flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: s.title, i, line })));
+}
+const NARR = new Set(['vrinda', 'narrator', 'unnamed', 'note']);
+const kind = (l: Line) => l.k || (l.who === 'note' ? 'note' : 'nar');
+// where the pastime "is" right now: same share of the lines as of the period's time, moved back to a narration start
+export function indexNow(k: KalaKey, list: Item[]) {
+  let i = Math.floor(progress(kalaOf(k)!) * list.length);
+  while (i > 0 && !(kind(list[i].line) === 'nar' && kind(list[i - 1].line) !== 'nar')) i--;
+  return i;
+}
+export const savedPos = (k: KalaKey) => kv.get<number>('pos:' + k, 0);
+
+function textOf(l: Line, hi: boolean) {
+  if (kind(l) === 'verse' && l.d) return { text: l.d.replace(/\[[^\]]*\]/g, ''), lang: 'hi' };
+  if (hi && l.h) return { text: l.h, lang: 'hi' };
+  return { text: l.t, lang: /[\u0900-\u097F]/.test(l.t) ? 'hi' : 'en' };
+}
+// Śrī Rādhe's one-line instruction before someone else speaks (the book's words follow unchanged)
+function cue(who: string, narr: boolean, hi: boolean) {
+  if (narr) return hi ? 'वृन्दा, रसिका को सुनाओ — अभी क्या हो रहा है।' : 'Vṛndā, tell Rasika what is happening now.';
+  if (who === 'krsna') return hi ? 'रसिका, सुनो श्यामसुन्दर क्या कहते हैं।' : 'Rasika, listen to what Śyāmasundara says.';
+  if (who.startsWith('n:') || who === 'unnamed' || who === 'sakhis' || who === 'sakhas') return hi ? 'सुनो रसिका।' : 'Listen, Rasika.';
+  const n = nameOf(who, hi);
+  return hi ? `${n}, अब तुम रसिका को सुनाओ।` : `${n}, now you tell Rasika.`;
+}
+
+type Utt = { text: string; who: string; lang: string; item: number; mood: string };
+let stopReq = false;
+export function stopPastime() { stopReq = true; stopClip(); stopReading(); }
+
+async function tts(u: Utt): Promise<string | null> {
+  const { data, error } = await fn<{ audio: string }>('speak', { text: u.text.slice(0, 2400), voice: voiceOf(u.who), lang: u.lang, mood: u.mood });
+  if (error || !data?.audio) { console.warn('line voice failed', error); return null; }
+  return data.audio;
+}
+
+// plays up to `max` book lines from `start`; reports each line so the screen can show it
+export async function playSegment(k: KalaKey, start: number, onLine: (it: Item | null) => void, max = 40) {
+  const list = items(k);
+  const hi = getSettings().lang === 'hi';
+  stopReq = false;
+  const end = Math.min(list.length, start + max);
+  const utts: Utt[] = [];
+  const cued = new Set<string>();
+  for (let n = start; n < end; n++) {
+    const l = list[n].line;
+    if (kind(l) === 'note') continue; // footnotes are shown in the book view, not read aloud
+    const narr = NARR.has(l.who) || kind(l) === 'nar' || kind(l) === 'verse';
+    const speaker = narr ? 'vrinda' : l.who;
+    const key = narr ? '#narr' : l.who;
+    if (speaker !== 'radhe' && !cued.has(key)) { cued.add(key); utts.push({ text: cue(l.who, narr, hi), who: 'radhe', lang: hi ? 'hi' : 'en', item: n, mood: 'loving and gentle, softly inviting' }); }
+    const { text, lang } = textOf(l, hi);
+    if (text.trim()) utts.push({ text, who: speaker, lang, item: n, mood: kind(l) === 'verse' ? 'reverent, melodious recitation' : narr ? 'heartfelt devotional storyteller, gently moved, never flat' : 'living the moment, speaking with the full feeling of these words' });
+  }
+  const live = getSettings().liveBook !== false; // each character's own live voice (instant); otherwise the read-aloud voices
+  // read-aloud voices: fetch two lines ahead so there is no gap between speakers
+  const audio = new Map<number, Promise<string | null>>();
+  const want = (j: number) => { if (j < utts.length && !audio.has(j)) audio.set(j, tts(utts[j])); };
+  if (live) for (const w of new Set(utts.slice(0, 4).map((u) => u.who))) warmReader(w);
+  let last = start;
+  for (let j = 0; j < utts.length; j++) {
+    if (stopReq) break;
+    onLine(list[utts[j].item]);
+    if (live) {
+      for (let x = j + 1; x < Math.min(utts.length, j + 4); x++) warmReader(utts[x].who); // the next speakers connect while this line plays
+      const ok = await readLive(utts[j].who, utts[j].text);
+      if (stopReq) break;
+      if (!ok) { console.warn('live reader failed; read-aloud voice instead', utts[j].who); const a = await tts(utts[j]); if (stopReq) break; if (a) await playClip(a); }
+    } else {
+      want(j); want(j + 1); want(j + 2);
+      const a = await audio.get(j)!;
+      if (stopReq) break;
+      if (a) await playClip(a);
+    }
+    if (stopReq) break; // a stopped line is replayed next time
+    last = utts[j].item + 1;
+    kv.set('pos:' + k, last);
+  }
+  onLine(null);
+  return { end: last, total: list.length, stopped: stopReq };
+}
+
+// the book around a line, for a character to answer from (no speculation beyond it)
+export function passage(k: KalaKey, at: number) {
+  const list = items(k);
+  if (!list.length) return '';
+  const hi = getSettings().lang === 'hi';
+  const i = Math.max(0, Math.min(list.length - 1, at));
+  const from = Math.max(0, i - 30), to = Math.min(list.length, i + 12);
+  let out = `Chapter ${list[i].ch}: ${list[i].title}\n`;
+  for (let n = from; n < to && out.length < 12000; n++) { // bounds: keep the instruction small
+    const l = list[n].line;
+    if (kind(l) === 'note') continue;
+    out += `${n === i ? '>> ' : ''}${kind(l) === 'dlg' ? nameOf(l.who, false) : 'Narration'}: ${(hi && l.h) || l.t}\n`;
+  }
+  return out;
+}

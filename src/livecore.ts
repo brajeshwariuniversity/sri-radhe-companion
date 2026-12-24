@@ -1,0 +1,68 @@
+// One live voice connection (Gemini Live API) with its own voice: used for Śrī Rādhe, for each book reader and for each character you talk to.
+import { GoogleGenAI, Modality } from '@google/genai';
+import { fn } from './supabase';
+import { getSettings } from './store';
+
+export type LiveOpts = {
+  voice: string;
+  instruction: string;
+  tools?: any[];
+  transcribe?: boolean;   // text of what is said, for the screen
+  handle?: string;        // resume an earlier conversation
+  onMessage: (m: any) => void;
+  onClose: (e: any) => void;
+};
+
+function connectOne(ai: GoogleGenAI, model: string, o: LiveOpts): Promise<any> {
+  return new Promise((resolve, reject) => {
+    let s: any = null, ready = false, done = false;
+    const ok = () => { if (!done && ready && s) { done = true; resolve(s); } };
+    const fail = (e: any) => { if (!done) { done = true; try { s?.close(); } catch { /* not open */ } reject(e); } };
+    setTimeout(() => fail(new Error('setup timeout')), 15000);
+    ai.live.connect({
+      model,
+      config: {
+        responseModalities: [Modality.AUDIO],
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.voice } } },
+        systemInstruction: o.instruction,
+        ...(o.tools ? { tools: o.tools } : {}),
+        ...(o.transcribe ? { inputAudioTranscription: {}, outputAudioTranscription: {} } : {}),
+        // conversations: wait for a real pause before answering, so a long message with small pauses is heard whole
+        ...(o.transcribe ? { realtimeInputConfig: { automaticActivityDetection: { endOfSpeechSensitivity: 'END_SENSITIVITY_LOW', silenceDurationMs: Math.max(800, Math.min(5000, getSettings().waitMs || 1800)), prefixPaddingMs: 300 } } } : {}),
+        contextWindowCompression: { slidingWindow: {} },
+        sessionResumption: o.handle ? { handle: o.handle } : {},
+      } as any,
+      callbacks: {
+        onmessage: (m: any) => { if (m.setupComplete) { ready = true; ok(); } if (done) o.onMessage(m); },
+        onerror: (e: any) => { console.warn('live error', o.voice, e?.message || e); fail(e); },
+        onclose: (e: any) => { if (!done) fail(new Error(e?.reason || 'closed before setup')); else o.onClose(e); },
+      },
+    }).then((x) => { s = x; ok(); }, fail);
+  });
+}
+
+// a one-use token from the live-token function (your key never reaches the app), then connect; newer models first
+export async function openLive(o: LiveOpts): Promise<any> {
+  let last = '';
+  for (let i = 0; i < 6; i++) {
+    const { data, error } = await fn<{ token: string; model: string; ver: string; more: boolean }>('live-token', { i });
+    if (error || !data) throw new Error(error || 'token failed');
+    try {
+      const s = await connectOne(new GoogleGenAI({ apiKey: data.token, httpOptions: { apiVersion: data.ver } }), data.model, o);
+      console.info('live connected', o.voice, data.model);
+      return s;
+    } catch (e: any) {
+      last = e?.message || String(e);
+      console.warn('live connect failed', o.voice, data.model, last);
+      if (o.handle) o = { ...o, handle: undefined }; // an old resume handle can block a new connection
+      if (!data.more) break;
+    }
+  }
+  throw new Error(last || 'connect-failed');
+}
+
+export function sendText(s: any, text: string) {
+  try { s.sendClientContent({ turns: [{ role: 'user', parts: [{ text }] }], turnComplete: true }); return true; }
+  catch (e: any) { console.warn('send text failed', e?.message); return false; }
+}
+export const rateOf = (mime: string | undefined) => Number(/rate=(\d+)/.exec(mime || '')?.[1]) || 24000;

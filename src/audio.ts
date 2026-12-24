@@ -1,0 +1,89 @@
+// Microphone capture (16 kHz PCM for the Live API) and playback (her live voice + book voices)
+let micCtx: AudioContext | null = null;
+let micNode: AudioWorkletNode | null = null;
+let micStream: MediaStream | null = null;
+let onChunk: (b64: string, level: number) => void = () => {};
+export const setMicHandler = (h: (b64: string, level: number) => void) => { onChunk = h; };
+
+export function b64(bytes: Uint8Array) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+export async function startMic(): Promise<string | null> {
+  if (micNode) return null;
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    try { micCtx = new AudioContext({ sampleRate: 16000 }); } catch { micCtx = new AudioContext(); } // shortcut: some browsers refuse 16 kHz; the worklet then decimates
+    await micCtx.audioWorklet.addModule(new URL('pcm-worklet.js', document.baseURI).href);
+    const src = micCtx.createMediaStreamSource(micStream);
+    micNode = new AudioWorkletNode(micCtx, 'pcm16');
+    micNode.port.onmessage = (e) => onChunk(b64(new Uint8Array(e.data.buf)), e.data.level);
+    src.connect(micNode);
+    return null;
+  } catch (e: any) {
+    console.error('microphone failed', e?.name, e?.message);
+    return e?.name === 'NotAllowedError' ? 'mic-denied' : 'mic-failed';
+  }
+}
+export function stopMic() {
+  try { micNode?.disconnect(); micStream?.getTracks().forEach((t) => t.stop()); micCtx?.close(); }
+  catch (e: any) { console.warn('stop mic failed', e?.message); }
+  micNode = null; micStream = null; micCtx = null;
+}
+
+let out: AudioContext | null = null;
+let analyser: AnalyserNode | null = null;
+let next = 0;
+const live = new Set<AudioBufferSourceNode>();
+export function outCtx() {
+  if (!out) {
+    out = new AudioContext({ sampleRate: 24000 });
+    analyser = out.createAnalyser(); analyser.fftSize = 512; analyser.connect(out.destination);
+  }
+  if (out.state === 'suspended') out.resume().catch((e) => console.warn('audio resume failed', e?.message));
+  return out;
+}
+// her live voice: 16-bit PCM chunks queued back-to-back
+export function playPcm(data: string, rate = 24000) {
+  const ctx = outCtx();
+  const bin = atob(data);
+  const n = bin.length >> 1;
+  if (!n) return;
+  const buf = ctx.createBuffer(1, n, rate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) { const v = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16; ch[i] = v / 32768; }
+  const src = ctx.createBufferSource(); src.buffer = buf; src.connect(analyser!);
+  const t = Math.max(ctx.currentTime + 0.04, next);
+  src.start(t); next = t + buf.duration;
+  live.add(src); src.onended = () => live.delete(src);
+}
+export function flushVoice() { live.forEach((s) => { try { s.stop(); } catch { /* already stopped */ } }); live.clear(); next = 0; }
+export const voiceBusy = () => !!out && next > out.currentTime;
+
+// one book line (WAV/MP3 from the speak function); resolves when it ends or is stopped
+let clip: AudioBufferSourceNode | null = null;
+let clipDone: (() => void) | null = null;
+export async function playClip(b64data: string): Promise<void> {
+  const ctx = outCtx();
+  let buf: AudioBuffer;
+  try { buf = await ctx.decodeAudioData(Uint8Array.from(atob(b64data), (c) => c.charCodeAt(0)).buffer); }
+  catch (e: any) { console.warn('clip decode failed', e?.message); return; }
+  return new Promise((res) => {
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(analyser!);
+    clip = src; clipDone = res;
+    src.onended = () => { if (clip === src) { clip = null; clipDone = null; } res(); };
+    src.start();
+  });
+}
+export function stopClip() { try { clip?.stop(); } catch { /* already stopped */ } clipDone?.(); clip = null; clipDone = null; }
+
+// loudness of whatever she (or a sakhī) is saying, for the glowing ring
+const tmp = new Uint8Array(512);
+export function outLevel() {
+  if (!analyser) return 0;
+  analyser.getByteTimeDomainData(tmp);
+  let s = 0; for (let i = 0; i < tmp.length; i++) { const v = (tmp[i] - 128) / 128; s += v * v; }
+  return Math.sqrt(s / tmp.length);
+}

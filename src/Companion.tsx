@@ -1,0 +1,184 @@
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended } from './live';
+import { TALKERS } from './castlive';
+import { nameOf } from './voices';
+import { portrait } from './art';
+import { Book } from './Book';
+import { startScheduler } from './scheduler';
+import { outLevel, outCtx } from './audio';
+import { useSettings, isElectron, kv } from './store';
+import { kalaAt } from './kala';
+import { SettingsPanel } from './SettingsPanel';
+import { PastimeStage, RadheStage } from './Stage';
+
+const useUi = () => useSyncExternalStore(subscribe, () => ui.state + '|' + ui.talk.length + '|' + (ui.talk[ui.talk.length - 1]?.text.length || 0) + '|' + (ui.line ? ui.line.ch + ':' + ui.line.i : '') + '|' + ui.error + '|' + isMuted() + '|' + ui.char + '|' + ui.paused);
+
+export function Companion() {
+  useUi();
+  const s = useSettings();
+  const hi = s.lang === 'hi';
+  const [started, setStarted] = useState(false);
+  const [view, setView] = useState<'goloka' | 'talk'>(kv.get('view', 'goloka'));
+  const [panel, setPanel] = useState(false);
+  const ring = useRef<HTMLDivElement>(null);
+  const k = kalaAt();
+  const show = (v: 'goloka' | 'talk') => { setView(v); kv.set('view', v); };
+
+  const GREET = '[EVENT: Rasika has just opened the app and come to you. Greet her at once, lovingly and playfully from Goloka, ask how she is, and whether she has eaten.]';
+  const lastGreet = useRef(0);
+  const greet = () => { lastGreet.current = Date.now(); wake(GREET); };
+  const began = useRef(false);
+  async function begin() {
+    if (began.current) return; // bounds: one start per app run
+    began.current = true;
+    outCtx();
+    setStarted(true);
+    await start(); // a mic error is shown on screen; she still speaks
+    startScheduler();
+    if (!document.hidden) greet(); // started hidden with Windows: she greets when the window is first shown
+  }
+  const [needTap, setNeedTap] = useState(false);
+  useEffect(() => {
+    if (isElectron) { begin(); return; } // sound is allowed in the Windows app
+    // phone browser: start at once if the browser allows sound; otherwise the first touch anywhere starts her
+    const ctx = outCtx();
+    const t = setTimeout(() => { if (ctx.state === 'running') begin(); else setNeedTap(true); }, 300);
+    const first = () => { setNeedTap(false); begin(); };
+    window.addEventListener('pointerdown', first, { once: true });
+    window.addEventListener('keydown', first, { once: true });
+    return () => { clearTimeout(t); window.removeEventListener('pointerdown', first); window.removeEventListener('keydown', first); };
+  }, []);
+  const [stopped, setStopped] = useState(false);
+  useEffect(() => {
+    // she keeps going while you use other apps; only closing the app or ⏻ stops her
+    let lock: any = null;
+    const keepAwake = async () => { // phone: keep the screen from locking while the page is open (a locked phone pauses web pages)
+      if (isElectron || !('wakeLock' in navigator) || document.hidden) return;
+      try { lock = await (navigator as any).wakeLock.request('screen'); } catch (e: any) { console.warn('wake lock refused', e?.message); }
+    };
+    const on = () => {
+      if (!began.current || document.hidden) return;
+      keepAwake();
+      if (!isSuspended() && Date.now() - lastGreet.current > 30 * 60_000) greet(); // back after a long time: she greets you
+    };
+    const bye = () => pauseAll(); // the tab or window is closing
+    keepAwake();
+    document.addEventListener('visibilitychange', on);
+    window.addEventListener('pagehide', bye);
+    return () => { document.removeEventListener('visibilitychange', on); window.removeEventListener('pagehide', bye); try { lock?.release(); } catch { /* released */ } };
+  }, []);
+  const stopAll = () => { pauseAll(); setStopped(true); };
+  const resume = () => { resumeAll(); setStopped(false); greet(); };
+  const [people, setPeople] = useState(false);
+  const [book, setBook] = useState(false);
+  useEffect(() => { // talk view: her voice makes the ring glow
+    let id = 0;
+    const loop = () => {
+      const v = Math.min(1, outLevel() * 6), m = Math.min(1, ui.micLevel * 12);
+      if (ring.current) ring.current.style.boxShadow = `0 0 ${20 + v * 70}px ${4 + v * 26}px rgba(217,18,127,${0.25 + v * 0.6}), 0 0 0 ${2 + m * 10}px rgba(184,134,11,${0.3 + m * 0.5})`;
+      id = requestAnimationFrame(loop);
+    };
+    loop(); return () => cancelAnimationFrame(id);
+  }, [view]);
+
+  const status = {
+    off: hi ? 'श्री राधे से मिलने के लिए छुओ' : 'Tap to meet Śrī Rādhe',
+    sleep: hi ? 'आराम कर रही हैं — बोलो तो जाग जाएँगी' : 'Resting — speak and she wakes',
+    connecting: hi ? 'गोलोक से आ रही हैं…' : 'Coming from Goloka…',
+    live: hi ? 'सुन रही हैं — बस बोलो' : 'Listening — just talk',
+    pastime: hi ? 'लीला चल रही है — कुछ पूछना हो तो बस बोलो, या ■ दबाओ' : 'Pastime playing — just speak to ask something, or press ■',
+    char: hi ? `${nameOf(ui.char, true)} तुमसे बात कर रही/रहे हैं — बस बोलो` : `Talking with ${nameOf(ui.char, false)} — just speak`,
+  }[started ? ui.state : 'off'];
+  const statusText = stopped ? (hi ? 'सब बन्द है — 🙏 दबाकर फिर शुरू करो' : 'Stopped — press 🙏 to start again') : status;
+  const face = ui.state === 'char' ? portrait(ui.char) || './img/logo.jpg' : './img/radhe.jpg';
+  const err = ui.error === 'mic-denied' ? (hi ? 'माइक की अनुमति दो (ब्राउज़र में ताले के निशान से)।' : 'Allow the microphone (lock icon in the address bar).')
+    : ui.error === 'connect-failed' ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.')
+    : ui.error;
+  const lastHer = [...ui.talk].reverse().find((m) => m.who === 'her')?.text || '';
+  const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch((e) => console.warn('fullscreen failed', e?.message));
+
+  const tapCover = needTap && !started && (
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60 text-white text-center p-6">
+      <img src="./img/logo.jpg" className="w-32 h-32 rounded-full border-4 border-[#B8860B] mb-4" />
+      <div className="text-2xl font-bold">{hi ? 'राधे राधे, रसिका!' : 'Rādhe Rādhe, Rasika!'}</div>
+      <div className="mt-2 text-lg">{hi ? 'कहीं भी छुओ — श्री राधे बोलेंगी' : 'Touch anywhere — Śrī Rādhe will speak'}</div>
+    </div>
+  );
+  const buttons = (
+    <>
+      {!started && <Btn on onClick={begin}>{hi ? '🙏 श्री राधे से मिलो' : '🙏 Meet Śrī Rādhe'}</Btn>}
+      {started && stopped && <Btn on onClick={resume}>🙏 {hi ? 'फिर से शुरू करो' : 'Start again'}</Btn>}
+      {started && !stopped && <Btn onClick={stopAll}>⏻ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn>}
+      {started && ui.state === 'pastime' && <Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn>}
+      {started && ui.state === 'char' && <Btn on onClick={() => leaveCharacter('radhe')}>↩ {hi ? 'राधे के पास' : 'Back to Rādhe'}</Btn>}
+      {started && ui.state !== 'pastime' && ui.paused && <Btn on onClick={() => (ui.state === 'char' ? leaveCharacter('continue_reading') : runPastime(ui.period, 'continue'))}>▶ {hi ? 'लीला आगे सुनो' : 'Continue pastime'}</Btn>}
+      {started && ui.state !== 'pastime' && ui.state !== 'char' && <Btn onClick={() => runPastime(k.k, 'now')}>{hi ? 'अभी की लीला' : 'Pastime now'}</Btn>}
+      {started && <Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब से चुनो' : 'Choose from book'}</Btn>}
+      {started && ui.state !== 'pastime' && <Btn onClick={() => setPeople(!people)}>👥 {hi ? 'किससे बात करें' : 'Talk to…'}</Btn>}
+      {started && <Btn onClick={() => setMuted(!isMuted())}>{isMuted() ? (hi ? '🎙 माइक चालू' : '🎙 Unmute') : (hi ? '🔇 माइक बन्द' : '🔇 Mute')}</Btn>}
+      {started && people && <div className="basis-full flex flex-wrap gap-2 justify-center">{TALKERS.map((w) => <Btn key={w} on={ui.char === w} onClick={() => { setPeople(false); talkTo(w); }}>{nameOf(w, hi)}</Btn>)}</div>}
+      {started && ui.state === 'live' && <Btn onClick={sleepNow}>{hi ? 'आराम करने दो' : 'Let her rest'}</Btn>}
+      <Btn onClick={() => show(view === 'goloka' ? 'talk' : 'goloka')}>{view === 'goloka' ? (hi ? 'बातें' : 'Talk') : (hi ? 'गोलोक दृश्य' : 'Goloka view')}</Btn>
+      {view === 'goloka' && <Btn onClick={full}>⛶</Btn>}
+    </>
+  );
+
+  if (view === 'goloka') return (
+    <div className="relative h-full w-full bg-black text-white select-none">
+      {tapCover}
+      {ui.state === 'pastime' && ui.line
+        ? <PastimeStage item={ui.line} period={ui.period} hi={hi} />
+        : ui.state === 'char'
+          ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(./img/k_${k.k}.jpg)` }}>
+              <div className="absolute inset-0 bg-black/30" />
+              <img src={face} className="absolute left-1/2 top-[14%] -translate-x-1/2 w-56 h-56 md:w-72 md:h-72 rounded-full object-cover border-4 border-[#FFE7A8] shadow-2xl" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
+              <p className="absolute inset-x-0 top-[50%] md:top-[54%] text-center text-2xl font-bold text-[#FFD1E8] drop-shadow px-6">{lastHer}</p>
+            </div>
+          : <RadheStage period={k.k} words={ui.state === 'live' ? lastHer : ''} awake={ui.state === 'live'} />}
+      <header className="absolute top-0 inset-x-0 flex items-center justify-between px-4 pt-3 z-10">
+        <span className="text-[#FFE7A8] font-semibold drop-shadow">{hi ? k.hi : k.en}</span>
+        <button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button>
+      </header>
+      {ui.state !== 'pastime' && (
+        <div className="absolute inset-x-0 top-[62%] md:top-[66%] text-center z-10" onClick={() => (started ? wake() : begin())}>
+          <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : 'श्री राधे'}</p>
+          <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>
+          {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
+        </div>
+      )}
+      <footer className="absolute bottom-0 inset-x-0 flex flex-wrap gap-2 justify-center px-4 pb-4 z-10">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏻ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</footer>
+      {panel && <SettingsPanel onClose={() => setPanel(false)} />}
+      {book && <Book hi={hi} onClose={() => setBook(false)} />}
+    </div>
+  );
+
+  return (
+    <div className="min-h-full flex flex-col bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(255,238,247,.78),rgba(255,238,247,.92)), url(./img/k_${k.k}.jpg)` }}>
+      {tapCover}
+      <header className="flex items-center justify-between px-4 pt-3">
+        <span className="text-[#B8860B] font-semibold">{hi ? k.hi : k.en}</span>
+        <button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button>
+      </header>
+      <main className="flex-1 flex flex-col items-center px-4">
+        <div ref={ring} onClick={() => (started ? wake() : begin())} className="mt-4 w-44 h-44 rounded-full overflow-hidden border-4 border-[#B8860B] cursor-pointer">
+          <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : 'श्री राधे'} className="w-full h-full object-cover" />
+        </div>
+        <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{ui.state === 'char' ? nameOf(ui.char, hi) : 'श्री राधे'}</h1>
+        <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>
+        {!!err && <p className="text-[#D9127F] text-sm mt-2 text-center">{err}</p>}
+        <div className="w-full max-w-xl mt-4 flex-1 overflow-y-auto space-y-2 pb-4">
+          {ui.talk.slice(-14).map((m, i) => (
+            <div key={i} className={`rounded-2xl px-4 py-2 max-w-[85%] ${m.who === 'her' ? 'bg-white text-[#3A1630]' : 'bg-[#FCE1EF] text-[#3A1630] ml-auto'}`}>{m.who === 'her' && m.by && m.by !== 'radhe' && <b className="text-[#D9127F]">{nameOf(m.by, hi)}: </b>}{m.text}</div>
+          ))}
+        </div>
+      </main>
+      <footer className="flex flex-wrap gap-2 justify-center px-4 pb-5 pt-2">{buttons}</footer>
+      {panel && <SettingsPanel onClose={() => setPanel(false)} />}
+      {book && <Book hi={hi} onClose={() => setBook(false)} />}
+    </div>
+  );
+}
+
+const Btn = ({ on, onClick, children }: { on?: boolean; onClick: () => void; children: React.ReactNode }) => (
+  <button onClick={onClick} className={`rounded-full px-4 py-2 font-semibold border border-[#D9127F] backdrop-blur ${on ? 'bg-[#D9127F] text-white' : 'bg-white/85 text-[#D9127F]'}`}>{children}</button>
+);

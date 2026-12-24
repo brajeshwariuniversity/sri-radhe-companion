@@ -1,0 +1,5 @@
+@import "tailwindcss";
+html, body, #root { height: 100%; }
+body { font-family: system-ui, "Nirmala UI", "Noto Sans Devanagari", sans-serif; -webkit-tap-highlight-color: transparent; }
+@keyframes kenburns { from { transform: scale(1.05) translate(0, 0); } to { transform: scale(1.18) translate(-2%, -1.5%); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
