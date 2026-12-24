@@ -5,7 +5,7 @@ import { nameOf } from './voices';
 import { portrait } from './art';
 import { Book } from './Book';
 import { startScheduler } from './scheduler';
-import { outLevel, outCtx, micRunning } from './audio';
+import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './audio';
 import { useSettings, setSettings, isElectron, kv } from './store';
 import { kalaAt } from './kala';
 import { SettingsPanel } from './SettingsPanel';
@@ -99,6 +99,7 @@ export function Companion() {
   }[started ? ui.state : 'off'];
   const statusText = stopped ? (hi ? 'सब बन्द है — 🙏 दबाकर फिर शुरू करो' : 'Stopped — press 🙏 to start again') : status;
   const [micTick, setMicTick] = useState(0);
+  const [micMsg, setMicMsg] = useState('');
   useEffect(() => { const t = setInterval(() => setMicTick((n) => n + 1), 1500); return () => clearInterval(t); }, []); // keeps the microphone line up to date
   const micOff = micTick >= 0 && started && !stopped && !isMuted() && !micRunning();
   const face = ui.state === 'char' ? portrait(ui.char) || './img/logo.jpg' : './img/radhe.jpg';
@@ -153,7 +154,7 @@ export function Companion() {
       {ui.state !== 'pastime' && (
         <div className="absolute inset-x-0 top-[62%] md:top-[66%] text-center z-10" onClick={() => (started ? wake() : begin())}>
           <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</p>
-          <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>{micOff && <p className="text-sm font-semibold text-[#FFB3D6]">{hi ? '🎙 माइक रुका है — स्क्रीन पर एक बार छुओ' : '🎙 Microphone paused — tap the screen once'}</p>}
+          <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>{micOff && <button onClick={async (e) => { e.stopPropagation(); const r = await restartMic(); setMicMsg(r || ''); }} className="mt-2 rounded-full px-4 py-2 bg-[#D9127F] text-white font-semibold">🎙 {hi ? 'माइक चालू करो' : 'Turn microphone on'}</button>}{(micOff || !!micMsg) && PHONE && <p className="text-[11px] opacity-70">{micStatus()} {micMsg}</p>}
           {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
         </div>
       )}
@@ -175,7 +176,7 @@ export function Companion() {
           <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')} className="w-full h-full object-cover" />
         </div>
         <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</h1>
-        <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>{micOff && <p className="text-sm font-semibold text-[#FFB3D6]">{hi ? '🎙 माइक रुका है — स्क्रीन पर एक बार छुओ' : '🎙 Microphone paused — tap the screen once'}</p>}
+        <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>{micOff && <button onClick={async (e) => { e.stopPropagation(); const r = await restartMic(); setMicMsg(r || ''); }} className="mt-2 rounded-full px-4 py-2 bg-[#D9127F] text-white font-semibold">🎙 {hi ? 'माइक चालू करो' : 'Turn microphone on'}</button>}{(micOff || !!micMsg) && PHONE && <p className="text-[11px] opacity-70">{micStatus()} {micMsg}</p>}
         {!!err && <p className="text-[#D9127F] text-sm mt-2 text-center">{err}</p>}
         <div className="w-full max-w-xl mt-4 flex-1 overflow-y-auto space-y-2 pb-4">
           {ui.talk.slice(-14).map((m, i) => (

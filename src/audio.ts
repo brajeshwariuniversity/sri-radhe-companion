@@ -13,33 +13,64 @@ export function b64(bytes: Uint8Array) {
   return btoa(s);
 }
 
+export let micInfo = ''; // what the microphone is doing, shown small on phones for fixing
+let sp: ScriptProcessorNode | null = null;
+// plain fallback capture (works on every phone): 16 kHz chunks of 100 ms, like the worklet
+function scriptCapture(ctx: AudioContext, src: MediaStreamAudioSourceNode, sink: AudioNode) {
+  const ratio = ctx.sampleRate / 16000;
+  const buf = new Int16Array(1600); let n = 0, sum = 0, pos = 0;
+  sp = ctx.createScriptProcessor(4096, 1, 1);
+  sp.onaudioprocess = (e) => {
+    const ch = e.inputBuffer.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) {
+      pos += 1; if (pos < ratio) continue; pos -= ratio;
+      const v = Math.max(-1, Math.min(1, ch[i]));
+      buf[n++] = v < 0 ? v * 0x8000 : v * 0x7fff; sum += v * v;
+      if (n === buf.length) { lastChunk = Date.now(); chunks++; onChunk(b64(new Uint8Array(buf.buffer.slice(0))), Math.sqrt(sum / n)); n = 0; sum = 0; }
+    }
+  };
+  src.connect(sp); sp.connect(sink);
+}
+let chunks = 0;
+
 export async function startMic(): Promise<string | null> {
-  if (micNode) return null;
+  if (micNode || sp) return null;
   try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     // phones: one audio engine for voice and microphone (a second one stays paused on Android); laptops: a 16 kHz one
     if (PHONE) micCtx = outCtx();
     else { try { micCtx = new AudioContext({ sampleRate: 16000 }); } catch { micCtx = new AudioContext(); } } // shortcut: some browsers refuse 16 kHz; the worklet then decimates
-    await micCtx.audioWorklet.addModule(new URL('pcm-worklet.js', document.baseURI).href);
-    const src = micCtx.createMediaStreamSource(micStream);
-    micNode = new AudioWorkletNode(micCtx, 'pcm16');
-    micNode.port.onmessage = (e) => { lastChunk = Date.now(); onChunk(b64(new Uint8Array(e.data.buf)), e.data.level); };
-    src.connect(micNode);
-    const mute = micCtx.createGain(); mute.gain.value = 0; micNode.connect(mute); mute.connect(micCtx.destination); // keeps the worklet running, silently
-    // phones create the microphone's audio engine paused when it starts after a wait: wake it now and on every touch
-    if (micCtx.state !== 'running') await micCtx.resume().catch((e) => console.warn('mic resume failed', e?.message));
-    console.info('mic', micCtx.state, micCtx.sampleRate);
+    const ctx = micCtx;
+    if (ctx.state !== 'running') await ctx.resume().catch((e) => console.warn('mic resume failed', e?.message));
+    const src = ctx.createMediaStreamSource(micStream);
+    const mute = ctx.createGain(); mute.gain.value = 0; mute.connect(ctx.destination); // keeps capture running, silently
+    let worklet = !PHONE; // phones use the plain capture: it works everywhere
+    if (worklet) {
+      try {
+        await ctx.audioWorklet.addModule(new URL('pcm-worklet.js', document.baseURI).href);
+        micNode = new AudioWorkletNode(ctx, 'pcm16');
+        micNode.port.onmessage = (e) => { lastChunk = Date.now(); chunks++; onChunk(b64(new Uint8Array(e.data.buf)), e.data.level); };
+        src.connect(micNode); micNode.connect(mute);
+      } catch (e: any) { console.warn('worklet failed, plain capture', e?.message); micNode = null; worklet = false; }
+    }
+    if (!worklet) scriptCapture(ctx, src, mute);
+    micInfo = `${worklet ? 'w' : 's'} ${ctx.state} ${ctx.sampleRate}`;
+    console.info('mic', micInfo);
     return null;
   } catch (e: any) {
     console.error('microphone failed', e?.name, e?.message);
+    micInfo = `error ${e?.name || ''} ${e?.message || ''}`.slice(0, 120);
     return e?.name === 'NotAllowedError' ? 'mic-denied' : 'mic-failed';
   }
 }
 export function stopMic() {
-  try { micNode?.disconnect(); micStream?.getTracks().forEach((t) => t.stop()); if (micCtx !== out) micCtx?.close(); }
+  try { micNode?.disconnect(); sp?.disconnect(); micStream?.getTracks().forEach((t) => t.stop()); if (micCtx !== out) micCtx?.close(); }
   catch (e: any) { console.warn('stop mic failed', e?.message); }
-  micNode = null; micStream = null; micCtx = null;
+  micNode = null; sp = null; micStream = null; micCtx = null;
 }
+// a tap on "turn the microphone on": starts it again inside your touch, which phones always allow
+export async function restartMic(): Promise<string | null> { stopMic(); outCtx(); return startMic(); }
+export const micStatus = () => `${micInfo} · ${micCtx?.state || 'none'} · ${chunks}`;
 
 let out: AudioContext | null = null;
 let analyser: AnalyserNode | null = null;
