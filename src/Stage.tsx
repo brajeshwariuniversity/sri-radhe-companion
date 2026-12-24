@@ -131,8 +131,8 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
       <Petals />
       <div className="absolute top-3 left-0 right-0 text-center text-[#FFE7A8] font-semibold drop-shadow">{hi ? 'गोविन्द-लीलामृत' : 'Govinda-līlāmṛta'} · {item.ch} · {item.title}</div>
       {!face && (
-        <div className="absolute inset-x-0 top-[14%] flex flex-col items-center">
-          <div ref={ring} className="rounded-full transition-transform duration-75"><Medallion who={who} hi={hi} big /></div>
+        <div className="absolute left-3 top-12 md:left-5 md:top-14">
+          <div ref={ring} className="rounded-full transition-transform duration-75"><Medallion who={who} hi={hi} /></div>
         </div>
       )}
       <div className="absolute bottom-[calc(34%+1.5rem)] md:bottom-44 inset-x-0 flex flex-col items-center gap-2">
@@ -165,8 +165,8 @@ function RadheStill({ period, face, f, awake }: { period: string; face: React.Re
   return (
     <div className="absolute inset-0">
       <Scene src={`./img/k_${period}.jpg`} />
-      <div className="absolute inset-x-0 top-[8%] flex justify-center">
-        <div ref={face} className={`w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-[#E8C26A] transition-transform duration-75 ${awake ? '' : 'opacity-85'}`}>
+      <div className="absolute left-3 top-12 md:left-5 md:top-14">
+        <div ref={face} className={`w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-[#E8C26A] shadow-xl transition-transform duration-75 ${awake ? '' : 'opacity-85'}`}>
           <img key={f} src={RADHE_FACES[f]} alt="श्री राधे" className="w-full h-full object-cover animate-[breathe_6s_ease-in-out_infinite]" />
         </div>
       </div>

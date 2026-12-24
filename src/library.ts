@@ -69,5 +69,6 @@ export function lookUp(query: string, hi: boolean): string {
   }
   const text = out.join('\n\n').slice(0, 8000); // bounds: keep the tool answer small for the voice model
   if (!text) console.info('look_up: nothing for', query);
-  return text || 'Not found in the books.';
+  const say = hi ? 'Facts from the books (some lines are in English). Say them to her ONLY in Hindi — हिन्दी में ही बताओ:\n' : '';
+  return text ? say + text : hi ? 'किताबों में यह नहीं मिला। (Not found — tell her so in Hindi.)' : 'Not found in the books.';
 }

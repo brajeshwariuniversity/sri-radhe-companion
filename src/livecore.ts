@@ -13,7 +13,11 @@ export type LiveOpts = {
   onClose: (e: any) => void;
 };
 
-function connectOne(ai: GoogleGenAI, model: string, o: LiveOpts): Promise<any> {
+// Models that refuse a fixed speech language (some native-audio models choose it themselves); remembered for this run
+const NO_LANG = new Set<string>();
+const langCode = () => (getSettings().lang === 'hi' ? 'hi-IN' : 'en-IN');
+
+function connectOne(ai: GoogleGenAI, model: string, o: LiveOpts, fixLang: boolean): Promise<any> {
   return new Promise((resolve, reject) => {
     let s: any = null, ready = false, done = false;
     const ok = () => { if (!done && ready && s) { done = true; resolve(s); } };
@@ -23,7 +27,7 @@ function connectOne(ai: GoogleGenAI, model: string, o: LiveOpts): Promise<any> {
       model,
       config: {
         responseModalities: [Modality.AUDIO],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.voice } } },
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.voice } }, ...(fixLang ? { languageCode: langCode() } : {}) },
         systemInstruction: o.instruction,
         ...(o.tools ? { tools: o.tools } : {}),
         ...(o.transcribe ? { inputAudioTranscription: {}, outputAudioTranscription: {} } : {}),
@@ -48,7 +52,19 @@ export async function openLive(o: LiveOpts): Promise<any> {
     const { data, error } = await fn<{ token: string; model: string; ver: string; more: boolean }>('live-token', { i });
     if (error || !data) throw new Error(error || 'token failed');
     try {
-      const s = await connectOne(new GoogleGenAI({ apiKey: data.token, httpOptions: { apiVersion: data.ver } }), data.model, o);
+      const ai = new GoogleGenAI({ apiKey: data.token, httpOptions: { apiVersion: data.ver } });
+      if (!NO_LANG.has(data.model)) {
+        try {
+          const s = await connectOne(ai, data.model, o, true);
+          console.info('live connected', o.voice, data.model, langCode());
+          return s;
+        } catch (e: any) {
+          // the token is single-use, so the plain retry below asks for a new one
+          console.warn('live: fixed language refused, retrying without it', data.model, e?.message || e);
+          NO_LANG.add(data.model); i--; continue;
+        }
+      }
+      const s = await connectOne(ai, data.model, o, false);
       console.info('live connected', o.voice, data.model);
       return s;
     } catch (e: any) {

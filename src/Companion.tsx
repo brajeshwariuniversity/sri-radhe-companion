@@ -150,7 +150,7 @@ export function Companion() {
         : ui.state === 'char'
           ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(./img/k_${k.k}.jpg)` }}>
               <div className="absolute inset-0 bg-black/30" />
-              <img src={face} className="absolute left-1/2 top-[14%] -translate-x-1/2 w-56 h-56 md:w-72 md:h-72 rounded-full object-cover border-4 border-[#FFE7A8] shadow-2xl" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
+              <img src={face} className="absolute left-3 top-12 md:left-5 md:top-14 w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-4 border-[#FFE7A8] shadow-xl" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
               <p className="absolute inset-x-0 top-[50%] md:top-[54%] text-center text-2xl font-bold text-[#FFD1E8] drop-shadow px-6">{lastHer}</p>
             </div>
           : <RadheStage period={k.k} words={ui.state === 'live' ? lastHer : ''} awake={ui.state === 'live'} />}
