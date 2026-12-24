@@ -37,10 +37,13 @@ let paused: { k: KalaKey; at: number } | null = null; // where the reading stopp
 const touch = () => { lastActivity = Date.now(); lastTalk = Date.now(); kv.set('lastTalk', lastTalk); };
 export const isSuspended = () => suspended;
 
+let turnDone = true; // her next words start a new bubble
 function addTalk(who: 'me' | 'her', text: string, by = 'radhe') {
   const t = ui.talk.slice(-40);
   const lastMsg = t[t.length - 1];
-  if (lastMsg && lastMsg.who === who && (who === 'me' || lastMsg.by === by)) lastMsg.text += text; else t.push({ who, text, by });
+  const join = lastMsg && lastMsg.who === who && (who === 'me' ? !turnDone || lastMsg.who === 'me' : lastMsg.by === by && !turnDone);
+  if (join) lastMsg.text += text; else t.push({ who, text, by });
+  turnDone = who === 'me'; // after you speak, her reply is a new bubble
   set({ talk: t });
 }
 function saveRecent() {
@@ -117,7 +120,7 @@ function onMsg(m: any) {
   if (sc?.interrupted) flushVoice();
   if (sc?.inputTranscription?.text) { touch(); addTalk('me', sc.inputTranscription.text); }
   if (sc?.outputTranscription?.text && ui.state === 'live') { touch(); addTalk('her', sc.outputTranscription.text); }
-  if (sc?.turnComplete) { touch(); saveRecent(); }
+  if (sc?.turnComplete) { touch(); saveRecent(); turnDone = true; }
   if (m.toolCall?.functionCalls) tools(m.toolCall.functionCalls);
   if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) handle = m.sessionResumptionUpdate.newHandle;
   if (m.goAway) console.info('live: server will close soon, resuming');
@@ -188,10 +191,10 @@ export async function runPastime(period?: string, from?: string, at?: number) {
   if (!(await connect())) { voiceStop = false; return; }
   const said = atLine ? `${atLine.line.k === 'dlg' ? nameOf(atLine.line.who, false) : 'Narration'}: "${((getSettings().lang === 'hi' && atLine.line.h) || atLine.line.t).slice(0, 300)}"` : '';
   if (byVoice) {
-    sendText(`[EVENT: Rasika has just interrupted the book reading of the ${kalaOf(k)!.en} period (chapter ${atLine?.ch}), at this line — ${said}. She is speaking now; listen to her words. If she speaks to, or asks about, a person of the pastime, call talk_to_character with that person and her question. If she wants the reading to go on, call play_pastime with from "continue". Otherwise answer her lovingly. Do not retell the pastime.]`);
+    sendText(`[EVENT: Rasika has just interrupted the book reading of the ${kalaOf(k)!.en} period (chapter ${atLine?.ch}), at this line — ${said}. She is speaking now; listen to her words. If she speaks to, or asks about, a person of the pastime, call talk_to_character with that person and her question. Only if she clearly asks for the reading to go on, call play_pastime with from "continue". Otherwise answer her lovingly. Do not retell the pastime.]`);
     flushPreroll();
   } else {
-    sendText(`[EVENT: The book pastime for the ${kalaOf(k)!.en} period ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'That period’s pastime is complete.' : 'Ask her lovingly, in one or two sentences, whether she wants to hear more (then call play_pastime with from "continue"), or wants to ask anyone in it something.'} Do not retell anything.]`);
+    sendText(`[EVENT: The book pastime for the ${kalaOf(k)!.en} period ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'That period’s pastime is complete.' : 'Ask her ONCE, lovingly, in one sentence, whether she wants to hear more or wants to ask anyone something — then wait silently for her answer. Call play_pastime only if she clearly says she wants to hear more.'} Do not retell anything.]`);
   }
   voiceStop = false;
   while (queue.length) sendText(queue.shift()!);
@@ -212,6 +215,7 @@ export async function talkTo(who: string, question = '') {
     : `[Rasika has come to talk with you. Greet her lovingly in one or two sentences${hi ? ' in Hindi' : ''}, and ask what she would like to know.]`;
   const err = await startTalk(who, passage(k, at), opener, {
     onText: (w, t) => { touch(); addTalk(w, t, w === 'her' ? who : 'radhe'); },
+    onTurn: () => { turnDone = true; },
     onEnd: (next) => backFromTalk(who, next),
   });
   if (err && err !== 'cancelled') {

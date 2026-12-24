@@ -111,7 +111,7 @@ export const TALKERS = ['krsna', 'lalita', 'visakha', 'vrinda', 'rupa', 'madhuma
 
 let talker: { who: string; s: any; ending: boolean } | null = null;
 export const talkingWith = () => talker?.who || '';
-export type TalkHooks = { onText: (who: 'me' | 'her', text: string) => void; onEnd: (next: string) => void };
+export type TalkHooks = { onText: (who: 'me' | 'her', text: string) => void; onEnd: (next: string) => void; onTurn?: () => void };
 
 function talkInstruction(who: string, passage: string) {
   const hi = getSettings().lang === 'hi';
@@ -142,6 +142,7 @@ export async function startTalk(who: string, passage: string, opener: string, ho
         if (sc?.interrupted) flushVoice();
         if (sc?.inputTranscription?.text) hooks.onText('me', sc.inputTranscription.text);
         if (sc?.outputTranscription?.text) hooks.onText('her', sc.outputTranscription.text);
+        if (sc?.turnComplete) hooks.onTurn?.();
         const f = m.toolCall?.functionCalls?.find((c: any) => c.name === 'finish');
         if (f && !me.ending) {
           me.ending = true;
