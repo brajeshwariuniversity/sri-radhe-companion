@@ -5,7 +5,7 @@ import { nameOf } from './voices';
 import { portrait } from './art';
 import { Book } from './Book';
 import { startScheduler } from './scheduler';
-import { outLevel, outCtx } from './audio';
+import { outLevel, outCtx, micRunning } from './audio';
 import { useSettings, setSettings, isElectron, kv } from './store';
 import { kalaAt } from './kala';
 import { SettingsPanel } from './SettingsPanel';
@@ -98,6 +98,7 @@ export function Companion() {
     char: hi ? `${nameOf(ui.char, true)} तुमसे बात कर रही/रहे हैं — बस बोलो` : `Talking with ${nameOf(ui.char, false)} — just speak`,
   }[started ? ui.state : 'off'];
   const statusText = stopped ? (hi ? 'सब बन्द है — 🙏 दबाकर फिर शुरू करो' : 'Stopped — press 🙏 to start again') : status;
+  const micOff = started && !stopped && !isMuted() && !micRunning();
   const face = ui.state === 'char' ? portrait(ui.char) || './img/logo.jpg' : './img/radhe.jpg';
   const err = ui.error === 'mic-denied' ? (hi ? 'माइक की अनुमति दो (ब्राउज़र में ताले के निशान से)।' : 'Allow the microphone (lock icon in the address bar).')
     : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') + (ui.error.length > 15 ? ` (${ui.error.slice(16)})` : '')
@@ -150,7 +151,7 @@ export function Companion() {
       {ui.state !== 'pastime' && (
         <div className="absolute inset-x-0 top-[62%] md:top-[66%] text-center z-10" onClick={() => (started ? wake() : begin())}>
           <p className="text-3xl font-bold text-[#FFD1E8] drop-shadow">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</p>
-          <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>
+          <p className="text-[#FFF3DA] drop-shadow">{statusText}</p>{micOff && <p className="text-sm font-semibold text-[#FFB3D6]">{hi ? '🎙 माइक रुका है — स्क्रीन पर एक बार छुओ' : '🎙 Microphone paused — tap the screen once'}</p>}
           {!!err && <p className="text-[#FFB3D6] text-sm mt-1">{err}</p>}
         </div>
       )}
@@ -172,7 +173,7 @@ export function Companion() {
           <img src={face} alt={ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')} className="w-full h-full object-cover" />
         </div>
         <h1 className="text-3xl font-bold text-[#D9127F] mt-3">{ui.state === 'char' ? nameOf(ui.char, hi) : (hi ? 'श्री राधे' : 'Śrī Rādhe')}</h1>
-        <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>
+        <p className="text-[#7A5A6E] mt-1 text-center">{statusText}</p>{micOff && <p className="text-sm font-semibold text-[#FFB3D6]">{hi ? '🎙 माइक रुका है — स्क्रीन पर एक बार छुओ' : '🎙 Microphone paused — tap the screen once'}</p>}
         {!!err && <p className="text-[#D9127F] text-sm mt-2 text-center">{err}</p>}
         <div className="w-full max-w-xl mt-4 flex-1 overflow-y-auto space-y-2 pb-4">
           {ui.talk.slice(-14).map((m, i) => (

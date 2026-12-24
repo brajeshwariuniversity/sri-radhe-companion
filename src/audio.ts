@@ -21,6 +21,9 @@ export async function startMic(): Promise<string | null> {
     micNode = new AudioWorkletNode(micCtx, 'pcm16');
     micNode.port.onmessage = (e) => onChunk(b64(new Uint8Array(e.data.buf)), e.data.level);
     src.connect(micNode);
+    // phones create the microphone's audio engine paused when it starts after a wait: wake it now and on every touch
+    if (micCtx.state !== 'running') await micCtx.resume().catch((e) => console.warn('mic resume failed', e?.message));
+    console.info('mic', micCtx.state, micCtx.sampleRate);
     return null;
   } catch (e: any) {
     console.error('microphone failed', e?.name, e?.message);
@@ -86,4 +89,15 @@ export function outLevel() {
   analyser.getByteTimeDomainData(tmp);
   let s = 0; for (let i = 0; i < tmp.length; i++) { const v = (tmp[i] - 128) / 128; s += v * v; }
   return Math.sqrt(s / tmp.length);
+}
+
+// phones: any touch wakes both audio engines (they can be paused by the system, e.g. after a call or notification)
+export function resumeAudio() {
+  if (micCtx && micCtx.state !== 'running') micCtx.resume().catch((e) => console.warn('mic resume failed', e?.message));
+  if (out && out.state !== 'running') out.resume().catch((e) => console.warn('audio resume failed', e?.message));
+}
+export const micRunning = () => !!micCtx && micCtx.state === 'running';
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', resumeAudio, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeAudio(); });
 }
