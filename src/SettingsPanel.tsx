@@ -4,6 +4,7 @@ import { supabase, fn } from './supabase';
 import { CAST, VOICES_F, VOICES_M, gender, voiceOf } from './voices';
 import { playClip, stopClip, flushVoice, PHONE } from './audio';
 import { BOOKS } from './library';
+import { readLive, stopReading } from './castlive';
 import { sleepNow, languageChanged, nameChanged } from './live';
 import { toMin } from './kala';
 
@@ -21,12 +22,20 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const testSeq = useRef(0); // only the newest sample plays; older ones still loading are dropped
   async function test(who: string) {
     const my = ++testSeq.current;
-    stopClip(); flushVoice(); // silence whatever is playing first
-    const { data, error } = await fn<{ audio: string }>('speak', { text: hi ? `राधे राधे, ${myName(true)}! <laugh> मैं कब से तुम्हारी राह देख रही थी… कहाँ ${s.userGender === 'm' ? 'था' : 'थी'} तू?` : `Rādhe Rādhe, ${myName(false)}! <laugh> I was waiting for you… where were you?`, voice: voiceOf(who), lang: hi ? 'hi' : 'en', mood: 'playful and loving, smiling' });
+    stopClip(); flushVoice(); stopReading(); // silence whatever is playing first
+    const text = hi ? `राधे राधे, ${myName(true)}! मैं कब से तुम्हारी राह देख रही थी… कहाँ ${s.userGender === 'm' ? 'था' : 'थी'} तू?` : `Rādhe Rādhe, ${myName(false)}! I was waiting for you… where were you?`;
+    setMsg(hi ? 'आवाज़ आ रही है…' : 'Loading the voice…');
+    // the live voice first (same as in the readings, larger free limit); the read-aloud voice only if it fails
+    const ok = await readLive(who, text).catch((e) => { console.warn('sample live voice failed', e?.message); return false; });
     if (my !== testSeq.current) return;
-    if (error || !data?.audio) return setMsg(error || 'voice failed');
+    if (ok) return setMsg('');
+    const { data, error } = await fn<{ audio: string }>('speak', { text, voice: voiceOf(who), lang: hi ? 'hi' : 'en', mood: 'playful and loving, smiling' });
+    if (my !== testSeq.current) return;
+    if (error || !data?.audio) return setMsg((hi ? 'नमूना नहीं चल सका: ' : 'Sample could not play: ') + (error || 'voice failed'));
+    setMsg('');
     playClip(data.audio);
   }
+
   function pick(who: string, v: string) {
     setSettings((x) => ({ ...x, voices: { ...x.voices, [who]: v } }));
     if (who === 'radhe') sleepNow(); // her live voice changes on the next wake
@@ -73,6 +82,14 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <div className="flex gap-2 py-1">{(['f', 'm'] as const).map((g) => (
             <Chip key={g} on={(s.userGender || 'f') === g} onClick={() => { if ((s.userGender || 'f') !== g) { setSettings((x) => ({ ...x, userGender: g })); nameChanged(); } }}>{g === 'f' ? (hi ? 'स्त्री' : 'Woman') : (hi ? 'पुरुष' : 'Man')}</Chip>))}</div>
           <p className="text-xs text-[#7A5A6E]">{hi ? 'खाली छोड़ो तो "रसिका"। नाम हिन्दी या अंग्रेज़ी में लिख सकते हो।' : 'Leave empty for "Rasika". You can type it in Hindi or English letters.'}</p>
+        </Card>
+
+        <Card title={hi ? 'पृष्ठभूमि संगीत' : 'Background music'}>
+          <label className="flex items-center justify-between py-1"><span>{hi ? 'धीमा संगीत (तानपूरा, बाँसुरी, सितार)' : 'Soft music (tanpura, bansuri, sitar)'}</span>
+            <input type="checkbox" className="w-5 h-5 accent-[#D9127F]" checked={s.musicOn !== false} onChange={(e) => setSettings((x) => ({ ...x, musicOn: e.target.checked }))} /></label>
+          <label className="flex items-center justify-between gap-3 py-1"><span>{hi ? 'आवाज़' : 'Volume'}</span>
+            <input type="range" min={0.05} max={1} step={0.05} className="flex-1 accent-[#D9127F]" value={s.musicVol ?? 0.35} onChange={(e) => setSettings((x) => ({ ...x, musicVol: Number(e.target.value) }))} /></label>
+          <p className="text-xs text-[#7A5A6E]">{hi ? 'लीला के समय के राग में बजता है; जब कोई बोलता है तो अपने-आप धीमा हो जाता है।' : 'Plays in the rāga of the pastime’s time of day; it goes quieter by itself whenever someone speaks.'}</p>
         </Card>
 
         <Card title={hi ? 'तुम्हारी बात' : 'Your speaking'}>

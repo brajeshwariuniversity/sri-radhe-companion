@@ -6,6 +6,7 @@ import { portrait } from './art';
 import { Book } from './Book';
 import { isBookKey, bookOf } from './library';
 import { startScheduler } from './scheduler';
+import { startMusic } from './music';
 import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './audio';
 import { useSettings, setSettings, isElectron, kv, myName } from './store';
 import { kalaAt } from './kala';
@@ -33,6 +34,7 @@ export function Companion() {
     if (began.current) return; // bounds: one start per app run
     began.current = true;
     outCtx();
+    startMusic();
     setStarted(true);
     await start(); // a mic error is shown on screen; she still speaks
     startScheduler();
@@ -138,9 +140,11 @@ export function Companion() {
     </>
   );
 
-  const caption = ui.state === 'pastime' && ui.line && isBookKey(ui.period)
-    ? `${hi ? bookOf(ui.period)?.title_hi : bookOf(ui.period)?.title} · ${ui.line.ch} — ${(ui.line.line.k === 'verse' && ui.line.line.d) || (hi && ui.line.line.h) || ui.line.line.t}`.slice(0, 600)
+  const lineText = ui.line ? ((ui.line.line.k === 'verse' && ui.line.line.d) || (hi && ui.line.line.h) || ui.line.line.t) : '';
+  const caption = ui.state === 'pastime' && ui.line
+    ? (isBookKey(ui.period) ? `${hi ? bookOf(ui.period)?.title_hi : bookOf(ui.period)?.title} · ${ui.line.ch} — ${lineText}` : lineText)
     : ui.state === 'live' || ui.state === 'char' ? lastHer : '';
+  const verseNow = ui.state === 'pastime' && ui.line?.line.k === 'verse';
   if (view === 'goloka') return (
     <div className="relative h-full w-full bg-black text-white select-none">
       {tapCover}
@@ -167,7 +171,7 @@ export function Companion() {
           </div>
         )}
         {/* her words (or the book line) sit above the buttons, never behind them */}
-        {!!caption && <div className="w-full md:w-[72%] rounded-2xl bg-black/55 px-5 py-3 text-white text-lg leading-relaxed max-h-36 overflow-y-auto">{caption}</div>}
+        {!!caption && <div className={`w-full md:w-[72%] rounded-2xl bg-black/55 px-5 py-3 text-lg leading-relaxed max-h-[38vh] overflow-y-auto ${verseNow ? 'text-center text-[#FFE7A8]' : 'text-white'}`}>{caption}</div>}
         <div className="flex flex-wrap gap-2 justify-center">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</div>
         <p className="text-center text-[11px] leading-tight text-[#FFF3DA]/80 drop-shadow">{hi ? 'रचयिता' : 'Designed by'}: <b>Bhakti Rasika Janārdan Swami</b> (Founder - BGIU), Radhakund</p>
       </footer>

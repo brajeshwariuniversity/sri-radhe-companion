@@ -12,14 +12,16 @@ export type Settings = {
   liveBook: boolean;
   waitMs: number;
   userName: string;       // what Śrī Rādhe and everyone call you (empty = Rasika / रसिका)
-  userGender: 'f' | 'm';         // how long a pause in your speech must be before she answers      // book lines in each character's live voice (instant) instead of the read-aloud voices
+  userGender: 'f' | 'm';
+  musicOn: boolean;       // soft rāga music under the voices
+  musicVol: number;       // 0–1         // how long a pause in your speech must be before she answers      // book lines in each character's live voice (instant) instead of the read-aloud voices
 };
 const isElectron = typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent);
 const DEF: Settings = {
   lang: 'en', voices: {},
   meals: { breakfast: '08:30', lunch: '13:30', dinner: '20:30' },
   quiet: { from: '23:00', to: '05:00' },
-  careHours: 2.5, pastimeEveryMin: 90, proactive: isElectron, sensitivity: 0.02, liveBook: true, waitMs: 1800, userName: '', userGender: 'f',
+  careHours: 2.5, pastimeEveryMin: 90, proactive: isElectron, sensitivity: 0.02, liveBook: true, waitMs: 1800, userName: '', userGender: 'f', musicOn: true, musicVol: 0.35,
 };
 const KEY = 'sri-radhe-settings';
 let cur: Settings = load();

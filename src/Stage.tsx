@@ -123,24 +123,19 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
   useEffect(() => { setCast((c) => (c.includes(who) ? c : [...c.slice(-7), who])); }, [who]);
   const ring = useRef<HTMLDivElement>(null);
   useGlow(ring, true);
-  const text = l.k === 'verse' && l.d ? l.d : hi && l.h ? l.h : l.t;
   return (
     <div className="absolute inset-0 overflow-hidden">
       <ClipLoop names={[1, 2, 3].map((n) => `./video/ch${item.ch}_${n}.mp4`)} fallback={<ChapterStill ch={item.ch} period={period} face={face} />} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 pointer-events-none" />
       <Petals />
       <div className="absolute top-3 left-0 right-0 text-center text-[#FFE7A8] font-semibold drop-shadow">{hi ? 'गोविन्द-लीलामृत' : 'Govinda-līlāmṛta'} · {item.ch} · {item.title}</div>
-      {!face && (
-        <div className="absolute left-3 top-12 md:left-5 md:top-14">
-          <div ref={ring} className="rounded-full transition-transform duration-75"><Medallion who={who} hi={hi} /></div>
+      {/* speaker at the top left; the words are shown above the buttons (Companion), never behind them */}
+      <div className="absolute left-3 top-12 md:left-5 md:top-14 flex items-center gap-2 max-w-[85%]">
+        {!face && <div ref={ring} className="rounded-full transition-transform duration-75 shrink-0"><Medallion who={who} hi={hi} /></div>}
+        <div className="flex flex-col gap-1">
+          <span className="self-start rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{narr ? (hi ? 'वृन्दा-देवी' : 'Vṛndā-devī') : nameOf(who, hi)}</span>
+          <div className="flex gap-1 opacity-90">{cast.filter((c) => c !== who).slice(-4).map((c) => <Medallion key={c} who={c} hi={hi} />)}</div>
         </div>
-      )}
-      <div className="absolute bottom-[calc(34%+1.5rem)] md:bottom-44 inset-x-0 flex flex-col items-center gap-2">
-        <span className="rounded-full bg-black/50 px-4 py-1 text-white text-lg font-bold">{narr ? (hi ? 'वृन्दा-देवी' : 'Vṛndā-devī') : nameOf(who, hi)}</span>
-        <div className="flex justify-center gap-2 opacity-90">{cast.filter((c) => c !== who).map((c) => <Medallion key={c} who={c} hi={hi} />)}</div>
-      </div>
-      <div className="absolute bottom-3 inset-x-3 md:inset-x-[12%] rounded-2xl bg-black/55 px-5 py-3 text-white text-lg leading-relaxed max-h-[34%] md:max-h-40 overflow-y-auto">
-        <span className={l.k === 'verse' ? 'block text-center text-[#FFE7A8]' : ''}>{text}</span>
       </div>
     </div>
   );
