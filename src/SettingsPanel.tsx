@@ -85,11 +85,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         </Card>
 
         <Card title={hi ? 'पृष्ठभूमि संगीत' : 'Background music'}>
-          <label className="flex items-center justify-between py-1"><span>{hi ? 'धीमा संगीत (तानपूरा, बाँसुरी, सितार)' : 'Soft music (tanpura, bansuri, sitar)'}</span>
+          <label className="flex items-center justify-between py-1"><span>{hi ? 'धीमा संगीत (बाँसुरी, सितार…)' : 'Soft music (bansuri, sitar…)'}</span>
             <input type="checkbox" className="w-5 h-5 accent-[#D9127F]" checked={s.musicOn !== false} onChange={(e) => setSettings((x) => ({ ...x, musicOn: e.target.checked }))} /></label>
           <label className="flex items-center justify-between gap-3 py-1"><span>{hi ? 'आवाज़' : 'Volume'}</span>
             <input type="range" min={0.05} max={1} step={0.05} className="flex-1 accent-[#D9127F]" value={s.musicVol ?? 0.35} onChange={(e) => setSettings((x) => ({ ...x, musicVol: Number(e.target.value) }))} /></label>
-          <p className="text-xs text-[#7A5A6E]">{hi ? 'लीला के समय के राग में बजता है; जब कोई बोलता है तो अपने-आप धीमा हो जाता है।' : 'Plays in the rāga of the pastime’s time of day; it goes quieter by itself whenever someone speaks.'}</p>
+          <p className="text-xs text-[#7A5A6E]">{hi ? 'हर समय का अपना संगीत (public/music में रखी फ़ाइलें); जब कोई बोलता है तो अपने-आप धीमा हो जाता है।' : 'Each time of day has its own music (files in public/music); it goes quieter by itself whenever someone speaks.'}</p>
         </Card>
 
         <Card title={hi ? 'तुम्हारी बात' : 'Your speaking'}>

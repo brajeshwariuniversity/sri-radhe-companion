@@ -111,6 +111,7 @@ export async function playClip(b64data: string): Promise<void> {
   try { buf = await ctx.decodeAudioData(Uint8Array.from(atob(b64data), (c) => c.charCodeAt(0)).buffer); }
   catch (e: any) { console.warn('clip decode failed', e?.message); return; }
   stopClip(); // another clip may have started while this one was decoding
+  for (let w = 0; w < 100 && voiceBusy(); w++) await new Promise((r) => setTimeout(r, 100)); // never on top of live words; bounds: 10 s
   return new Promise((res) => {
     const src = ctx.createBufferSource(); src.buffer = buf; src.connect(analyser!);
     clip = src; clipDone = res;

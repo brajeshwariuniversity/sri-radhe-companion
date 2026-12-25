@@ -5,7 +5,7 @@ import { fn } from './supabase';
 import { getSettings, kv, myName } from './store';
 import { kalaOf, progress, type KalaKey } from './kala';
 import { voiceOf, nameOf } from './voices';
-import { playClip, stopClip } from './audio';
+import { playClip, stopClip, voiceBusy } from './audio';
 import { readLive, warmReader, stopReading } from './castlive';
 import { bookOf } from './library';
 
@@ -86,6 +86,9 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
   for (let j = 0; j < utts.length; j++) {
     if (stopReq) break;
     onLine(list[utts[j].item]);
+    // one voice at a time: wait until the last words have really finished playing
+    for (let w = 0; w < 100 && voiceBusy() && !stopReq; w++) await new Promise((r) => setTimeout(r, 100)); // bounds: 10 s
+    if (stopReq) break;
     if (live) {
       for (let x = j + 1; x < Math.min(utts.length, j + 4); x++) warmReader(utts[x].who); // the next speakers connect while this line plays
       const ok = await readLive(utts[j].who, utts[j].text);

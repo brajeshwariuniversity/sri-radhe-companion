@@ -119,8 +119,6 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
   const who = narr ? 'vrinda' : l.who;
   const scene = sceneKey(item.ch);
   const face = narr ? null : faceFor(scene, who);
-  const [cast, setCast] = useState<string[]>([]);
-  useEffect(() => { setCast((c) => (c.includes(who) ? c : [...c.slice(-7), who])); }, [who]);
   const ring = useRef<HTMLDivElement>(null);
   useGlow(ring, true);
   return (
@@ -132,10 +130,7 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
       {/* speaker at the top left; the words are shown above the buttons (Companion), never behind them */}
       <div className="absolute left-3 top-12 md:left-5 md:top-14 flex items-center gap-2 max-w-[85%]">
         {!face && <div ref={ring} className="rounded-full transition-transform duration-75 shrink-0"><Medallion who={who} hi={hi} /></div>}
-        <div className="flex flex-col gap-1">
-          <span className="self-start rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{narr ? (hi ? 'वृन्दा-देवी' : 'Vṛndā-devī') : nameOf(who, hi)}</span>
-          <div className="flex gap-1 opacity-90">{cast.filter((c) => c !== who).slice(-4).map((c) => <Medallion key={c} who={c} hi={hi} />)}</div>
-        </div>
+        <span className="rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{narr ? (hi ? 'वृन्दा-देवी' : 'Vṛndā-devī') : nameOf(who, hi)}</span>
       </div>
     </div>
   );
