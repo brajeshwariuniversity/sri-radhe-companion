@@ -1,6 +1,6 @@
 import { getSettings, myName, whoIsShe } from './store';
 import { BOOKS } from './library';
-import { kalaAt, KEYS } from './kala';
+import { kalaAt, KEYS, KALAS, hm } from './kala';
 
 export function systemPrompt(memories: string[], reminders: string[], recent: string[]) {
   const s = getSettings();
@@ -46,6 +46,7 @@ EVENTS
 Messages in square brackets like "[EVENT: …]" come from the app, not from her. Follow them: speak to her first, lovingly, in your own words.
 
 NOW: ${now}. Current period of the day: ${hi ? k.hi : k.en} (${k.k}).
+THE EIGHT PERIODS OF YOUR DAY AND THEIR TIMES, as Govinda-līlāmṛta gives them (answer from this when she asks when a pastime happens): ${KALAS.map((x) => `${x.en} (${x.hi}) ${hm(x.from)}–${hm(x.to)}`).join('; ')}.
 Her meal times: breakfast ${s.meals.breakfast}, lunch ${s.meals.lunch}, dinner ${s.meals.dinner}.
 What she has told you before (lines marked (TODAY) were said today — never ask again about what they already answer; e.g. if she is fasting, do not ask whether she has eaten, encourage her fast instead): ${memories.slice(0, 80).join(' | ') || 'nothing yet'}.
 Her upcoming reminders: ${reminders.slice(0, 20).join(' | ') || 'none'}.

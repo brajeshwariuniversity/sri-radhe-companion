@@ -41,7 +41,7 @@ function switchTo(next: string | null) {
   const a = new Audio(`./music/${next}.mp3`);
   a.loop = false; a.volume = 0; a.preload = 'auto';
   a.ontimeupdate = () => crossLoop(a, next);
-  a.onerror = () => { if (a.error?.code !== 4 && a.error?.code !== 2) { console.warn('music error', next, a.error?.code); } else { console.info('no music file for', next, '— add public/music/' + next + '.mp3'); missing.add(next); } if (el === a) { el = null; name = null; } };
+  a.onerror = () => { console.info('music file not playable', next, a.error?.code, '— public/music/' + next + '.mp3'); missing.add(next); if (el === a) { el = null; name = null; } };
   a.play().catch((e) => console.warn('music could not play', next, e?.message));
   a.onended = () => { if (el === a) { a.currentTime = 0; a.play().catch(() => {}); } }; // a clip shorter than 6 s just repeats
   el = a;
@@ -52,16 +52,20 @@ function tick() {
   const off = s.musicOn === false || isSuspended() || ui.paused || ui.state === 'off';
   const reading = ui.state === 'pastime';
   const talking = !reading;
-  const want = off ? null
-    : reading && !isBookKey(ui.period) ? ui.period                 // the pastime's own time of day
-    : talking && !missing.has('talk') ? 'talk'                      // your own calm track for conversations, if added
-    : kalaAt().k;                                                   // otherwise the time now
+  let want: string | null = null;
+  if (!off) {
+    const period = reading && !isBookKey(ui.period) ? ui.period : kalaAt().k;
+    if (reading) want = !missing.has(period) ? period : el && name ? name : MUSIC_FILES.find((f) => !missing.has(f)) || null; // the pastime's own time; else keep what plays
+    else if (el && name) want = name;                                                 // talking: the music that is playing just carries on
+    else want = !missing.has('talk') ? 'talk' : !missing.has(period) ? period : MUSIC_FILES.find((f) => !missing.has(f)) || null;
+  }
   switchTo(want);
   if (!el) return;
+  if (el.paused && el.readyState >= 2) el.play().catch(() => {}); // it stopped by itself (e.g. the system paused it): start again
   // the voices stay clear: music goes down while anyone speaks; on phones, lower still while she listens to you
   const base = Math.max(0, Math.min(1, s.musicVol ?? 0.35)); // the slider is the real volume (0–100 %)
-  const target = base * (voiceBusy() ? 0.35 : 1) * (PHONE && talking ? 0.5 : 1);
-  el.volume += Math.max(-0.04, Math.min(0.04, target - el.volume)); // gentle fades
+  const target = base * (voiceBusy() ? 0.5 : 1) * (PHONE && talking ? 0.6 : 1);
+  el.volume = Math.max(0, Math.min(1, el.volume + Math.max(-0.04, Math.min(0.04, target - el.volume)))); // gentle fades
 }
 
 export function startMusic() {

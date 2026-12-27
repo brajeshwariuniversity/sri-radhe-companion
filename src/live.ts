@@ -219,7 +219,7 @@ export async function runPastime(period?: string, from?: string, at?: number, ch
   const r = await playSegment(k, start, (it) => set({ line: it }));
   touch();
   paused = { k, at: r.end };
-  set({ state: session ? 'live' : 'sleep', line: null, paused: r.end < r.total });
+  set({ state: session ? 'live' : 'sleep', line: null, paused: r.end < r.total, error: r.liveFailed ? 'live-voice' : ui.error === 'live-voice' ? '' : ui.error });
   if (suspended || handedOver) return;
   const atLine = list[Math.min(r.end, list.length - 1)];
   const byVoice = voiceStop;
@@ -230,7 +230,8 @@ export async function runPastime(period?: string, from?: string, at?: number, ch
     sendText(`[EVENT: Rasika has just interrupted the book reading of ${labelOf(k)} (chapter ${atLine?.ch}), at this line — ${said}. She is speaking now; listen to her words. If she speaks to, or asks about, a person of the pastime, call talk_to_character with that person and her question. Only if she clearly asks for the reading to go on, call ${isBookKey(k) ? 'read_book (this book)' : 'play_pastime'} with from "continue". Otherwise answer her lovingly. Do not retell the pastime.]`);
     flushPreroll();
   } else {
-    sendText(`[EVENT: The reading of ${labelOf(k)} ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'It is complete.' : 'Ask her ONCE, lovingly, in one sentence, whether she wants to hear more or wants to ask anyone something — then wait silently for her answer. Only if she clearly says she wants to hear more, call ' + (isBookKey(k) ? 'read_book with from "continue"' : 'play_pastime with from "continue"') + '.'} Do not retell anything.]`);
+    if (r.liveFailed) sendText(`[EVENT: The reading of ${labelOf(k)} stopped after line ${r.end} because the reading voices cannot connect right now (Google's limit). Tell her this lovingly in one or two sentences and that she can continue a little later. Do not retell anything.]`);
+    else sendText(`[EVENT: The reading of ${labelOf(k)} ${r.stopped ? 'was paused by Rasika' : 'paused'} after line ${r.end} of ${r.total}. ${r.end >= r.total ? 'It is complete.' : 'Ask her ONCE, lovingly, in one sentence, whether she wants to hear more or wants to ask anyone something — then wait silently for her answer. Only if she clearly says she wants to hear more, call ' + (isBookKey(k) ? 'read_book with from "continue"' : 'play_pastime with from "continue"') + '.'} Do not retell anything.]`);
   }
   voiceStop = false;
   while (queue.length) sendText(queue.shift()!);

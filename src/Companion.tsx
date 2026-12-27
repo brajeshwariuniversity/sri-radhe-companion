@@ -107,6 +107,7 @@ export function Companion() {
   const micOff = micTick >= 0 && started && !stopped && !isMuted() && !micRunning();
   const face = ui.state === 'char' ? portrait(ui.char) || './img/logo.jpg' : './img/radhe.jpg';
   const err = ui.error === 'mic-denied' ? (hi ? 'माइक की अनुमति दो (ब्राउज़र में ताले के निशान से)।' : 'Allow the microphone (lock icon in the address bar).')
+    : ui.error === 'live-voice' ? (hi ? 'Google की आवाज़ अभी उपलब्ध नहीं (मुफ़्त सीमा पूरी हो सकती है)। थोड़ी देर बाद ▶ लीला आगे सुनो दबाओ।' : 'Google\'s live voice is not available right now (the free limit may be used up). Press ▶ Continue in a little while.')
     : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') + (ui.error.length > 15 ? ` (${ui.error.slice(16)})` : '')
     : ui.error;
   const lastHer = [...ui.talk].reverse().find((m) => m.who === 'her')?.text || '';

@@ -69,6 +69,16 @@ export const warmReader = (who: string) => { getReader(who).catch(() => {}); }; 
 
 // one book line in that character's live voice; false if the live voice could not speak it (caller falls back)
 export async function readLive(who: string, text: string): Promise<boolean> {
+  if (await readOnce(who, text)) return true;
+  if (stopped) return false;
+  // the connection may have closed by itself (Google ends live connections after some minutes): open a fresh one and try once more
+  for (const [k, p] of [...readers.entries()]) if (k.startsWith(who + '|')) { const r = await p; if (r) close(r); }
+  console.info('reader retry', who);
+  return readOnce(who, text);
+}
+let stopped = false;
+async function readOnce(who: string, text: string): Promise<boolean> {
+  stopped = false;
   const r = await getReader(who);
   if (!r?.s) return false;
   r.used = Date.now();
@@ -87,7 +97,7 @@ export async function readLive(who: string, text: string): Promise<boolean> {
 
 // stop the line being read now; that reader closes so its unfinished words can never spill into the next line
 export function stopReading() {
-  const c = current; current = null;
+  const c = current; current = null; stopped = true;
   flushVoice();
   if (c) { c.r.turn = null; close(c.r); c.t.done(); }
 }

@@ -13,6 +13,7 @@ export type Settings = {
   waitMs: number;
   userName: string;       // what Śrī Rādhe and everyone call you (empty = Rasika / रसिका)
   userGender: 'f' | 'm';
+  backupVoice: boolean;   // when Google's live voice fails: read on with the backup voice (true) or pause (false)
   musicOn: boolean;       // soft rāga music under the voices
   musicVol: number;       // 0–1         // how long a pause in your speech must be before she answers      // book lines in each character's live voice (instant) instead of the read-aloud voices
 };
@@ -21,7 +22,7 @@ const DEF: Settings = {
   lang: 'en', voices: {},
   meals: { breakfast: '08:30', lunch: '13:30', dinner: '20:30' },
   quiet: { from: '23:00', to: '05:00' },
-  careHours: 2.5, pastimeEveryMin: 90, proactive: isElectron, sensitivity: 0.02, liveBook: true, waitMs: 1800, userName: '', userGender: 'f', musicOn: true, musicVol: 0.35,
+  careHours: 2.5, pastimeEveryMin: 90, proactive: isElectron, sensitivity: 0.02, liveBook: true, waitMs: 1800, userName: '', userGender: 'f', backupVoice: false, musicOn: true, musicVol: 0.35,
 };
 const KEY = 'sri-radhe-settings';
 let cur: Settings = load();
