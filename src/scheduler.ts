@@ -37,7 +37,7 @@ async function tick() {
   }
   for (const [key, en, hiName] of MEALS) {
     if (near(toMin(s.meals[key])) && once('meal:' + key)) {
-      return wake(`[EVENT: It is ${en} time (${s.meals[key]}). Ask Rasika lovingly and teasingly whether she has had her ${en} (${hiName}) yet and what she ate. Remember what she tells you.]`);
+      return wake(`[EVENT: It is ${en} time (${s.meals[key]}). First recall what she already told you today (lines marked TODAY and your recent conversation). If she already said she ate, or that she is fasting, do NOT ask again — say one fitting loving sentence instead (for a fast: encourage her). Otherwise ask lovingly and teasingly whether she has had her ${en} (${hiName}) and what she ate, and remember her answer.]`);
     }
   }
   const idleH = (Date.now() - lastTalk) / 3600000;
@@ -47,7 +47,7 @@ async function tick() {
     return wake(`[EVENT: It is ${hm(m)}, during the ${k.en} period. Tell Rasika lovingly that the pastime is going on in Goloka right now, and call play_pastime with from "now". Do not tell it yourself.]`);
   }
   if (idleH >= s.careHours && m >= 8 * 60 && m < 22 * 60 && once('care:' + Math.floor(m / (s.careHours * 60)))) {
-    return wake('[EVENT: You have not talked for a while. Check on Rasika lovingly: how is she, what is she doing, has she rested and eaten. One or two sentences.]');
+    return wake('[EVENT: You have not talked for a while. Check on Rasika lovingly: how is she, what is she doing. Do not ask anything she already answered today (lines marked TODAY and your recent conversation) — for example, do not ask about eating if she is fasting or has eaten. One or two sentences.]');
   }
 }
 

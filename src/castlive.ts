@@ -14,7 +14,7 @@ const drained = async (max = 60000) => { const t = Date.now(); while (voiceBusy(
 type Turn = { got: boolean; done: () => void };
 type Reader = { key: string; who: string; s: any; used: number; turn: Turn | null };
 const readers = new Map<string, Promise<Reader | null>>();
-const MAX_READERS = 4; // bounds: open reading voices at once; the oldest closes first
+const MAX_READERS = 2; // bounds: open reading voices at once (the free plan allows only a few live connections); the oldest closes first
 let current: { r: Reader; t: Turn } | null = null;
 
 function readInstruction(who: string) {

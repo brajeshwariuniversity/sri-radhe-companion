@@ -81,7 +81,7 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
   // read-aloud voices: fetch two lines ahead so there is no gap between speakers
   const audio = new Map<number, Promise<string | null>>();
   const want = (j: number) => { if (j < utts.length && !audio.has(j)) audio.set(j, tts(utts[j])); };
-  if (live) for (const w of new Set(utts.slice(0, 4).map((u) => u.who))) warmReader(w);
+  if (live && utts[0]) warmReader(utts[0].who);
   let last = start;
   for (let j = 0; j < utts.length; j++) {
     if (stopReq) break;
@@ -90,7 +90,7 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
     for (let w = 0; w < 100 && voiceBusy() && !stopReq; w++) await new Promise((r) => setTimeout(r, 100)); // bounds: 10 s
     if (stopReq) break;
     if (live) {
-      for (let x = j + 1; x < Math.min(utts.length, j + 4); x++) warmReader(utts[x].who); // the next speakers connect while this line plays
+      const nx = utts.slice(j + 1).find((u) => u.who !== utts[j].who); if (nx) warmReader(nx.who); // only the next different speaker connects while this line plays
       const ok = await readLive(utts[j].who, utts[j].text);
       if (stopReq) break;
       if (!ok) { console.warn('live reader failed; read-aloud voice instead', utts[j].who); const a = await tts(utts[j]); if (stopReq) break; if (a) await playClip(a); }

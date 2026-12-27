@@ -77,12 +77,15 @@ const TOOLS = [{ functionDeclarations: [
 
 async function context() {
   const [m, r] = await Promise.all([
-    supabase.from('memories').select('fact').order('created_at', { ascending: false }).limit(80),
+    supabase.from('memories').select('fact,created_at').order('created_at', { ascending: false }).limit(80),
     supabase.from('reminders').select('at,text').gte('at', new Date().toISOString()).order('at').limit(20),
   ]);
   if (m.error) console.warn('memories load failed', m.error.message);
   if (r.error) console.warn('reminders load failed', r.error.message);
-  return systemPrompt((m.data || []).map((x: any) => x.fact), (r.data || []).map((x: any) => `${new Date(x.at).toLocaleString()} — ${x.text}`), kv.get<string[]>('recent', []));
+  const today = new Date().toDateString();
+  // today's facts are marked, so she knows what was said today (a fast, a meal) and does not ask again
+  const facts = (m.data || []).map((x: any) => (x.created_at && new Date(x.created_at).toDateString() === today ? `(TODAY) ${x.fact}` : x.fact));
+  return systemPrompt(facts, (r.data || []).map((x: any) => `${new Date(x.at).toLocaleString()} — ${x.text}`), kv.get<string[]>('recent', []));
 }
 
 async function connect(): Promise<boolean> {
