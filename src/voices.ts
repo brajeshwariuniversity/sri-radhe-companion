@@ -19,8 +19,8 @@ export const VOICES_F: [string, string, string][] = [
 ];
 export const VOICES_M: [string, string, string][] = [
   ['Orus', 'Firm', 'गम्भीर'], ['Puck', 'Upbeat', 'चंचल'], ['Achird', 'Friendly', 'मित्रवत'], ['Algieba', 'Smooth', 'मधुर'], ['Zubenelgenubi', 'Casual', 'सहज'],
-  ['Charon', 'Informative', 'ज्ञानपूर्ण'], ['Fenrir', 'Excitable', 'उत्साही'], ['Enceladus', 'Breathy', 'साँसों वाली'], ['Iapetus', 'Clear', 'स्पष्ट'], ['Umbriel', 'Easy-going', 'आरामदेह'],
-  ['Algenib', 'Gravelly', 'खुरदरी'], ['Rasalgethi', 'Informative', 'बोधक'], ['Alnilam', 'Firm', 'ठोस'], ['Schedar', 'Even', 'सम'], ['Sadachbia', 'Lively', 'जीवन्त'], ['Sadaltager', 'Knowledgeable', 'विद्वान'],
+  ['Charon', 'Informative', 'ज्ञानपूर्ण'], ['Fenrir', 'Excitable', 'उत्साही'], ['Enceladus', 'Breathy', 'साँसों वाला'], ['Iapetus', 'Clear', 'स्पष्ट'], ['Umbriel', 'Easy-going', 'आरामदेह'],
+  ['Algenib', 'Gravelly', 'खुरदरा'], ['Rasalgethi', 'Informative', 'बोधक'], ['Alnilam', 'Firm', 'ठोस'], ['Schedar', 'Even', 'सम'], ['Sadachbia', 'Lively', 'जीवन्त'], ['Sadaltager', 'Knowledgeable', 'विद्वान'],
 ];
 export const gender = (who: string) => (CAST[who]?.g === 'm' ? 'm' : 'f');
 export function voiceOf(who: string) {

@@ -5,6 +5,7 @@ import { openLive, sendText, rateOf } from './livecore';
 import { voiceOf, nameOf } from './voices';
 import { playPcm, flushVoice, voiceBusy } from './audio';
 import { getSettings, myName, whoIsShe } from './store';
+import { toLatin } from './library';
 import { lookUp } from './library';
 
 const drained = async (max = 60000) => { const t = Date.now(); while (voiceBusy() && Date.now() - t < max) await new Promise((r) => setTimeout(r, 100)); };
@@ -192,12 +193,13 @@ export function endTalk() {
 
 // who she means: a cast key, or an English/Hindi name, in any spelling
 export function resolveWho(x: string, cast: Record<string, { en: string; hi: string }>): string {
-  const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z\u0900-\u097f]/g, '');
+  const plain = (s: string) => toLatin(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '').replace(/^(sri|shri)/, '');
   const q = plain(x || '');
   if (!q) return '';
   if (cast[q]) return q;
-  const alias: Record<string, string> = { krishna: 'krsna', krsna: 'krsna', syamasundara: 'krsna', shyamsundar: 'krsna', kanha: 'krsna', lalita: 'lalita', vishakha: 'visakha', vrinda: 'vrinda', vrnda: 'vrinda', rupamanjari: 'rupa', rupa: 'rupa', yashoda: 'yasoda', madhumangal: 'madhumangala', balaram: 'balarama' };
-  for (const [a, k] of Object.entries(alias)) if (q.includes(a)) return k;
+  // nicknames, in English letters or as they come out of Hindi (कन्हैया → kanhaiya); checked longest first
+  const alias: Record<string, string> = { krishna: 'krsna', krsna: 'krsna', krisna: 'krsna', krishn: 'krsna', krsn: 'krsna', kanhaiya: 'krsna', kanaiya: 'krsna', kanhaiyaa: 'krsna', kanha: 'krsna', kanhu: 'krsna', kanu: 'krsna', syamasundar: 'krsna', shyamsundar: 'krsna', syamsundar: 'krsna', shyam: 'krsna', syama: 'krsna', syam: 'krsna', govind: 'krsna', gopal: 'krsna', mohan: 'krsna', murali: 'krsna', nandlal: 'krsna', nandalal: 'krsna', nandanandan: 'krsna', bihari: 'krsna', banke: 'krsna', madhav: 'krsna', lalita: 'lalita', lalit: 'lalita', vishakha: 'visakha', visakha: 'visakha', visakh: 'visakha', vrinda: 'vrinda', vrnda: 'vrinda', vrind: 'vrinda', rupamanjari: 'rupa', ruupa: 'rupa', rupa: 'rupa', rup: 'rupa', ratimanjari: 'rati', tulasi: 'tulasi', tulsi: 'tulasi', yashoda: 'yasoda', yasoda: 'yasoda', yasod: 'yasoda', maiya: 'yasoda', madhumangal: 'madhumangala', madhumangala: 'madhumangala', subal: 'subala', balaram: 'balarama', baladev: 'balarama', baldev: 'balarama', dauji: 'balarama', dau: 'balarama', nandbaba: 'nanda', nandababa: 'nanda', nandmaharaj: 'nanda', citra: 'citra', chitra: 'citra', indulekha: 'indulekha', campakalata: 'campakalata', champakalata: 'campakalata', rangadevi: 'rangadevi', tungavidya: 'tungavidya', sudevi: 'sudevi', dhanistha: 'dhanistha', kundalata: 'kundalata' };
+  for (const [a, k] of Object.entries(alias).sort((x, y) => y[0].length - x[0].length)) if ((a.length > 3 && q.includes(a)) || q === a) if (cast[k] || k === 'krsna') return k;
   for (const [k, v] of Object.entries(cast)) { const en = plain(v.en), hi = plain(v.hi); if ((en && (en.includes(q) || q.includes(en))) || (hi && (hi.includes(q) || q.includes(hi)))) return k; }
   return '';
 }

@@ -35,8 +35,40 @@ export function findBook(x: string): BookInfo | undefined {
 // For Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā and any book with an "index". Answers come only from what is found.
 type IndexEntry = { name: string; ref: string; desc: string };
 const CONTEXT = new Set(['shri', 'sri', 'krsna', 'krishna', 'kṛṣṇa', 'radha', 'radhe', 'radhika', 'rādhā']);
-const SKIP = new Set(['the', 'and', 'who', 'what', 'whose', 'name', 'names', 'tell', 'about', 'are', 'her', 'his', 'their', 'with', 'from', 'does', 'did', 'have', 'has', 'any', 'all', 'some']);
-const plainText = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const SKIP = new Set(['the', 'and', 'who', 'what', 'whose', 'name', 'names', 'tell', 'about', 'are', 'her', 'his', 'their', 'with', 'from', 'does', 'did', 'have', 'has', 'any', 'all', 'some',
+  // Hindi words that carry no name (a Hindi question comes in as Latin letters)
+  'kya', 'kaun', 'kon', 'hai', 'hain', 'bare', 'baare', 'mein', 'men', 'aur', 'unki', 'unke', 'unka', 'uski', 'uske', 'uska', 'apni', 'apne', 'batao', 'bataiye', 'bataen', 'tumhari', 'tumhare', 'tumhara', 'meri', 'mere', 'mera', 'kaise', 'kaisi', 'kahan', 'nam', 'naam', 'koi', 'sab', 'sabhi', 'sri', 'shri']);
+// Devanagari → plain Latin letters, so a Hindi name or question ("ललिता", "कन्हैया की गायें") can be looked up too
+const DV_C: Record<string, string> = { 'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'n', 'च': 'c', 'छ': 'ch', 'ज': 'j', 'झ': 'jh', 'ञ': 'n', 'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n', 'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v', 'श': 's', 'ष': 's', 'स': 's', 'ह': 'h', 'ळ': 'l' };
+const DV_V: Record<string, string> = { 'अ': 'a', 'आ': 'a', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ऋ': 'r', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au' };
+const DV_M: Record<string, string> = { 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'r', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au' };
+export function toLatin(s: string): string {
+  let out = '';
+  const ch = [...(s || '')];
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch[i], n = ch[i + 1] === '़' ? ch[i + 2] : ch[i + 1];
+    if (DV_C[c]) { out += DV_C[c]; if (n === '्') { i += ch[i + 1] === '़' ? 2 : 1; } else if (n && DV_M[n]) { out += DV_M[n]; i += ch[i + 1] === '़' ? 2 : 1; } else out += 'a'; }
+    else if (DV_V[c]) out += DV_V[c];
+    else if (c === 'ं' || c === 'ँ') out += 'n';
+    else if (c === 'ः') out += 'h';
+    else if (c === '़' || c === '्') continue;
+    else out += c;
+  }
+  return out;
+}
+const plainText = (s: string) => toLatin(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// a person named in a book's index (for talking with anyone of the pastimes, not only the main cast)
+export function personInIndex(name: string): { name: string; desc: string } | null {
+  const q = plainText(name).replace(/[^a-z]/g, '');
+  if (q.length < 3) return null;
+  for (const b of BOOKS) {
+    const idx = (b.data as any).index as IndexEntry[] | undefined;
+    if (!Array.isArray(idx)) continue;
+    const hit = idx.find((e) => plainText(e.name).replace(/[^a-z]/g, '') === q) || idx.find((e) => plainText(e.name).replace(/[^a-z]/g, '').startsWith(q));
+    if (hit) return { name: hit.name, desc: hit.desc };
+  }
+  return null;
+}
 const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w); // cows → cow
 const wordsOf = (s: string) => plainText(s).split(/[^a-z0-9]+/).filter(Boolean).map(stem);
 const countIn = (text: string, want: string[]) => {

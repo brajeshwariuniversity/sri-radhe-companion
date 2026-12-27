@@ -122,7 +122,9 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             <div key={w} className="mb-3">
               <p className="font-semibold">{CAST[w]?.[hi ? 'hi' : 'en'] || w} <span className="text-xs text-[#7A5A6E]">({voiceOf(w)})</span></p>
               <div className="flex flex-wrap gap-2 mt-1">
+                <span className="self-center text-xs font-semibold text-[#7A5A6E]">{gender(w) === 'm' ? (hi ? 'पुरुष आवाज़ें:' : 'Male voices:') : (hi ? 'स्त्री आवाज़ें:' : 'Female voices:')}</span>
                 {(gender(w) === 'm' ? VOICES_M : VOICES_F).slice(0, open === w ? 99 : 5).map(([v, e, h]) => <Chip key={v} on={voiceOf(w) === v} onClick={() => pick(w, v)}>{hi ? h : e}{open === w ? ` · ${v}` : ''}</Chip>)}
+                {open === w && other && <span className="basis-full text-xs font-semibold text-[#7A5A6E]">{gender(w) === 'm' ? (hi ? 'स्त्री आवाज़ें:' : 'Female voices:') : (hi ? 'पुरुष आवाज़ें:' : 'Male voices:')}</span>}
                 {open === w && other && (gender(w) === 'm' ? VOICES_F : VOICES_M).map(([v, e, h]) => <Chip key={v} on={voiceOf(w) === v} onClick={() => pick(w, v)}>{hi ? h : e} · {v}</Chip>)}
                 <Chip onClick={() => test(w)}>▶</Chip>
                 <Chip onClick={() => { setOpen(open === w ? '' : w); setOther(false); }}>{open === w ? (hi ? '▲ कम' : '▲ Fewer') : (hi ? '▼ और आवाज़ें' : '▼ More voices')}</Chip>

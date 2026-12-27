@@ -10,7 +10,7 @@ import { kalaAt, kalaOf, KEYS, type KalaKey } from './kala';
 import { items, indexNow, savedPos, playSegment, stopPastime, passage, type Item } from './pastime';
 import { openLive, sendText as send, rateOf } from './livecore';
 import { startTalk, talkAudio, endTalk, closeReaders, resolveWho, talkingWith } from './castlive';
-import { BOOKS, bookOf, findBook, isBookKey, lookUp } from './library';
+import { BOOKS, bookOf, findBook, isBookKey, lookUp, personInIndex } from './library';
 
 export type State = 'off' | 'sleep' | 'connecting' | 'live' | 'pastime' | 'char';
 type Msg = { who: 'me' | 'her'; text: string; by?: string };
@@ -171,7 +171,16 @@ async function tools(calls: any[]) {
         else { pastime = { period: b.key, from: c.args?.from === 'continue' ? 'continue' : 'start', chapter: Number(c.args?.chapter) || 0 }; result = { ok: true, book: b.title, note: 'Reading now. Stay silent until the app tells you it has finished.' }; }
       }
       else if (c.name === 'talk_to_character') {
-        const who = resolveWho(String(c.args?.who || ''), CAST);
+        let who = resolveWho(String(c.args?.who || ''), CAST);
+        if (!who) { // not in the main cast: anyone named in the books' index of names can still come and speak
+          const p = personInIndex(String(c.args?.who || ''));
+          if (p) {
+            who = 'x_' + p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 30);
+            const female = /\b(sakh|ma[nñ]jar|gop[iī]|maidservant|wife|mother|daughter|sister|grandmother|aunt|messenger girl|she|her)\b/i.test(p.desc) || /[āī]$/.test(p.name);
+            if (!CAST[who]) (CAST as any)[who] = { en: p.name, hi: p.name, g: female ? 'f' : 'm' };
+          }
+        }
+        console.info('talk_to_character', c.args?.who, '→', who || 'not found');
         if (!who || who === 'radhe' || who === 'note' || who === 'narrator' || who === 'unnamed') result = { ok: false, error: 'Unknown person; ask her whom she means.' };
         else { chat = { who, q: String(c.args?.question || '').slice(0, 400) }; result = { ok: true, note: `${nameOf(who, false)} will now speak with her in their own voice. Stay silent.` }; }
       }
