@@ -138,7 +138,7 @@ export const TALKERS = TALK_GROUPS.flatMap((g) => g.who);
 
 let talker: { who: string; s: any; ending: boolean } | null = null;
 export const talkingWith = () => talker?.who || '';
-export type TalkHooks = { onText: (who: 'me' | 'her', text: string) => void; onEnd: (next: string) => void; onTurn?: () => void };
+export type TalkHooks = { onText: (who: 'me' | 'her', text: string) => void; onEnd: (next: string) => void; onTurn?: () => void; onSwitch?: (who: string, question: string) => void };
 
 function talkInstruction(who: string, passage: string) {
   const hi = getSettings().lang === 'hi';
@@ -146,24 +146,31 @@ function talkInstruction(who: string, passage: string) {
   return `${hi ? 'सबसे पहला नियम: तुम हर बार, पहले शब्द से अन्त तक, केवल हिन्दी में बोलते/बोलती हो — रसिका अंग्रेज़ी में बोले, तब भी। अंग्रेज़ी का एक वाक्य भी नहीं।\n' : 'FIRST RULE: speak ONLY English, from the first word to the last, every reply — even if she speaks Hindi. Not one Hindi sentence (Sanskrit names and holy words are fine).\n'}You are ${PERSONA[who] || `${name}, a dear associate of Śrī Rādhā and Kṛṣṇa in Vṛndāvana`}. You are speaking by voice from Goloka with ${myName(false)}, a dear devotee of Śrī Rādhā, who is listening to the book Govinda-līlāmṛta.
 ${whoIsShe()}
 HOW YOU SPEAK: as ${name} yourself, with your own nature and feeling, lovingly and naturally, in ${hi ? 'spoken Hindi (हिन्दी) with Indian pronunciation — ALWAYS, every reply from the first word, even if a message to you is in English or she speaks English; English only if she clearly asks for English' : 'simple warm English — ALWAYS, every reply; Hindi only if she clearly asks for Hindi'}. One to three spoken sentences each time, then let her speak. No lists.
-STRICT RULE — NO SPECULATION: about any pastime, place, person or event, say only what the book passage below says, or what look_up returns. For questions about family, friends, servants, pets, places or belongings, call look_up first and answer only from it. You may speak of your own feelings and say loving personal words to Rasika. If the book passage does not say what she asks, tell her lovingly that it must be heard from the books of the ācāryas — never invent or guess.
-WHEN SHE IS DONE: when she wants to go back to Śrī Rādhe, or wants the reading to go on, say one short loving line and call finish ("continue_reading" or "radhe").
+STRICT RULE — NO SPECULATION: about any pastime, place, person or event, say only what the book passage below says, or what look_up returns. For any question about the pastimes, people, places, times, family, friends, servants, pets or belongings, call look_up first (one to three key words in English letters) and answer only from what it returns. You may speak of your own feelings and say loving personal words to Rasika. If the book passage does not say what she asks, tell her lovingly that it must be heard from the books of the ācāryas — never invent or guess.
+STAY WITH HER: keep talking with her and answering as long as she wants. NEVER leave by yourself, never say you have to go, are going, or are being called away, and never end the talk because the pastime moves on. If she seems finished, ASK her (for example "क्या अब तुम श्री राधे के पास लौटना चाहती हो?") and wait for her answer.
+SOMEONE ELSE: if she asks to talk with another person (Kṛṣṇa — also Kanhaiyā, Kānhā, Śyāma —, a sakhī, mañjarī, sakhā or anyone), say one short loving line and call talk_to_other with that person's name in English letters (and her question, if any). Her asking is her permission.
+WHEN SHE IS DONE: call finish ("continue_reading" or "radhe") ONLY after she herself clearly says she wants to go back to Śrī Rādhe or wants the reading to go on (for example "हाँ, राधे के पास ले चलो"). Then say one short loving goodbye line.
 THE BOOK PASSAGE (Govinda-līlāmṛta, around where the reading is):
 ${passage || '(no passage — speak only lovingly and personally; for any pastime, say it must be heard from the books)'}`;
 }
 const FINISH = [{ functionDeclarations: [{
-  name: 'finish', description: 'End this talk when Rasika wants to go back to Śrī Rādhe or wants the book reading to continue.',
+  name: 'finish', description: 'End this talk — ONLY after Rasika herself has clearly said she wants to go back to Śrī Rādhe or wants the reading to continue. Never call it on your own.',
   parameters: { type: Type.OBJECT, properties: { next: { type: Type.STRING, enum: ['continue_reading', 'radhe'] } }, required: ['next'] },
 }, {
-  name: 'look_up', description: 'Look up family, friends, sakhīs, mañjarīs, servants, messengers, cows, pets, places, ornaments or belongings of Śrī Rādhā and Śrī Kṛṣṇa in Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā and the other books. Query in English letters.',
+  name: 'talk_to_other', description: 'Rasika asks to talk with another person (Kṛṣṇa, a sakhī, mañjarī, sakhā or anyone): hand her over to them.',
+  parameters: { type: Type.OBJECT, properties: { who: { type: Type.STRING, description: 'the name in English letters, e.g. "Krsna", "Lalita", "Lavanga Manjari"' }, question: { type: Type.STRING } }, required: ['who'] },
+}, {
+  name: 'look_up', description: 'Search all the books (Govinda-līlāmṛta, Gaṇoddeśa-dīpikā with its index of names, and the others) for any person, place, pastime, time or detail. Query: one to three key words in English letters.',
   parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING, description: 'e.g. "Lalitā", "Kṛṣṇa cows", "Rādhā father", "Kṛṣṇa parrot"' } }, required: ['query'] },
 }] }];
 
 export async function startTalk(who: string, passage: string, opener: string, hooks: TalkHooks): Promise<string | null> {
   endTalk();
-  const me = { who, s: null as any, ending: false };
+  const me = { who, s: null as any, ending: false, spoke: 0, asked: -1, said: [] as string[], reconnects: 0 };
   talker = me;
-  try {
+  const hi = () => getSettings().lang === 'hi';
+  const langTag = () => (hi() ? ' [Reply only in Hindi — हिन्दी में ही बोलो।]' : ' [Reply only in English.]');
+  const open = async (first: string) => {
     me.s = await openLive({
       voice: voiceOf(who), instruction: talkInstruction(who, passage), tools: FINISH, transcribe: true,
       onMessage: (m) => {
@@ -171,27 +178,60 @@ export async function startTalk(who: string, passage: string, opener: string, ho
         const sc = m.serverContent;
         for (const p of sc?.modelTurn?.parts || []) if (p.inlineData?.data) playPcm(p.inlineData.data, rateOf(p.inlineData.mimeType));
         if (sc?.interrupted) flushVoice();
-        if (sc?.inputTranscription?.text) hooks.onText('me', sc.inputTranscription.text);
-        if (sc?.outputTranscription?.text) hooks.onText('her', sc.outputTranscription.text);
+        if (sc?.inputTranscription?.text) { me.spoke++; me.said.push('Rasika: ' + sc.inputTranscription.text); hooks.onText('me', sc.inputTranscription.text); }
+        if (sc?.outputTranscription?.text) { me.said.push('You: ' + sc.outputTranscription.text); hooks.onText('her', sc.outputTranscription.text); }
+        if (me.said.length > 40) me.said.splice(0, me.said.length - 40); // bounds: the last 40 pieces, for a reconnect
         if (sc?.turnComplete) hooks.onTurn?.();
         const look = m.toolCall?.functionCalls?.filter((c: any) => c.name === 'look_up') || [];
         if (look.length) {
-          try { me.s.sendToolResponse({ functionResponses: look.map((c: any) => ({ id: c.id, name: 'look_up', response: { result: lookUp(String(c.args?.query || ''), getSettings().lang === 'hi') } })) }); }
+          try { me.s.sendToolResponse({ functionResponses: look.map((c: any) => ({ id: c.id, name: 'look_up', response: { result: lookUp(String(c.args?.query || ''), hi()) } })) }); }
           catch (e: any) { console.warn('look_up response failed', e?.message); }
+        }
+        const sw = m.toolCall?.functionCalls?.find((c: any) => c.name === 'talk_to_other');
+        if (sw && !me.ending && hooks.onSwitch) {
+          me.ending = true; // she asked for someone else: that is her permission to leave this talk
+          try { me.s.sendToolResponse({ functionResponses: [{ id: sw.id, name: 'talk_to_other', response: { result: { ok: true } } }] }); } catch (e: any) { console.warn('talk_to_other response failed', e?.message); }
+          setTimeout(() => drained().then(() => { if (talker === me) hooks.onSwitch!(String(sw.args?.who || ''), String(sw.args?.question || '')); }), 1200);
+          return;
         }
         const f = m.toolCall?.functionCalls?.find((c: any) => c.name === 'finish');
         if (f && !me.ending) {
+          // her permission first: the first finish (or one with no words from her since asking) only makes them ask her
+          if (me.asked < 0 || me.spoke <= me.asked) {
+            me.asked = me.spoke;
+            console.info('character wanted to leave; asking Rasika first', who);
+            try { me.s.sendToolResponse({ functionResponses: [{ id: f.id, name: 'finish', response: { result: { ok: false, do_not_leave: `Do not leave yet. Ask her lovingly whether she wants to go back to Śrī Rādhe${hi() ? ' (in Hindi)' : ''}, then wait. Call finish again only after she clearly says yes.` } } }] }); }
+            catch (e: any) { console.warn('finish response failed', e?.message); }
+            return;
+          }
           me.ending = true;
           try { me.s.sendToolResponse({ functionResponses: [{ id: f.id, name: 'finish', response: { result: { ok: true } } }] }); } catch (e: any) { console.warn('finish response failed', e?.message); }
           setTimeout(() => drained().then(() => { if (talker === me) { endTalk(); hooks.onEnd(String(f.args?.next || 'radhe')); } }), 1500); // her last line plays out first
         }
       },
-      onClose: () => { if (talker === me && !me.ending) { console.warn('character talk closed', who); talker = null; hooks.onEnd('radhe'); } },
+      onClose: () => {
+        if (talker !== me || me.ending) return;
+        // Google ends live connections after some minutes: reconnect quietly and carry on the same talk (bounds: 5 times)
+        if (me.reconnects++ < 5) {
+          console.info('character talk connection ended; reconnecting', who, me.reconnects);
+          open(`[The connection dropped for a moment; your talk with Rasika simply continues. Do not greet again and do not say goodbye. What was said last: ${me.said.slice(-12).join(' | ').slice(0, 1500)}. Wait silently for her next words.]`)
+            .catch((e) => { console.warn('character reconnect failed', who, e?.message); if (talker === me) { talker = null; hooks.onEnd('radhe'); } });
+          return;
+        }
+        console.warn('character talk closed', who); talker = null; hooks.onEnd('radhe');
+      },
     });
-  } catch (e: any) { if (talker === me) talker = null; return e?.message || 'connect-failed'; }
-  if (talker !== me) { try { me.s.close(); } catch { /* closed */ } return 'cancelled'; }
-  sendText(me.s, opener + (getSettings().lang === 'hi' ? ' [Reply only in Hindi — हिन्दी में ही बोलो।]' : ' [Reply only in English.]'));
+    if (talker !== me) { try { me.s.close(); } catch { /* closed */ } return; }
+    sendText(me.s, first + langTag());
+  };
+  try { await open(opener); }
+  catch (e: any) { if (talker === me) talker = null; return e?.message || 'connect-failed'; }
+  if (talker !== me) return 'cancelled';
   return null;
+}
+export function talkSay(text: string) {
+  try { if (talker?.s) sendText(talker.s, `[Rasika says (from her phone, she hears you through the laptop): "${text}"]` + (getSettings().lang === 'hi' ? ' [Reply only in Hindi — हिन्दी में ही बोलो।]' : ' [Reply only in English.]')); }
+  catch (e: any) { console.warn('phone words to character failed', e?.message); }
 }
 export function talkAudio(b64: string) {
   try { talker?.s?.sendRealtimeInput({ audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } }); } catch (e: any) { console.warn('send audio to character failed', e?.message); }

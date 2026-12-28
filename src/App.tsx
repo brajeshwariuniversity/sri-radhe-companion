@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase, configured } from './supabase';
 import { useSettings, setSettings, myName } from './store';
 import { Companion } from './Companion';
+import { helper, startRemote } from './remote';
 
 export function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -13,7 +14,14 @@ export function App() {
   }, []);
   if (!configured) return <Center><p className="text-[#3A1630]">Supabase is not set up for this build. See SETUP-GUIDE.md (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY).</p></Center>;
   if (session === undefined) return <Center><p className="text-[#D9127F]">श्री राधे…</p></Center>;
+  if (helper.hidden()) return session ? <Waiting /> : null; // started hidden with Windows: silent, only listening to the phone
   return session ? <Companion /> : <SignIn />;
+}
+
+// the hidden helper: no voice, no microphone; any phone command opens the full app, which then does the command
+function Waiting() {
+  useEffect(() => { startRemote(() => { helper.show(); }); }, []);
+  return null;
 }
 
 const Center = ({ children }: { children: React.ReactNode }) => <div className="min-h-full flex items-center justify-center p-6 text-center">{children}</div>;

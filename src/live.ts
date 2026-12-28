@@ -9,7 +9,7 @@ import { setMicHandler, startMic, playPcm, flushVoice, voiceBusy, PHONE } from '
 import { kalaAt, kalaOf, KEYS, type KalaKey } from './kala';
 import { items, indexNow, savedPos, playSegment, stopPastime, passage, type Item } from './pastime';
 import { openLive, sendText as send, rateOf } from './livecore';
-import { startTalk, talkAudio, endTalk, closeReaders, resolveWho, talkingWith } from './castlive';
+import { talkSay, startTalk, talkAudio, endTalk, closeReaders, resolveWho, talkingWith } from './castlive';
 import { BOOKS, bookOf, findBook, isBookKey, lookUp, personInIndex } from './library';
 
 export type State = 'off' | 'sleep' | 'connecting' | 'live' | 'pastime' | 'char';
@@ -40,6 +40,12 @@ const touch = () => { lastActivity = Date.now(); lastTalk = Date.now(); kv.set('
 export const isSuspended = () => suspended;
 
 let turnDone = true; // her next words start a new bubble
+let replyHook: ((text: string, by: string) => void) | null = null; // the phone remote shows her answers
+export function onReply(fn: (text: string, by: string) => void) { replyHook = fn; }
+function replied() {
+  const m = ui.talk[ui.talk.length - 1];
+  if (m && m.who === 'her' && replyHook) { try { replyHook(m.text, m.by || 'radhe'); } catch (e: any) { console.warn('reply to phone failed', e?.message); } }
+}
 function addTalk(who: 'me' | 'her', text: string, by = 'radhe') {
   const t = ui.talk.slice(-40);
   const lastMsg = t[t.length - 1];
@@ -65,7 +71,7 @@ const TOOLS = [{ functionDeclarations: [
       from: { type: Type.STRING, enum: ['start', 'continue'], description: 'start = beginning of the chapter (or book); continue = where it last stopped' } }, required: ['book'] } },
   { name: 'talk_to_character', description: 'Hand Rasika over to a person of the pastimes (Kṛṣṇa, Lalitā, Viśākhā, Vṛndā, Rūpa Mañjarī, Madhumaṅgala, Subala, Yaśodā or anyone in the book) when she wants to talk with them or asks them something. They answer in their own voice. Say one short loving line first.',
     parameters: { type: Type.OBJECT, properties: { who: { type: Type.STRING, description: 'Name of the person, e.g. "Kṛṣṇa", "Lalitā"' }, question: { type: Type.STRING, description: 'Her question to them, in her words, if she asked one' } }, required: ['who'] } },
-  { name: 'look_up', description: 'Look up family, friends, sakhīs, mañjarīs, servants, messengers, cows, pets, places, ornaments or belongings of Śrī Rādhā and Śrī Kṛṣṇa in Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā and the other books. Query in English letters.',
+  { name: 'look_up', description: 'Search all the books (Govinda-līlāmṛta, Gaṇoddeśa-dīpikā with its index of names, and the others) for any person, place, pastime, time or detail. Query: one to three key words in English letters.',
     parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING, description: 'e.g. "Lalitā", "Kṛṣṇa cows", "Rādhā father", "Kṛṣṇa parrot"' } }, required: ['query'] } },
   { name: 'remember', description: 'Save a short fact Rasika told you about herself.',
     parameters: { type: Type.OBJECT, properties: { fact: { type: Type.STRING } }, required: ['fact'] } },
@@ -132,7 +138,7 @@ function onMsg(m: any) {
   if (sc?.interrupted) flushVoice();
   if (sc?.inputTranscription?.text) { touch(); addTalk('me', sc.inputTranscription.text); }
   if (sc?.outputTranscription?.text && ui.state === 'live') { touch(); addTalk('her', sc.outputTranscription.text); }
-  if (sc?.turnComplete) { touch(); saveRecent(); turnDone = true; }
+  if (sc?.turnComplete) { touch(); saveRecent(); replied(); turnDone = true; }
   if (m.toolCall?.functionCalls) tools(m.toolCall.functionCalls);
   if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) { handle = m.sessionResumptionUpdate.newHandle; handleLang = getSettings().lang; }
   if (m.goAway) console.info('live: server will close soon, resuming');
@@ -174,15 +180,7 @@ async function tools(calls: any[]) {
         else { pastime = { period: b.key, from: c.args?.from === 'continue' ? 'continue' : 'start', chapter: Number(c.args?.chapter) || 0 }; result = { ok: true, book: b.title, note: 'Reading now. Stay silent until the app tells you it has finished.' }; }
       }
       else if (c.name === 'talk_to_character') {
-        let who = resolveWho(String(c.args?.who || ''), CAST);
-        if (!who) { // not in the main cast: anyone named in the books' index of names can still come and speak
-          const p = personInIndex(String(c.args?.who || ''));
-          if (p) {
-            who = 'x_' + p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 30);
-            const female = /\b(sakh|ma[nñ]jar|gop[iī]|maidservant|wife|mother|daughter|sister|grandmother|aunt|messenger girl|she|her)\b/i.test(p.desc) || /[āī]$/.test(p.name);
-            if (!CAST[who]) (CAST as any)[who] = { en: p.name, hi: p.name, g: female ? 'f' : 'm' };
-          }
-        }
+        let who = findPerson(String(c.args?.who || ''));
         console.info('talk_to_character', c.args?.who, '→', who || 'not found');
         if (!who || who === 'radhe' || who === 'note' || who === 'narrator' || who === 'unnamed') result = { ok: false, error: 'Unknown person; ask her whom she means.' };
         else { chat = { who, q: String(c.args?.question || '').slice(0, 400) }; result = { ok: true, note: `${nameOf(who, false)} will now speak with her in their own voice. Stay silent.` }; }
@@ -237,8 +235,44 @@ export async function runPastime(period?: string, from?: string, at?: number, ch
   while (queue.length) sendText(queue.shift()!);
 }
 export function stopNow() { stopPastime(); }
+// Rasika phone (an AI Rasika Mañjarī on the phone) discusses the books with her
+export async function discussStart(arg: string) {
+  if (suspended) return;
+  const [book, topic] = arg.split('|');
+  if (ui.state === 'char') { endTalk(); set({ state: session ? 'live' : 'sleep', char: '' }); }
+  if (ui.state === 'pastime') { handedOver = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
+  touch(); addTalk('me', `📱 ${book || ''}${topic ? ' · ' + topic : ''}`, 'radhe');
+  await wake(`[Rasika Mañjarī has come to discuss ${book ? 'the book ' + book : 'the holy books'}${topic ? ' — about: ' + topic : ''} with you, to learn from you. Her words arrive as messages marked "Rasika Mañjarī says". For this discussion: answer each in one to three sentences, lovingly, as her teacher and friend; call look_up first for every detail and answer only from the books; sometimes ask her a question back to see what she understood. Do not start a reading or call other tools. Now welcome her in one short sentence and invite her question.]`);
+}
+export async function discussSay(text: string) {
+  if (suspended || !text.trim()) return;
+  touch(); addTalk('me', '📱 ' + text, 'radhe');
+  await wake(`[Rasika Mañjarī says: "${text}". Answer her aloud in one to three sentences from the books (look_up first); you may ask her a question back.]`);
+}
+export function discussStop() { console.info('discussion with Rasika phone ended'); }
+// what she says on her phone (phone remote): to whoever she is with, answered aloud on the laptop
+export async function fromPhone(text: string) {
+  if (suspended || !text.trim()) return;
+  touch(); addTalk('me', '📱 ' + text, 'radhe');
+  if (ui.state === 'char') { talkSay(text); return; }
+  if (ui.state === 'pastime') { voiceStop = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
+  await wake(`[Rasika speaks to you from her phone — she is away from the laptop but hears you through its speakers: "${text}". Answer her aloud as usual. If she asks to talk with someone, call talk_to_character; if she asks for a pastime or the reading, call the right tool.]`);
+}
 
 // talk with a person of the pastimes, in their own live voice; they answer from the book only
+// who she means: the main cast, nicknames, or anyone named in the books' index of names
+export function findPerson(name: string): string {
+  let who = resolveWho(name, CAST);
+        if (!who) { // not in the main cast: anyone named in the books' index of names can still come and speak
+          const p = personInIndex(name);
+          if (p) {
+            who = 'x_' + p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 30);
+            const female = /\b(sakh|ma[nñ]jar|gop[iī]|maidservant|wife|mother|daughter|sister|grandmother|aunt|messenger girl|she|her)\b/i.test(p.desc) || /[āī]$/.test(p.name);
+            if (!CAST[who]) (CAST as any)[who] = { en: p.name, hi: p.name, g: female ? 'f' : 'm' };
+          }
+        }
+  return who;
+}
 export async function talkTo(who: string, question = '') {
   if (suspended) return;
   if (ui.state === 'pastime') { handedOver = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
@@ -252,8 +286,13 @@ export async function talkTo(who: string, question = '') {
     : `[Rasika has come to talk with you. Greet her lovingly in one or two sentences${hi ? ' in Hindi' : ''}, and ask what she would like to know.]`;
   const err = await startTalk(who, passage(k, at), opener, {
     onText: (w, t) => { touch(); addTalk(w, t, w === 'her' ? who : 'radhe'); },
-    onTurn: () => { turnDone = true; },
+    onTurn: () => { replied(); turnDone = true; },
     onEnd: (next) => backFromTalk(who, next),
+    onSwitch: (name, q) => { // she asked the person she is talking with for someone else
+      const other = findPerson(name);
+      if (other && other !== who) talkTo(other, q);
+      else { console.warn('talk_to_other: not found', name); endTalk(); backFromTalk(who, 'radhe'); }
+    },
   });
   if (err && err !== 'cancelled') {
     console.warn('character talk failed', who, err);

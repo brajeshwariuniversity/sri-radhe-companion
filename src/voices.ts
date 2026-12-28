@@ -7,7 +7,7 @@ const DEFAULTS: Record<string, string> = {
   radhe: 'Sulafat', vrinda: 'Vindemiatrix', narrator: 'Charon', lalita: 'Leda', visakha: 'Achernar', rupa: 'Despina',
   tulasi: 'Autonoe', citra: 'Kore', campakalata: 'Callirrhoe', tungavidya: 'Erinome', indulekha: 'Laomedeia',
   rangadevi: 'Pulcherrima', sudevi: 'Aoede', kundalata: 'Zephyr', nandimukhi: 'Gacrux', yasoda: 'Sadachbia',
-  krsna: 'Orus', madhumangala: 'Puck', subala: 'Achird', balarama: 'Iapetus', nanda: 'Algenib',
+  rasika: 'Leda', krsna: 'Orus', madhumangala: 'Puck', subala: 'Achird', balarama: 'Iapetus', nanda: 'Algenib',
 };
 export const TONES_F: [string, string, string][] = [['गर्म', 'Warm', 'Sulafat'], ['कोमल', 'Soft', 'Achernar'], ['सौम्य', 'Gentle', 'Vindemiatrix'], ['युवा', 'Youthful', 'Leda'], ['मधुर', 'Smooth', 'Despina']];
 export const TONES_M: [string, string, string][] = [['गम्भीर', 'Firm', 'Orus'], ['चंचल', 'Upbeat', 'Puck'], ['कोमल', 'Soft', 'Achird'], ['मधुर', 'Smooth', 'Algieba'], ['युवा', 'Youthful', 'Zubenelgenubi']];

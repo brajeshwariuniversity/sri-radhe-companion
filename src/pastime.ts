@@ -59,6 +59,7 @@ async function tts(u: Utt): Promise<string | null> {
 }
 
 // plays up to `max` book lines from `start`; reports each line so the screen can show it
+export let voiceKind: 'live' | 'backup' = 'live'; // shown on screen, so you can see which voice is reading
 let liveFailed = false; // the live voice could not speak and the backup voice is switched off
 export async function playSegment(k: KalaKey | string, start: number, onLine: (it: Item | null) => void, max = 40) {
   const list = items(k);
@@ -90,13 +91,14 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
     // one voice at a time: wait until the last words have really finished playing
     for (let w = 0; w < 100 && voiceBusy() && !stopReq; w++) await new Promise((r) => setTimeout(r, 100)); // bounds: 10 s
     if (stopReq) break;
+    voiceKind = live ? 'live' : 'backup';
     if (live) {
       const nx = utts.slice(j + 1).find((u) => u.who !== utts[j].who); if (nx) warmReader(nx.who); // only the next different speaker connects while this line plays
       const ok = await readLive(utts[j].who, utts[j].text);
       if (stopReq) break;
       if (!ok) {
         if (getSettings().backupVoice === false) { console.warn('live voice failed and the backup voice is off; reading paused', utts[j].who); liveFailed = true; break; }
-        console.warn('live reader failed; backup voice instead', utts[j].who); const a = await tts(utts[j]); if (stopReq) break; if (a) await playClip(a);
+        console.warn('live reader failed; backup voice instead', utts[j].who); voiceKind = 'backup'; onLine(list[utts[j].item]); const a = await tts(utts[j]); if (stopReq) break; if (a) await playClip(a);
       }
     } else {
       want(j); want(j + 1); want(j + 2);

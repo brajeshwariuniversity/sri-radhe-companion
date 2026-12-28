@@ -1,0 +1,118 @@
+// "Rasika phone": an AI Rasika Mañjarī on the phone who discusses the books with Śrī Rādhe on the laptop.
+// Each speaks aloud on their own device; their words travel as text through Supabase (remote_commands: 'dsay' from the
+// phone, 'reply' from the laptop). About 10 exchanges, then they close lovingly and stop.
+import { Type } from '@google/genai';
+import { openLive, sendText, rateOf } from './livecore';
+import { playPcm, flushVoice, voiceBusy, outCtx } from './audio';
+import { getSettings } from './store';
+import { lookUp } from './library';
+import { supabase } from './supabase';
+import { voiceOf } from './voices';
+
+export const EXCHANGES = 10; // bounds: one discussion
+type Status = (s: { state: 'off' | 'connecting' | 'talking' | 'waiting' | 'done'; turn: number; note?: string }) => void;
+
+const TOOLS = [{ functionDeclarations: [{
+  name: 'look_up', description: 'Search all the books (Govinda-līlāmṛta, Gaṇoddeśa-dīpikā with its index of names, Saṅkalpa-kalpadruma, Vilāpa-kusumāñjali and the others) for any person, place, pastime or detail. Query: one to three key words in English letters.',
+  parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING } }, required: ['query'] },
+}] }];
+
+function instruction(topic: string, book: string) {
+  const hi = getSettings().lang === 'hi';
+  return `${hi ? 'सबसे पहला नियम: तुम हर बार, पहले शब्द से अन्त तक, केवल हिन्दी में बोलती हो। अंग्रेज़ी का एक वाक्य भी नहीं।\n' : 'FIRST RULE: speak ONLY English, every reply.\n'}You are Rasika Mañjarī, a young, sweet, curious maidservant of Śrī Rādhā in Vraja. You are talking with Śrī Rādhe herself, who is lovingly teaching you.
+THE DISCUSSION: ${book ? `the book ${book}` : 'the holy books'}${topic ? `, on: ${topic}` : ''}. You ask her questions to learn more, wonder at what she says, and when she asks you something, answer it.
+HOW: speak only one to three short sentences each time, warmly, like a devoted young sakhī. Every message you receive is what Śrī Rādhe just said; reply to it. Ask one clear question at a time, going deeper step by step.
+FROM THE BOOKS ONLY: before asking about or answering any detail, call look_up and use only what it returns; never invent pastimes, names or details. If the books do not say it, say so simply.
+Never mention apps, phones, computers or AI.`;
+}
+
+let session: any = null;
+let alive = false;
+let heard = '';           // what Rasika said in this turn
+let turn = 0;
+let lastReply = 0;        // id of the last laptop answer used
+let pending: string[] = [];
+let flushTimer: number | null = null;
+let chan: any = null;
+let status: Status = () => {};
+let topicNow = '', bookNow = '';
+
+const drained = async (max = 60000) => { const t = Date.now(); while (voiceBusy() && Date.now() - t < max) await new Promise((r) => setTimeout(r, 150)); };
+async function send(cmd: 'discuss' | 'dsay' | 'dstop', arg = '') {
+  const { error } = await supabase.from('remote_commands').insert({ cmd, arg: arg.slice(0, 500) || null });
+  if (error) { console.warn('discussion send failed', cmd, error.message); status({ state: 'off', turn, note: error.message }); stopDiscussion(false); }
+}
+
+// Śrī Rādhe's answer arrived from the laptop (it may come in a few pieces): pass it to Rasika
+function onReply(text: string) {
+  pending.push(text.replace(/^[^:]{1,40}:\s*/, '')); // drop "Śrī Rādhe: "
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = window.setTimeout(async () => {
+    const said = pending.join(' ').slice(0, 1500); pending = [];
+    if (!alive || !session) return;
+    status({ state: 'talking', turn });
+    const last = turn >= EXCHANGES;
+    sendText(session, `[Śrī Rādhe says: "${said}"] ${last ? 'This is the end of our talk for now: thank her lovingly in one or two sentences, without a new question.' : 'Reply to her now.'}${getSettings().lang === 'hi' ? ' [हिन्दी में ही बोलो।]' : ''}`);
+  }, 1500);
+}
+
+export async function startDiscussion(topic: string, book: string, onStatus: Status): Promise<void> {
+  if (alive) return;
+  status = onStatus; alive = true; turn = 0; heard = ''; pending = []; topicNow = topic; bookNow = book;
+  outCtx(); // started by your tap, so sound is allowed
+  status({ state: 'connecting', turn });
+  // the laptop's answers
+  const { data: last } = await supabase.from('remote_commands').select('id').order('id', { ascending: false }).limit(1);
+  lastReply = (last as any)?.[0]?.id || 0;
+  chan = supabase.channel('rasika-phone').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'remote_commands' }, (p: any) => {
+    const r = p.new as { id: number; cmd: string; arg: string | null };
+    if (!alive || r.cmd !== 'reply' || r.id <= lastReply || !r.arg) return;
+    lastReply = r.id; onReply(r.arg);
+  }).subscribe();
+  try {
+    session = await openLive({
+      voice: voiceOf('rasika'), instruction: instruction(topic, book), tools: TOOLS, transcribe: true,
+      onMessage: (m) => {
+        if (!alive) return;
+        const sc = m.serverContent;
+        for (const p of sc?.modelTurn?.parts || []) if (p.inlineData?.data) playPcm(p.inlineData.data, rateOf(p.inlineData.mimeType));
+        if (sc?.outputTranscription?.text) heard += sc.outputTranscription.text;
+        const look = m.toolCall?.functionCalls?.filter((c: any) => c.name === 'look_up') || [];
+        if (look.length) {
+          try { session.sendToolResponse({ functionResponses: look.map((c: any) => ({ id: c.id, name: 'look_up', response: { result: lookUp(String(c.args?.query || ''), getSettings().lang === 'hi') } })) }); }
+          catch (e: any) { console.warn('rasika look_up failed', e?.message); }
+        }
+        if (sc?.turnComplete && heard.trim()) {
+          const words = heard.trim(); heard = '';
+          turn++;
+          // her words go to the laptop only after she has finished speaking here, so they never talk over each other
+          drained().then(() => {
+            if (!alive) return;
+            if (turn > EXCHANGES) { send('dsay', words).then(() => { status({ state: 'done', turn: EXCHANGES }); stopDiscussion(true); status({ state: 'done', turn: EXCHANGES }); }); return; } // her loving goodbye reaches Śrī Rādhe too
+            status({ state: 'waiting', turn });
+            send('dsay', words);
+          });
+        }
+      },
+      onClose: () => { if (alive) { console.warn('rasika phone connection closed'); status({ state: 'off', turn, note: 'connection closed' }); stopDiscussion(false); } },
+    });
+  } catch (e: any) { console.warn('rasika phone could not connect', e?.message); status({ state: 'off', turn, note: e?.message || 'connect failed' }); alive = false; cleanup(); return; }
+  // tell the laptop; Śrī Rādhe welcomes her, and that welcome starts the talk
+  await send('discuss', `${book}|${topic}`.slice(0, 500));
+  status({ state: 'waiting', turn });
+}
+
+function cleanup() {
+  if (flushTimer) clearTimeout(flushTimer); flushTimer = null;
+  try { session?.close(); } catch { /* closed */ } session = null;
+  if (chan) { supabase.removeChannel(chan); chan = null; }
+  flushVoice();
+}
+export function stopDiscussion(tellLaptop = true) {
+  if (!alive) return;
+  alive = false; cleanup();
+  if (tellLaptop) supabase.from('remote_commands').insert({ cmd: 'dstop' }).then(({ error }) => { if (error) console.warn('dstop failed', error.message); });
+  status({ state: 'off', turn });
+}
+export const discussing = () => alive;
+export const discussionTopic = () => ({ topic: topicNow, book: bookNow });

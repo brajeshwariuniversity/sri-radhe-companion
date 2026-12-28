@@ -1,6 +1,7 @@
 // More books: every .json file in src/books becomes a book the app can show and read aloud.
 // File format: see BOOKS.md. The file name (without .json) is the book's id.
 import { CAST } from './voices';
+import LILA_DATA from './data/lila.json';
 
 export type BookLine = { who: string; k?: string; t: string; h?: string; d?: string; v?: string };
 export type BookFile = {
@@ -99,6 +100,15 @@ export function lookUp(query: string, hi: boolean): string {
     lines.sort((a, c) => c.s - a.s);
     if (lines.length) out.push(lines.slice(0, 6).map((x) => x.text.slice(0, 900)).join('\n'));
   }
+  // Govinda-līlāmṛta (the pastimes of the eight periods of the day)
+  const gl: { s: number; text: string }[] = [];
+  for (const scenes of Object.values(LILA_DATA as Record<string, { ch: number; title: string; title_hi?: string; lines: BookLine[] }[]>)) for (const sc of scenes) for (const l of sc.lines) {
+    if (l.k === 'verse' || l.k === 'note') continue;
+    const n = countIn(l.t, want);
+    if (n >= Math.min(2, want.length)) gl.push({ s: n + countIn(l.t, ctx) * 0.5, text: `[Govinda-līlāmṛta, ch. ${sc.ch} ${(hi && sc.title_hi) || sc.title}] ${(hi && l.h) || l.t}` });
+  }
+  gl.sort((a, c) => c.s - a.s);
+  if (gl.length) out.unshift(gl.slice(0, 6).map((x) => x.text.slice(0, 900)).join('\n'));
   const text = out.join('\n\n').slice(0, 8000); // bounds: keep the tool answer small for the voice model
   if (!text) console.info('look_up: nothing for', query);
   const say = hi ? 'Facts from the books (some lines are in English). Say them to her ONLY in Hindi — हिन्दी में ही बताओ:\n' : '';

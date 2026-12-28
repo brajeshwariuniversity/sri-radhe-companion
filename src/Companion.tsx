@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended, languageChanged } from './live';
+import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended, languageChanged, fromPhone, findPerson, onReply, discussStart, discussSay, discussStop } from './live';
+import { startRemote, sendReply, type RemoteCmd } from './remote';
+import { RemotePanel } from './RemotePanel';
 import { TALK_GROUPS } from './castlive';
 import { nameOf } from './voices';
 import { portrait } from './art';
@@ -7,13 +9,14 @@ import { Book } from './Book';
 import { isBookKey, bookOf } from './library';
 import { startScheduler } from './scheduler';
 import { startMusic } from './music';
+import { voiceKind } from './pastime';
 import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './audio';
-import { useSettings, setSettings, isElectron, kv, myName } from './store';
+import { useSettings, setSettings, getSettings, isElectron, kv, myName } from './store';
 import { kalaAt } from './kala';
 import { SettingsPanel } from './SettingsPanel';
 import { PastimeStage, RadheStage } from './Stage';
 
-const useUi = () => useSyncExternalStore(subscribe, () => ui.state + '|' + ui.talk.length + '|' + (ui.talk[ui.talk.length - 1]?.text.length || 0) + '|' + (ui.line ? ui.line.ch + ':' + ui.line.i : '') + '|' + ui.error + '|' + isMuted() + '|' + ui.char + '|' + ui.paused);
+const useUi = () => useSyncExternalStore(subscribe, () => ui.state + '|' + ui.talk.length + '|' + (ui.talk[ui.talk.length - 1]?.text.length || 0) + '|' + (ui.line ? ui.line.ch + ':' + ui.line.i : '') + '|' + ui.error + '|' + isMuted() + '|' + ui.char + '|' + ui.paused + '|' + voiceKind);
 
 export function Companion() {
   useUi();
@@ -38,6 +41,8 @@ export function Companion() {
     setStarted(true);
     await start(); // a mic error is shown on screen; she still speaks
     startScheduler();
+    startRemote((c, a) => remoteRun.current(c, a)); // the laptop also listens to your phone
+    onReply((t, by) => sendReply(t, nameOf(by, getSettings().lang === 'hi')));
     if (!document.hidden) greet(); // started hidden with Windows: she greets when the window is first shown
   }
   const [needTap, setNeedTap] = useState(false);
@@ -51,6 +56,7 @@ export function Companion() {
     window.addEventListener('keydown', first, { once: true });
     return () => { clearTimeout(t); window.removeEventListener('pointerdown', first); window.removeEventListener('keydown', first); };
   }, []);
+  const [remote, setRemote] = useState(false);
   const [stopped, setStopped] = useState(false);
   useEffect(() => {
     // she keeps going while you use other apps; only closing the app or ⏹ stops her
@@ -72,6 +78,24 @@ export function Companion() {
   }, []);
   const stopAll = () => { pauseAll(); setStopped(true); };
   const resume = () => { resumeAll(); setStopped(false); greet(); };
+  // commands from your phone (phone remote), done here on the laptop
+  const remoteRun = useRef<(c: RemoteCmd, a: string) => Promise<void> | void>(() => {});
+  remoteRun.current = async (c, a) => {
+    if (c === 'stopall') return stopAll();
+    if (c === 'resume') { if (isSuspended()) resume(); return; }
+    if (c === 'dstop') return discussStop();
+    if (c === 'music') return setSettings((x) => ({ ...x, musicOn: a !== 'off' }));
+    if (isSuspended()) { resumeAll(); setStopped(false); } // any other command wakes her
+    if (c === 'open') return greet();
+    if (c === 'say') return fromPhone(a);
+    if (c === 'discuss') return discussStart(a);
+    if (c === 'dsay') return discussSay(a);
+    if (c === 'dstop') return discussStop();
+    if (c === 'pastime') return runPastime(kalaAt().k, 'now');
+    if (c === 'pause') return stopNow();
+    if (c === 'back') return leaveCharacter('radhe');
+    if (c === 'talk') { const who = findPerson(a); if (who) return talkTo(who); return wake(`[Rasika asked from her phone to talk with "${a}", but no such person is found in the books. Tell her lovingly.]`); }
+  };
   const [people, setPeople] = useState(false);
   const [book, setBook] = useState(false);
   const setLang = (l: 'en' | 'hi') => { if (s.lang === l) return; setSettings((x) => ({ ...x, lang: l })); if (began.current) languageChanged(); };
@@ -161,7 +185,7 @@ export function Companion() {
           : <RadheStage period={k.k} words="" awake={ui.state === 'live'} />}
       <header className="absolute top-0 inset-x-0 flex items-center justify-between px-4 pt-3 z-10">
         <span className="text-[#FFE7A8] font-semibold drop-shadow">{hi ? k.hi : k.en}</span>
-        <span className="flex items-center">{langBtns(true)}<button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
+        <span className="flex items-center">{langBtns(true)}{!isElectron && <button className="text-[#FFE7A8] text-xl drop-shadow mr-2" onClick={() => setRemote(true)} aria-label="Laptop remote">📡</button>}<button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
       <footer className="absolute bottom-0 inset-x-0 flex flex-col items-center gap-2 px-3 pb-4 z-10">
         {ui.state !== 'pastime' && (
@@ -177,6 +201,7 @@ export function Companion() {
         <p className="text-center text-[11px] leading-tight text-[#FFF3DA]/80 drop-shadow">{hi ? 'रचयिता' : 'Designed by'}: <b>Bhakti Rasika Janārdan Swami</b> (Founder - BGIU), Radhakund</p>
       </footer>
       {panel && <SettingsPanel onClose={() => setPanel(false)} />}
+      {remote && <RemotePanel onOpen={stopAll} onClose={() => setRemote(false)} />}
       {book && <Book hi={hi} onClose={() => setBook(false)} />}
     </div>
   );
@@ -186,7 +211,7 @@ export function Companion() {
       {tapCover}
       <header className="flex items-center justify-between px-4 pt-3">
         <span className="text-[#B8860B] font-semibold">{hi ? k.hi : k.en}</span>
-        <span className="flex items-center">{langBtns(false)}<button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
+        <span className="flex items-center">{langBtns(false)}{!isElectron && <button className="text-[#D9127F] text-xl mr-2" onClick={() => setRemote(true)} aria-label="Laptop remote">📡</button>}<button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
       <main className="flex-1 flex flex-col items-center px-4">
         {/* a small portrait at the side, so the picture of Rādhā and Kṛṣṇa behind stays uncovered */}
@@ -210,6 +235,7 @@ export function Companion() {
       </main>
       <footer className="flex flex-wrap gap-2 justify-center px-4 pb-5 pt-2">{buttons}</footer>
       {panel && <SettingsPanel onClose={() => setPanel(false)} />}
+      {remote && <RemotePanel onOpen={stopAll} onClose={() => setRemote(false)} />}
       {book && <Book hi={hi} onClose={() => setBook(false)} />}
     </div>
   );

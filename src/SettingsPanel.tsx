@@ -1,10 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSettings, setSettings, cleanName, myName } from './store';
 import { supabase, fn } from './supabase';
 import { CAST, VOICES_F, VOICES_M, gender, voiceOf } from './voices';
 import { playClip, stopClip, flushVoice, PHONE } from './audio';
 import { BOOKS } from './library';
 import { readLive, stopReading } from './castlive';
+import { helper } from './remote';
 import { sleepNow, languageChanged, nameChanged } from './live';
 import { toMin } from './kala';
 
@@ -84,9 +85,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <p className="text-xs text-[#7A5A6E]">{hi ? 'खाली छोड़ो तो "रसिका"। नाम हिन्दी या अंग्रेज़ी में लिख सकते हो।' : 'Leave empty for "Rasika". You can type it in Hindi or English letters.'}</p>
         </Card>
 
+        {helper.available() && <RemoteCard hi={hi} />}
+
         <Card title={hi ? 'पृष्ठभूमि संगीत' : 'Background music'}>
           <label className="flex items-center justify-between py-1"><span>{hi ? 'धीमा संगीत (बाँसुरी, सितार…)' : 'Soft music (bansuri, sitar…)'}</span>
-            <input type="checkbox" className="w-5 h-5 accent-[#D9127F]" checked={s.musicOn !== false} onChange={(e) => setSettings((x) => ({ ...x, musicOn: e.target.checked }))} /></label>
+            <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.musicOn !== false} onChange={(e) => setSettings((x) => ({ ...x, musicOn: e.target.checked }))} /></label>
           <label className="flex items-center justify-between gap-3 py-1"><span>{hi ? 'आवाज़' : 'Volume'}</span>
             <input type="range" min={0.05} max={1} step={0.05} className="flex-1 accent-[#D9127F]" value={s.musicVol ?? 0.35} onChange={(e) => setSettings((x) => ({ ...x, musicVol: Number(e.target.value) }))} /></label>
           <p className="text-xs text-[#7A5A6E]">{hi ? 'हर समय का अपना संगीत (public/music में रखी फ़ाइलें); जब कोई बोलता है तो अपने-आप धीमा हो जाता है।' : 'Each time of day has its own music (files in public/music); it goes quieter by itself whenever someone speaks.'}</p>
@@ -100,7 +103,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
 
         <Card title={hi ? 'लीला की आवाज़ें' : 'Pastime voices'}>
           <label className="flex items-center justify-between py-1"><span>{hi ? 'हर पात्र की लाइव आवाज़ (तुरन्त)' : "Each person's live voice (instant)"}</span>
-            <input type="checkbox" checked={s.liveBook !== false} onChange={(e) => setSettings((x) => ({ ...x, liveBook: e.target.checked }))} /></label>
+            <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.liveBook !== false} onChange={(e) => setSettings((x) => ({ ...x, liveBook: e.target.checked }))} /></label>
           <p className="text-xs text-[#7A5A6E]">{hi ? 'बन्द करने पर धीमी पढ़ने वाली आवाज़ें — शब्द हमेशा ठीक किताब जैसे, पर रोज़ की सीमा कम।' : 'Off: the slower read-aloud voices — always word-exact, but a small daily limit.'}</p>
           <label className="flex items-center justify-between gap-3 py-1 mt-1"><span>{hi ? 'बैकअप आवाज़: जब Google की आवाज़ न मिले, दूसरी (सादी) आवाज़ में पढ़ते रहो' : 'Backup voice: when Google\'s live voice fails, read on in a plainer voice'}</span>
             <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.backupVoice === true} onChange={(e) => setSettings((x) => ({ ...x, backupVoice: e.target.checked }))} /></label>
@@ -109,7 +112,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
 
         <Card title={hi ? 'वह स्वयं कब बात करें' : 'When she speaks first'}>
           <label className="flex items-center justify-between py-1"><span>{hi ? 'इस डिवाइस पर स्वयं बात करें' : 'Speaks first on this device'}</span>
-            <input type="checkbox" checked={s.proactive} onChange={(e) => setSettings((x) => ({ ...x, proactive: e.target.checked }))} /></label>
+            <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.proactive} onChange={(e) => setSettings((x) => ({ ...x, proactive: e.target.checked }))} /></label>
           {time(hi ? 'नाश्ता' : 'Breakfast', s.meals.breakfast, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, breakfast: v } })))}
           {time(hi ? 'दोपहर का खाना' : 'Lunch', s.meals.lunch, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, lunch: v } })))}
           {time(hi ? 'रात का खाना' : 'Dinner', s.meals.dinner, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, dinner: v } })))}
@@ -173,6 +176,17 @@ function Donate({ hi }: { hi: boolean }) {
       {!!note && <p className="text-sm text-[#D9127F] mb-2">{note}</p>}
       <img src="./img/upi-qr.jpg" alt="UPI QR" className="w-full max-w-xs mx-auto rounded-xl bg-white" />
       <p className="text-xs text-[#7A5A6E] mt-2">{hi ? 'यदि UPI ऐप "bank limit" जैसी त्रुटि दिखाए, तो अपना UPI ऐप स्वयं खोलें और ऊपर दी गई UPI ID पर भुगतान करें।' : 'If the UPI app shows a "bank limit" error, open your UPI app yourself and pay to the UPI ID above.'}</p>
+    </Card>
+  );
+}
+function RemoteCard({ hi }: { hi: boolean }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { helper.get().then(setOn); }, []);
+  return (
+    <Card title={hi ? '📡 फ़ोन रिमोट' : '📡 Phone remote'}>
+      <label className="flex items-center justify-between gap-3 py-1"><span>{hi ? 'फ़ोन से यह ऐप खोलो और चलाओ (लैपटॉप चालू होने पर)' : 'Open and use this app from your phone (while the laptop is on)'}</span>
+        <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={on} onChange={(e) => { setOn(e.target.checked); helper.set(e.target.checked); }} /></label>
+      <p className="text-xs text-[#7A5A6E]">{hi ? 'चालू होने पर ऐप Windows के साथ चुपचाप शुरू होता है (न आवाज़, न माइक) और फ़ोन के 📡 से खुलता है। खिड़की बन्द करने पर सब रुक जाता है और ऐप छिपकर इन्तज़ार करता है। पूरी तरह बन्द करने के लिए नीचे टास्कबार के श्री राधे चिह्न पर राइट-क्लिक → Quit।' : 'When on, the app starts silently with Windows (no voice, no microphone) and opens from the 📡 on your phone. Closing the window stops everything and the app waits hidden. To quit fully: right-click the Śrī Rādhe icon in the taskbar tray → Quit.'}</p>
     </Card>
   );
 }
