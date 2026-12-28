@@ -1,5 +1,5 @@
 // Plays the book's pastime (Govinda-līlāmṛta) exactly as written, each character in her own voice.
-// Śrī Rādhe speaks her own lines and asks Vṛndā or the sakhīs to tell theirs.
+// Śrī Rādhe speaks her own lines and asks Kastūrī Mañjarī (the author, Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī) or the sakhīs to tell theirs.
 import lila from './data/lila.json';
 import { fn } from './supabase';
 import { getSettings, kv, myName } from './store';
@@ -22,7 +22,7 @@ export function items(k: KalaKey | string): Item[] {
   return (LILA[k] || []).flatMap((s) => s.lines.map((line, i) => ({ ch: s.ch, title: (hi && s.title_hi) || s.title, i, line })));
 }
 export const chaptersOf = (k: string) => [...new Set(items(k).map((x) => x.ch))];
-const NARR = new Set(['vrinda', 'narrator', 'unnamed', 'note']);
+const NARR = new Set(['narrator', 'unnamed', 'note']); // 'vrinda' lines marked as dialogue are Vṛndā-devī herself speaking
 const kind = (l: Line) => l.k || (l.who === 'note' ? 'note' : 'nar');
 // where the pastime "is" right now: same share of the lines as of the period's time, moved back to a narration start
 export function indexNow(k: KalaKey, list: Item[]) {
@@ -41,7 +41,7 @@ function textOf(l: Line, hi: boolean) {
 function cue(who: string, narr: boolean, hi: boolean, book?: { title: string; title_hi: string; narrator: string }) {
   const me = myName(hi);
   if (narr && book) { const n = nameOf(book.narrator, hi); return hi ? `${n}, ${me} को ${book.title_hi} सुनाओ।` : `${n}, read ${book.title} to ${me}.`; }
-  if (narr) return hi ? `वृन्दा, ${me} को सुनाओ — अभी क्या हो रहा है।` : `Vṛndā, tell ${me} what is happening now.`;
+  if (narr) return hi ? `कस्तूरी मंजरी, ${me} को सुनाओ — अभी क्या हो रहा है।` : `Kastūrī Mañjarī, tell ${me} what is happening now.`;
   if (who === 'krsna') return hi ? `${me}, सुनो श्यामसुन्दर क्या कहते हैं।` : `${me}, listen to what Śyāmasundara says.`;
   if (who.startsWith('n:') || who === 'unnamed' || who === 'sakhis' || who === 'sakhas') return hi ? `सुनो ${me}।` : `Listen, ${me}.`;
   const n = nameOf(who, hi);
@@ -73,7 +73,7 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
     const l = list[n].line;
     if (kind(l) === 'note') continue; // footnotes are shown in the book view, not read aloud
     const narr = NARR.has(l.who) || kind(l) === 'nar' || kind(l) === 'verse';
-    const speaker = narr ? (book ? book.narrator : 'vrinda') : l.who;
+    const speaker = narr ? (book ? book.narrator : 'kasturi') : l.who;
     const key = narr ? '#narr' : l.who;
     if (speaker !== 'radhe' && !cued.has(key)) { cued.add(key); utts.push({ text: cue(l.who, narr, hi, book), who: 'radhe', lang: hi ? 'hi' : 'en', item: n, mood: 'loving and gentle, softly inviting' }); }
     const { text, lang } = textOf(l, hi);

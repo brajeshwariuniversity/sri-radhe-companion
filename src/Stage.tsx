@@ -22,6 +22,7 @@ import { outLevel } from './audio';
 import { portrait, sceneArt, RADHE_FACES, faceFor, sceneKey } from './art';
 import { nameOf } from './voices';
 import { voiceKind, type Item } from './pastime';
+import { isBookKey, bookOf } from './library';
 
 function Petals() { // drifting lotus petals and golden fireflies, drawn on a canvas
   const ref = useRef<HTMLCanvasElement>(null);
@@ -99,13 +100,16 @@ function Camera({ src, face, onFace }: { src: string; face: [number, number] | n
   );
 }
 
-// your own chapter pictures (public/img/ch<N>_1.jpg, ch<N>_2.jpg) take turns; without them, the scene picture with the moving camera
+// your own chapter pictures (public/img/gl_ch<N>_1.jpg … gl_ch<N>_10.jpg) take turns every 20 s; without them, the scene picture with the moving camera
+function ownPictures(prefix: string, ch: number, set: (f: (o: string[]) => string[]) => void, alive: () => boolean) {
+  for (let k = 1; k <= 10; k++) { const src = `./img/${prefix}ch${ch}_${k}.jpg`; const im = new Image(); im.onload = () => alive() && set((o) => [...o, src].sort((x, y) => x.localeCompare(y, undefined, { numeric: true }))); im.src = src; } // bounds: 10 pictures a chapter
+}
 function ChapterStill({ ch, period, face }: { ch: number; period: string; face: [number, number] | null }) {
   const [own, setOwn] = useState<string[]>([]);
   const [n, setN] = useState(0);
   useEffect(() => {
     let live = true; setOwn([]);
-    [1, 2, 3].forEach((k) => { const src = `./img/ch${ch}_${k}.jpg`; const im = new Image(); im.onload = () => live && setOwn((o) => [...o, src].sort()); im.src = src; });
+    ownPictures('gl_', ch, setOwn, () => live);
     return () => { live = false; };
   }, [ch]);
   useEffect(() => { const t = setInterval(() => setN((x) => x + 1), 20000); return () => clearInterval(t); }, []);
@@ -115,8 +119,9 @@ function ChapterStill({ ch, period, face }: { ch: number; period: string; face: 
 
 export function PastimeStage({ item, period, hi }: { item: Item; period: string; hi: boolean }) {
   const l = item.line;
-  const narr = !l.k || l.k === 'nar' || l.k === 'verse' || ['vrinda', 'narrator', 'unnamed'].includes(l.who);
-  const who = narr ? 'vrinda' : l.who;
+  const narr = !l.k || l.k === 'nar' || l.k === 'verse' || ['narrator', 'unnamed'].includes(l.who);
+  const narrator = (isBookKey(period) && bookOf(period)?.narrator) || 'kasturi'; // Govinda-līlāmṛta: Kastūrī Mañjarī, the author
+  const who = narr ? narrator : l.who;
   const scene = sceneKey(item.ch);
   const face = narr ? null : faceFor(scene, who);
   const ring = useRef<HTMLDivElement>(null);
@@ -130,11 +135,21 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
       {/* speaker at the top left; the words are shown above the buttons (Companion), never behind them */}
       <div className="absolute left-3 top-12 md:left-5 md:top-14 flex items-center gap-2 max-w-[85%]">
         {!face && <div ref={ring} className="rounded-full transition-transform duration-75 shrink-0"><Medallion who={who} hi={hi} /></div>}
-        <span className="rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{narr ? (hi ? 'वृन्दा-देवी' : 'Vṛndā-devī') : nameOf(who, hi)}</span>
+        <span className="rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{nameOf(who, hi)}</span>
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${voiceKind === 'live' ? 'bg-emerald-600/80 text-white' : 'bg-amber-500/90 text-black'}`}>{voiceKind === 'live' ? (hi ? 'Google आवाज़' : 'Google voice') : (hi ? 'बैकअप आवाज़' : 'Backup voice')}</span>
       </div>
     </div>
   );
+}
+
+// the other books: your pictures public/img/<initials>_ch<N>_1.jpg (vk_, sk_, gd_) … _10.jpg take turns; without them, Śrī Rādhe's stage
+export function BookStage({ book, ch, period }: { book: string; ch: number; period: string }) {
+  const [own, setOwn] = useState<string[]>([]);
+  const [n, setN] = useState(0);
+  useEffect(() => { let live = true; setOwn([]); ownPictures(book.split('-').map((w) => w[0] || '').join('') + '_', ch, setOwn, () => live); /* vilapa-kusumanjali → vk_ */ return () => { live = false; }; }, [book, ch]);
+  useEffect(() => { const t = setInterval(() => setN((x) => x + 1), 20000); return () => clearInterval(t); }, []);
+  if (!own.length) return <RadheStage period={period} words="" awake />;
+  return <div className="absolute inset-0"><Camera src={own[n % own.length]} face={null} onFace={false} /></div>;
 }
 
 // Śrī Rādhe speaking to you from Goloka

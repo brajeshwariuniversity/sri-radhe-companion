@@ -2,7 +2,8 @@
 // the laptop app hears it at once and does it, speaking through the laptop speakers.
 import { supabase } from './supabase';
 import { isElectron } from './store';
-import { voiceBusy } from './audio';
+import { voiceBusy, micRunning, restartMic } from './audio';
+import { micRedirect, phoneAudio } from './live';
 
 export type RemoteCmd = 'open' | 'say' | 'pastime' | 'pause' | 'stopall' | 'resume' | 'talk' | 'back' | 'music' | 'reply' | 'discuss' | 'dsay' | 'dstop';
 type Row = { id: number; cmd: RemoteCmd; arg: string | null; created_at: string; done_at: string | null };
@@ -73,7 +74,33 @@ export function startRemote(run: (cmd: RemoteCmd, arg: string) => Promise<void> 
   // commands sent in the last 3 minutes that were waiting (e.g. while the app was opening)
   supabase.from('remote_commands').select('*').is('done_at', null).gte('created_at', new Date(Date.now() - 3 * 60 * 1000).toISOString()).order('id')
     .then(({ data, error }) => { if (error) console.warn('remote: table missing? run supabase/remote.sql', error.message); for (const r of (data || []) as Row[]) handle(r); });
+  // live talk from the phone: its microphone sound comes on a private-named channel of this account
+  supabase.auth.getUser().then(({ data }) => {
+    const uid = data.user?.id; if (!uid) return;
+    let opened = false;
+    supabase.channel(`sr-mic-${uid}`).on('broadcast', { event: 'mic' }, (p: any) => {
+      const a = String(p.payload?.a || ''); if (!a || a.length > 40000) return; // bounds: one short piece of sound
+      phoneAt = Date.now();
+      if (waiting) { if (!opened) { opened = true; helper.show(); } return; } // hidden helper: your voice opens the app
+      phoneAudio(a, Number(p.payload?.l) || 0);
+    }).subscribe((st) => console.info('phone microphone channel', st));
+  });
   supabase.channel('remote-commands')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'remote_commands' }, (p: any) => handle(p.new as Row))
     .subscribe((st) => console.info('remote listener', st));
+}
+
+// phone side: talk live — this phone's microphone goes straight to Śrī Rādhe on the laptop
+export async function startPhoneMic(onLevel: (l: number) => void): Promise<(() => void) | string> {
+  const { data } = await supabase.auth.getUser();
+  const uid = data.user?.id; if (!uid) return 'not signed in';
+  if (!micRunning()) { const e = await restartMic(); if (e) return e; }
+  const ch = supabase.channel(`sr-mic-${uid}`);
+  await new Promise<void>((res) => { const t = setTimeout(res, 5000); ch.subscribe((st) => { if (st === 'SUBSCRIBED') { clearTimeout(t); res(); } }); });
+  let sent = 0;
+  micRedirect((b64, level) => {
+    onLevel(level);
+    ch.send({ type: 'broadcast', event: 'mic', payload: { a: b64, l: level } }).catch(() => { if (sent++ % 50 === 0) console.warn('phone mic send failed'); });
+  });
+  return () => { micRedirect(null); onLevel(0); supabase.removeChannel(ch); };
 }

@@ -25,7 +25,7 @@ export const FACES: Record<string, Faces> = {
   sc_couple: { krsna: [0.44, 0.3], radhe: [0.67, 0.52] },
   sc_friends: { subala: [0.3, 0.4], madhumangala: [0.3, 0.4], sakhas: [0.3, 0.4], krsna: [0.55, 0.4] },
 };
-const SAKHIS = ['lalita', 'visakha', 'citra', 'campakalata', 'tungavidya', 'indulekha', 'rangadevi', 'sudevi', 'rupa', 'tulasi', 'kundalata', 'vrinda', 'sakhis', 'nandimukhi', 'dhanistha'];
+const SAKHIS = ['lalita', 'visakha', 'citra', 'campakalata', 'tungavidya', 'indulekha', 'rangadevi', 'sudevi', 'rupa', 'tulasi', 'kundalata', 'vrinda', 'kasturi', 'sakhis', 'nandimukhi', 'dhanistha'];
 // the face to look at for a speaker in this scene; other sakhīs borrow a sakhī face; null = wide shot
 export function faceFor(scene: string, who: string): [number, number] | null {
   const f = FACES[scene]; if (!f) return null;

@@ -2,7 +2,7 @@
 // Everything is heard through the laptop speakers; this phone stays silent while the remote is open.
 import React, { useEffect, useRef, useState } from 'react';
 import { useSettings } from './store';
-import { sendRemote, watchChat, type RemoteCmd, type ChatRow } from './remote';
+import { sendRemote, watchChat, startPhoneMic, type RemoteCmd, type ChatRow } from './remote';
 import { TALK_GROUPS } from './castlive';
 import { nameOf } from './voices';
 import { BOOKS } from './library';
@@ -27,6 +27,19 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
   }
   const rec = useRef<any>(null);
   const [chat, setChat] = useState<ChatRow[]>([]);
+  const [liveOn, setLiveOn] = useState(false);
+  const [lvl, setLvl] = useState(0);
+  const stopLive = useRef<(() => void) | null>(null);
+  useEffect(() => () => { stopLive.current?.(); }, []);
+  async function toggleLive() {
+    if (liveOn) { stopLive.current?.(); stopLive.current = null; setLiveOn(false); setNote(''); return; }
+    setNote(hi ? 'जोड़ रहे हैं…' : 'Connecting…');
+    sendRemote('open').catch(() => {}); // the laptop app opens (or wakes) and listens
+    const r = await startPhoneMic((l) => setLvl(l));
+    if (typeof r === 'string') { setNote((hi ? 'माइक नहीं चला: ' : 'Microphone failed: ') + r); return; }
+    stopLive.current = r; setLiveOn(true);
+    setNote(hi ? 'अब बोलो — लैपटॉप वाली श्री राधे सीधे सुन रही हैं और लैपटॉप से जवाब देंगी।' : 'Speak now — Śrī Rādhe on the laptop hears you directly and answers from the laptop.');
+  }
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => watchChat(setChat), []);
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [chat]);
@@ -69,6 +82,12 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
         <p className="text-sm text-[#7A5A6E] mb-3">{hi ? 'यहाँ से जो कहोगे, लैपटॉप वाली श्री राधे उसे करेंगी और लैपटॉप के स्पीकर से बोलेंगी।' : 'What you send here, Śrī Rādhe on the laptop does — speaking through the laptop speakers.'}</p>
         <div className="flex flex-wrap gap-2 mb-4">
           <B c="open" main>💻 {hi ? 'लैपटॉप पर ऐप खोलो' : 'Open the app on the laptop'}</B>
+        </div>
+        <div className="bg-white rounded-2xl p-3 mb-4 text-center">
+          <button onClick={toggleLive} className={`w-full rounded-2xl py-4 text-xl font-bold border-2 border-[#D9127F] ${liveOn ? 'bg-[#D9127F] text-white' : 'bg-white text-[#D9127F]'}`}>
+            {liveOn ? (hi ? '🔴 लाइव बात चल रही है — बन्द करो' : '🔴 Talking live — tap to stop') : (hi ? '🎙 फ़ोन से सीधे बात करो (लाइव)' : '🎙 Talk live through the phone')}</button>
+          {liveOn && <div className="h-2 rounded-full bg-[#FCE4F1] mt-2 overflow-hidden"><div className="h-full bg-[#D9127F] transition-all" style={{ width: `${Math.min(100, lvl * 1500)}%` }} /></div>}
+          <p className="text-xs text-[#7A5A6E] mt-2">{hi ? 'फ़ोन माइक की तरह काम करेगा: तुम जो बोलोगे, लैपटॉप वाली श्री राधे (या जिससे तुम बात कर रहे हो) उसी समय सुनेंगी और लैपटॉप से बोलेंगी।' : 'The phone works as a microphone: what you say, Śrī Rādhe on the laptop (or whoever you are talking with) hears at once and answers from the laptop.'}</p>
         </div>
         <div className="bg-white rounded-2xl p-3 mb-4">
           <p className="font-semibold text-[#3A1630] mb-2">{hi ? 'श्री राधे से कहो या पूछो' : 'Say or ask Śrī Rādhe'}</p>

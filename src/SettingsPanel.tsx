@@ -9,7 +9,7 @@ import { helper } from './remote';
 import { sleepNow, languageChanged, nameChanged } from './live';
 import { toMin } from './kala';
 
-const MAIN = ['radhe', 'vrinda', 'lalita', 'visakha', 'citra', 'indulekha', 'campakalata', 'rangadevi', 'tungavidya', 'sudevi', 'rupa', 'rati', 'tulasi', 'dhanistha', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
+const MAIN = ['radhe', 'kasturi', 'vrinda', 'lalita', 'visakha', 'citra', 'indulekha', 'campakalata', 'rangadevi', 'tungavidya', 'sudevi', 'rupa', 'rati', 'tulasi', 'dhanistha', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
 
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
@@ -113,9 +113,9 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         <Card title={hi ? 'वह स्वयं कब बात करें' : 'When she speaks first'}>
           <label className="flex items-center justify-between py-1"><span>{hi ? 'इस डिवाइस पर स्वयं बात करें' : 'Speaks first on this device'}</span>
             <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.proactive} onChange={(e) => setSettings((x) => ({ ...x, proactive: e.target.checked }))} /></label>
-          {time(hi ? 'नाश्ता' : 'Breakfast', s.meals.breakfast, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, breakfast: v } })))}
-          {time(hi ? 'दोपहर का खाना' : 'Lunch', s.meals.lunch, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, lunch: v } })))}
-          {time(hi ? 'रात का खाना' : 'Dinner', s.meals.dinner, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, dinner: v } })))}
+          {time(hi ? 'सुबह का प्रसाद' : 'Morning prasādam', s.meals.breakfast, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, breakfast: v } })))}
+          {time(hi ? 'दोपहर का प्रसाद' : 'Midday prasādam', s.meals.lunch, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, lunch: v } })))}
+          {time(hi ? 'रात का प्रसाद' : 'Evening prasādam', s.meals.dinner, (v) => setSettings((x) => ({ ...x, meals: { ...x.meals, dinner: v } })))}
           {time(hi ? 'शान्त समय से' : 'Quiet from', s.quiet.from, (v) => setSettings((x) => ({ ...x, quiet: { ...x.quiet, from: v } })))}
           {time(hi ? 'शान्त समय तक' : 'Quiet until', s.quiet.to, (v) => setSettings((x) => ({ ...x, quiet: { ...x.quiet, to: v } })))}
           {num(hi ? 'चुप्पी के इतने घण्टे बाद हाल पूछें' : 'Check on me after hours of silence', s.careHours, 0.5, 12, 0.5, (v) => setSettings((x) => ({ ...x, careHours: v })))}

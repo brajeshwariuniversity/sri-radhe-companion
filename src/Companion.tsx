@@ -7,6 +7,7 @@ import { nameOf } from './voices';
 import { portrait } from './art';
 import { Book } from './Book';
 import { isBookKey, bookOf } from './library';
+import { fastingNow, mealNow, ateToday } from './care';
 import { startScheduler } from './scheduler';
 import { startMusic } from './music';
 import { voiceKind } from './pastime';
@@ -14,7 +15,7 @@ import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './au
 import { useSettings, setSettings, getSettings, isElectron, kv, myName } from './store';
 import { kalaAt } from './kala';
 import { SettingsPanel } from './SettingsPanel';
-import { PastimeStage, RadheStage } from './Stage';
+import { PastimeStage, RadheStage, BookStage } from './Stage';
 
 const useUi = () => useSyncExternalStore(subscribe, () => ui.state + '|' + ui.talk.length + '|' + (ui.talk[ui.talk.length - 1]?.text.length || 0) + '|' + (ui.line ? ui.line.ch + ':' + ui.line.i : '') + '|' + ui.error + '|' + isMuted() + '|' + ui.char + '|' + ui.paused + '|' + voiceKind);
 
@@ -29,9 +30,9 @@ export function Companion() {
   const k = kalaAt();
   const show = (v: 'goloka' | 'talk') => { setView(v); kv.set('view', v); };
 
-  const GREET = '[EVENT: Rasika has just opened the app and come to you. Greet her at once, lovingly and playfully from Goloka, ask how she is, and whether she has eaten.]';
+  const GREET = () => `[EVENT: Rasika has just opened the app and come to you. Greet her at once, lovingly and playfully from Goloka, and ask how she is. ${fastingNow() ? 'She is fasting today: do not ask about food; bless her fast.' : `If you ask about food, ask only about her ${mealNow()}${ateToday(mealNow()) ? ' — no, she already had it, so do not ask' : ''}.`}]`;
   const lastGreet = useRef(0);
-  const greet = () => { lastGreet.current = Date.now(); wake(GREET); };
+  const greet = () => { lastGreet.current = Date.now(); wake(GREET()); };
   const began = useRef(false);
   async function begin() {
     if (began.current) return; // bounds: one start per app run
@@ -175,7 +176,7 @@ export function Companion() {
       {tapCover}
       {ui.state === 'pastime' && ui.line
         ? (isBookKey(ui.period)
-          ? <RadheStage period={k.k} words="" awake />
+          ? <BookStage book={bookOf(ui.period)?.id || ''} ch={ui.line?.ch || 1} period={k.k} />
           : <PastimeStage item={ui.line} period={ui.period} hi={hi} />)
         : ui.state === 'char'
           ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(./img/k_${k.k}.jpg)` }}>

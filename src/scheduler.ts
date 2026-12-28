@@ -3,6 +3,7 @@ import { supabase } from './supabase';
 import { getSettings, kv } from './store';
 import { KALAS, kalaAt, mins, toMin, inRange, hm } from './kala';
 import { wake, lastTalk, ui, isSuspended } from './live';
+import { fastingNow, ateToday, careNote } from './care';
 
 const today = () => new Date().toDateString();
 function once(key: string) { // true the first time a key is seen today
@@ -11,7 +12,7 @@ function once(key: string) { // true the first time a key is seen today
   if (f.k.includes(key)) return false;
   f.k.push(key); kv.set('fired', f); return true;
 }
-const MEALS: [keyof ReturnType<typeof getSettings>['meals'], string, string][] = [['breakfast', 'breakfast', 'नाश्ता'], ['lunch', 'lunch', 'दोपहर का खाना'], ['dinner', 'dinner', 'रात का खाना']];
+const MEALS: [keyof ReturnType<typeof getSettings>['meals'], string, string][] = [['breakfast', 'morning prasādam', 'सुबह का प्रसाद'], ['lunch', 'midday prasādam', 'दोपहर का प्रसाद'], ['dinner', 'evening prasādam', 'रात का प्रसाद']];
 
 async function tick() {
   if (ui.state === 'off' || isSuspended()) return; // only while the app is open
@@ -37,7 +38,8 @@ async function tick() {
   }
   for (const [key, en, hiName] of MEALS) {
     if (near(toMin(s.meals[key])) && once('meal:' + key)) {
-      return wake(`[EVENT: It is ${en} time (${s.meals[key]}). First recall what she already told you today (lines marked TODAY and your recent conversation). If she already said she ate, or that she is fasting, do NOT ask again — say one fitting loving sentence instead (for a fast: encourage her). Otherwise ask lovingly and teasingly whether she has had her ${en} (${hiName}) and what she ate, and remember her answer.]`);
+      if (fastingNow() || ateToday(key)) { console.info('meal check skipped', key, fastingNow() ? 'fasting' : 'already ate'); continue; }
+      return wake(`[EVENT: It is ${en} time (${s.meals[key]}). ${careNote()} First recall what she already told you today (lines marked TODAY and your recent conversation). If she already said she has honoured it, or that she is fasting, do NOT ask again — say one fitting loving sentence instead (for a fast: encourage her). Otherwise ask lovingly and teasingly whether she has honoured her ${en} ("${hiName} पाया?") — say प्रसाद, never खाना — and remember her answer.]`);
     }
   }
   const idleH = (Date.now() - lastTalk) / 3600000;
@@ -47,7 +49,7 @@ async function tick() {
     return wake(`[EVENT: It is ${hm(m)}, during the ${k.en} period. Tell Rasika lovingly that the pastime is going on in Goloka right now, and call play_pastime with from "now". Do not tell it yourself.]`);
   }
   if (idleH >= s.careHours && m >= 8 * 60 && m < 22 * 60 && once('care:' + Math.floor(m / (s.careHours * 60)))) {
-    return wake('[EVENT: You have not talked for a while. Check on Rasika lovingly: how is she, what is she doing. Do not ask anything she already answered today (lines marked TODAY and your recent conversation) — for example, do not ask about eating if she is fasting or has eaten. One or two sentences.]');
+    return wake('[EVENT: You have not talked for a while. Check on Rasika lovingly: how is she, what is she doing. Do not ask anything she already answered today (lines marked TODAY and your recent conversation) — for example, do not ask about eating if she is fasting or has eaten. ' + careNote() + ' One or two sentences.]');
   }
 }
 

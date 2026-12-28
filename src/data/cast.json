@@ -112,8 +112,8 @@
   "g": "f"
  },
  "rati": {
-  "en": "Rati Mañjarī",
-  "hi": "रति मंजरी",
+  "en": "Rati Mañjarī (Tulasī)",
+  "hi": "रति मंजरी (तुलसी)",
   "g": "f"
  },
  "kundalata": {
@@ -234,6 +234,86 @@
  "tulasi": {
   "en": "Tulasī",
   "hi": "तुलसी",
+  "g": "f"
+ },
+ "kasturi": {
+  "en": "Kastūrī Mañjarī (Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī)",
+  "hi": "कस्तूरी मंजरी (श्रील कृष्णदास कविराज गोस्वामी)",
+  "g": "f"
+ },
+ "m_raga": {
+  "en": "Rāga Mañjarī",
+  "hi": "राग मंजरी",
+  "g": "f"
+ },
+ "m_lavanga": {
+  "en": "Lavaṅga Mañjarī",
+  "hi": "लवंग मंजरी",
+  "g": "f"
+ },
+ "m_guna": {
+  "en": "Guṇa Mañjarī",
+  "hi": "गुण मंजरी",
+  "g": "f"
+ },
+ "m_rasa": {
+  "en": "Rasa Mañjarī",
+  "hi": "रस मंजरी",
+  "g": "f"
+ },
+ "m_vilasa": {
+  "en": "Vilāsa Mañjarī",
+  "hi": "विलास मंजरी",
+  "g": "f"
+ },
+ "m_prema": {
+  "en": "Prema Mañjarī",
+  "hi": "प्रेम मंजरी",
+  "g": "f"
+ },
+ "m_mani": {
+  "en": "Maṇi Mañjarī",
+  "hi": "मणि मंजरी",
+  "g": "f"
+ },
+ "m_suvarna": {
+  "en": "Suvarṇa Mañjarī",
+  "hi": "सुवर्ण मंजरी",
+  "g": "f"
+ },
+ "m_kama": {
+  "en": "Kāma Mañjarī",
+  "hi": "काम मंजरी",
+  "g": "f"
+ },
+ "m_ratna": {
+  "en": "Ratna Mañjarī",
+  "hi": "रत्न मंजरी",
+  "g": "f"
+ },
+ "m_gandha": {
+  "en": "Gandha Mañjarī",
+  "hi": "गन्ध मंजरी",
+  "g": "f"
+ },
+ "m_netra": {
+  "en": "Netra Mañjarī",
+  "hi": "नेत्र मंजरी",
+  "g": "f"
+ },
+ "m_padma": {
+  "en": "Padma Mañjarī",
+  "hi": "पद्म मंजरी",
+  "g": "f"
+ },
+ "m_lila": {
+  "en": "Līlā Mañjarī",
+  "hi": "लीला मंजरी",
+  "g": "f"
+ },
+ "m_hema": {
+  "en": "Hema Mañjarī",
+  "hi": "हेम मंजरी",
   "g": "f"
  }
 }

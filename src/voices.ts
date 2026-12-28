@@ -4,9 +4,10 @@ export const CAST = cast as unknown as Record<string, { en: string; hi: string; 
 
 // Gemini voices: every one speaks Hindi. Defaults give each main character her own voice.
 const DEFAULTS: Record<string, string> = {
-  radhe: 'Sulafat', vrinda: 'Vindemiatrix', narrator: 'Charon', lalita: 'Leda', visakha: 'Achernar', rupa: 'Despina',
+  radhe: 'Sulafat', kasturi: 'Vindemiatrix', vrinda: 'Gacrux', narrator: 'Charon', lalita: 'Leda', visakha: 'Achernar', rupa: 'Despina',
   tulasi: 'Autonoe', citra: 'Kore', campakalata: 'Callirrhoe', tungavidya: 'Erinome', indulekha: 'Laomedeia',
   rangadevi: 'Pulcherrima', sudevi: 'Aoede', kundalata: 'Zephyr', nandimukhi: 'Gacrux', yasoda: 'Sadachbia',
+  m_raga: 'Laomedeia', m_lavanga: 'Erinome', m_guna: 'Callirrhoe', m_rasa: 'Kore', m_vilasa: 'Zephyr', m_prema: 'Achernar', m_mani: 'Pulcherrima', m_suvarna: 'Gacrux', m_kama: 'Autonoe', m_ratna: 'Despina', m_gandha: 'Aoede', m_netra: 'Leda', m_padma: 'Vindemiatrix', m_lila: 'Sulafat', m_hema: 'Erinome',
   rasika: 'Leda', krsna: 'Orus', madhumangala: 'Puck', subala: 'Achird', balarama: 'Iapetus', nanda: 'Algenib',
 };
 export const TONES_F: [string, string, string][] = [['गर्म', 'Warm', 'Sulafat'], ['कोमल', 'Soft', 'Achernar'], ['सौम्य', 'Gentle', 'Vindemiatrix'], ['युवा', 'Youthful', 'Leda'], ['मधुर', 'Smooth', 'Despina']];

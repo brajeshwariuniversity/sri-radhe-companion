@@ -3,14 +3,15 @@
 import { Type } from '@google/genai';
 import { supabase } from './supabase';
 import { getSettings, kv } from './store';
-import { systemPrompt } from './prompt';
+import { systemPrompt, PERIOD_TIMES } from './prompt';
+import { noteSaid, careNote } from './care';
 import { voiceOf, nameOf, CAST } from './voices';
 import { setMicHandler, startMic, playPcm, flushVoice, voiceBusy, PHONE } from './audio';
-import { kalaAt, kalaOf, KEYS, type KalaKey } from './kala';
+import { kalaAt, kalaOf, KEYS, KALAS, hm, type KalaKey } from './kala';
 import { items, indexNow, savedPos, playSegment, stopPastime, passage, type Item } from './pastime';
 import { openLive, sendText as send, rateOf } from './livecore';
 import { talkSay, startTalk, talkAudio, endTalk, closeReaders, resolveWho, talkingWith } from './castlive';
-import { BOOKS, bookOf, findBook, isBookKey, lookUp, personInIndex } from './library';
+import { BOOKS, bookOf, findBook, isBookKey, lookUp, personInIndex, toLatin } from './library';
 
 export type State = 'off' | 'sleep' | 'connecting' | 'live' | 'pastime' | 'char';
 type Msg = { who: 'me' | 'her'; text: string; by?: string };
@@ -46,13 +47,31 @@ function replied() {
   const m = ui.talk[ui.talk.length - 1];
   if (m && m.who === 'her' && replyHook) { try { replyHook(m.text, m.by || 'radhe'); } catch (e: any) { console.warn('reply to phone failed', e?.message); } }
 }
+const fixWords = (s: string) => s.replace(/मांजरी/g, 'मंजरी').replace(/मांजरियाँ/g, 'मंजरियाँ').replace(/मांजरियों/g, 'मंजरियों').replace(/\bmaanjari/gi, 'manjari');
 function addTalk(who: 'me' | 'her', text: string, by = 'radhe') {
   const t = ui.talk.slice(-40);
   const lastMsg = t[t.length - 1];
   const join = lastMsg && lastMsg.who === who && (who === 'me' ? !turnDone || lastMsg.who === 'me' : lastMsg.by === by && !turnDone);
-  if (join) lastMsg.text += text; else t.push({ who, text, by });
+  if (join) lastMsg.text = fixWords(lastMsg.text + text); else t.push({ who, text: fixWords(text), by }); // whole words, also when they arrive in pieces
   turnDone = who === 'me'; // after you speak, her reply is a new bubble
   set({ talk: t });
+}
+// what she said about eating (a fast and until when, meals taken) is kept by the app, so it is never asked again
+let lastNoted = '';
+function noteLastSaid() {
+  const mine = [...ui.talk].reverse().find((m) => m.who === 'me');
+  if (!mine || mine.text === lastNoted) return;
+  lastNoted = mine.text;
+  try { if (noteSaid(mine.text) && session) session.sendClientContent({ turns: [{ role: 'user', parts: [{ text: `[EVENT: noted by the app — ${careNote()} Do not reply to this note.]` }] }], turnComplete: false }); }
+  catch (e: any) { console.warn('care note failed', e?.message); }
+}
+// "madhyahna lila kab", "मध्याह्न" → that period's times
+function periodIn(q: string): string | null {
+  const flat = toLatin(q).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+  const ALIAS: Record<string, string[]> = { nisanta: ['nishant', 'nisant'], pratah: ['prat', 'prath'], purvahna: ['purvah', 'poorvah', 'purvan'], madhyahna: ['madhyah', 'madhyan', 'madhyan'],
+    aparahna: ['aparah', 'aparan'], sayam: ['sayam', 'sayan', 'saayam'], pradosa: ['pradosh', 'prados'], ratri: ['ratri', 'raatri', 'night'] };
+  const k = KALAS.find((x) => flat.includes(x.k) || (ALIAS[x.k] || []).some((a) => flat.includes(a)) || q.includes(x.hi));
+  return k ? `${k.en} (${k.hi}): ${hm(k.from)} to ${hm(k.to)} (24-hour clock), as Govinda-līlāmṛta gives it. Tell her this time lovingly.` : null;
 }
 function saveRecent() {
   const r = ui.talk.slice(-16).map((m) => `${m.who === 'me' ? 'Rasika' : nameOf(m.by || 'radhe', false)}: ${m.text.trim().slice(0, 200)}`);
@@ -71,7 +90,7 @@ const TOOLS = [{ functionDeclarations: [
       from: { type: Type.STRING, enum: ['start', 'continue'], description: 'start = beginning of the chapter (or book); continue = where it last stopped' } }, required: ['book'] } },
   { name: 'talk_to_character', description: 'Hand Rasika over to a person of the pastimes (Kṛṣṇa, Lalitā, Viśākhā, Vṛndā, Rūpa Mañjarī, Madhumaṅgala, Subala, Yaśodā or anyone in the book) when she wants to talk with them or asks them something. They answer in their own voice. Say one short loving line first.',
     parameters: { type: Type.OBJECT, properties: { who: { type: Type.STRING, description: 'Name of the person, e.g. "Kṛṣṇa", "Lalitā"' }, question: { type: Type.STRING, description: 'Her question to them, in her words, if she asked one' } }, required: ['who'] } },
-  { name: 'look_up', description: 'Search all the books (Govinda-līlāmṛta, Gaṇoddeśa-dīpikā with its index of names, and the others) for any person, place, pastime, time or detail. Query: one to three key words in English letters.',
+  { name: 'look_up', description: 'Search all the books (Govinda-līlāmṛta, Gaṇoddeśa-dīpikā, Ujjvala-nīlamaṇi, Gaura-gaṇoddeśa-dīpikā, Smaraṇa-paddhati, Mañjarī Bhāva and the others) for any person, place, pastime, time or detail. Query: one to three key words in English letters. For who someone is (or was) in Gaura-līlā — the pastimes of Śrī Caitanya Mahāprabhu — add the word Gaura (e.g. "Rupa Manjari Gaura", "Lalita Gaura"); Gaura-gaṇoddeśa-dīpikā tells it. For the details of a mañjarī (her kuñja, age, complexion, dress, sevā, parents, husband, mantra, dhyāna and Gaura-līlā form) search her name, e.g. "Rupa Manjari" — Smaraṇa-paddhati tells them. For the eleven bhāvas of the siddha-deha (ekādaśa-bhāva) search "ekadasa bhava" — Smaraṇa-paddhati. For kinds and numbers of heroes, heroines, sakhīs, messengers, group leaders, bhāvas or rasa, search e.g. "heroine types" or "hero types" (Ujjvala-nīlamaṇi tells them) and give the total the book states, with how it is counted, in a few words.',
     parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING, description: 'e.g. "Lalitā", "Kṛṣṇa cows", "Rādhā father", "Kṛṣṇa parrot"' } }, required: ['query'] } },
   { name: 'remember', description: 'Save a short fact Rasika told you about herself.',
     parameters: { type: Type.OBJECT, properties: { fact: { type: Type.STRING } }, required: ['fact'] } },
@@ -138,7 +157,7 @@ function onMsg(m: any) {
   if (sc?.interrupted) flushVoice();
   if (sc?.inputTranscription?.text) { touch(); addTalk('me', sc.inputTranscription.text); }
   if (sc?.outputTranscription?.text && ui.state === 'live') { touch(); addTalk('her', sc.outputTranscription.text); }
-  if (sc?.turnComplete) { touch(); saveRecent(); replied(); turnDone = true; }
+  if (sc?.turnComplete) { touch(); saveRecent(); replied(); turnDone = true; noteLastSaid(); }
   if (m.toolCall?.functionCalls) tools(m.toolCall.functionCalls);
   if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) { handle = m.sessionResumptionUpdate.newHandle; handleLang = getSettings().lang; }
   if (m.goAway) console.info('live: server will close soon, resuming');
@@ -158,7 +177,7 @@ async function tools(calls: any[]) {
   for (const c of calls) {
     let result: any = { ok: true };
     try {
-      if (c.name === 'get_time') { const k = kalaAt(); result = { now: new Date().toString(), period: k.k }; }
+      if (c.name === 'get_time') { const k = kalaAt(); result = { now: new Date().toString(), period: k.k, periods: PERIOD_TIMES() }; }
       else if (c.name === 'get_scene_now') {
         const k = kalaAt(); const list = items(k.k); const at = list.length ? indexNow(k.k, list) : -1;
         const hi = getSettings().lang === 'hi';
@@ -173,7 +192,7 @@ async function tools(calls: any[]) {
         if (isNaN(+at)) result = { ok: false, error: 'bad date or time' };
         else { const { error } = await supabase.from('reminders').insert({ at: at.toISOString(), text: String(c.args?.text || '').slice(0, 200) }); result = error ? { ok: false, error: error.message } : { ok: true, at: at.toString() }; }
       } else if (c.name === 'play_pastime') { pastime = c.args || {}; result = { ok: true, note: 'Playing now. Stay silent until the app tells you it has finished.' }; }
-      else if (c.name === 'look_up') result = { found: lookUp(String(c.args?.query || ''), getSettings().lang === 'hi') };
+      else if (c.name === 'look_up') { const q = String(c.args?.query || ''); const per = periodIn(q); result = { ...(per ? { period_time: per } : {}), found: lookUp(q, getSettings().lang === 'hi') }; }
       else if (c.name === 'read_book') {
         const b = findBook(String(c.args?.book || ''));
         if (!b) result = { ok: false, error: `No such book. Books here: ${BOOKS.map((x) => x.title).join(', ') || 'none yet'}` };
@@ -242,12 +261,12 @@ export async function discussStart(arg: string) {
   if (ui.state === 'char') { endTalk(); set({ state: session ? 'live' : 'sleep', char: '' }); }
   if (ui.state === 'pastime') { handedOver = true; stopPastime(); while (ui.state === 'pastime') await new Promise((r) => setTimeout(r, 100)); }
   touch(); addTalk('me', `📱 ${book || ''}${topic ? ' · ' + topic : ''}`, 'radhe');
-  await wake(`[Rasika Mañjarī has come to discuss ${book ? 'the book ' + book : 'the holy books'}${topic ? ' — about: ' + topic : ''} with you, to learn from you. Her words arrive as messages marked "Rasika Mañjarī says". For this discussion: answer each in one to three sentences, lovingly, as her teacher and friend; call look_up first for every detail and answer only from the books; sometimes ask her a question back to see what she understood. Do not start a reading or call other tools. Now welcome her in one short sentence and invite her question.]`);
+  await wake(`[Rasika (रसिका) has come to discuss ${book ? 'the book ' + book : 'the holy books'}${topic ? ' — about: ' + topic : ''} with you, to learn from you. Her words arrive as messages marked "Rasika says". Always call her only "Rasika" (रसिका) — never "Rasika Mañjarī" (रसिका मंजरी). For this discussion: she is always the student and you are her teacher: answer each question in one to three sentences, lovingly; call look_up first for every detail, answer only from the books and say which book it is from (for kinds of heroes, heroines, sakhīs, bhāvas → Ujjvala-nīlamaṇi; for a mañjarī's details or the eleven bhāvas (ekādaśa-bhāva) of the siddha-deha → Smaraṇa-paddhati; for who someone is in Gaura-līlā → Gaura-gaṇoddeśa-dīpikā); sometimes ask her a small question back to see what she understood. Do not start a reading or call other tools. Now welcome her in one short sentence and invite her question.]`);
 }
 export async function discussSay(text: string) {
   if (suspended || !text.trim()) return;
   touch(); addTalk('me', '📱 ' + text, 'radhe');
-  await wake(`[Rasika Mañjarī says: "${text}". Answer her aloud in one to three sentences from the books (look_up first); you may ask her a question back.]`);
+  await wake(`[Rasika says: "${text}". Answer her aloud, calling her only "Rasika" (रसिका) if you name her, in one to three sentences from the books (look_up first); you may ask her a question back.]`);
 }
 export function discussStop() { console.info('discussion with Rasika phone ended'); }
 // what she says on her phone (phone remote): to whoever she is with, answered aloud on the laptop
@@ -286,7 +305,7 @@ export async function talkTo(who: string, question = '') {
     : `[Rasika has come to talk with you. Greet her lovingly in one or two sentences${hi ? ' in Hindi' : ''}, and ask what she would like to know.]`;
   const err = await startTalk(who, passage(k, at), opener, {
     onText: (w, t) => { touch(); addTalk(w, t, w === 'her' ? who : 'radhe'); },
-    onTurn: () => { replied(); turnDone = true; },
+    onTurn: () => { replied(); turnDone = true; try { const mine = [...ui.talk].reverse().find((m) => m.who === 'me'); if (mine && mine.text !== lastNoted) { lastNoted = mine.text; noteSaid(mine.text); } } catch (e: any) { console.warn('care note failed', e?.message); } },
     onEnd: (next) => backFromTalk(who, next),
     onSwitch: (name, q) => { // she asked the person she is talking with for someone else
       const other = findPerson(name);
@@ -314,12 +333,20 @@ export function leaveCharacter(next: 'radhe' | 'continue_reading' = 'radhe') {
 }
 
 // your voice → whoever you are talking with; your voice wakes her; speaking over the book pauses it so you can ask
-function onMic(b64: string, level: number) {
+// phone remote: the phone's microphone can be sent to the laptop instead (live talk from the phone)
+let redirect: ((b64: string, level: number) => void) | null = null;
+export function micRedirect(fn: ((b64: string, level: number) => void) | null) { redirect = fn; if (fn) setMicHandler(onMic); }
+// laptop: your voice from the phone arrives here and is heard exactly like the laptop microphone
+let phoneAudioAt = 0;
+export function phoneAudio(b64: string, level: number) { phoneAudioAt = Date.now(); onMic(b64, level, true); }
+function onMic(b64: string, level: number, fromPhone = false) {
+  if (redirect && !fromPhone) { redirect(b64, level); return; } // this phone is a remote microphone now
+  if (!fromPhone && Date.now() - phoneAudioAt < 1500) return; // while you speak from the phone, the laptop microphone rests (no mixed sound)
   ui.micLevel = level;
   const th = getSettings().sensitivity;
-  if (micMuted || suspended || ui.state === 'off') return;
+  if ((micMuted && !fromPhone) || suspended || ui.state === 'off') return;
   // phones: their speaker leaks into the microphone, so while a voice is playing the mic is not sent (else she hears herself and stops)
-  if (PHONE && voiceBusy()) return; // shortcut: on phones you cannot interrupt a voice mid-sentence; wait, or tap ■ during the book
+  if (PHONE && voiceBusy() && !fromPhone) return; // shortcut: on phones you cannot interrupt a voice mid-sentence; wait, or tap ■ during the book
   if (ui.state === 'char') { talkAudio(b64); if (level > th) touch(); return; }
   if (ui.state === 'live' && session) { sendAudio(b64); if (level > th) touch(); return; }
   if (ui.state === 'connecting') { preroll.push(b64); if (preroll.length > 80) preroll.shift(); return; } // bounds: 8 s of your words
