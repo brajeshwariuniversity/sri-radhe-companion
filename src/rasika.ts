@@ -9,6 +9,7 @@ import { lookUp } from './library';
 import { VOWS } from './care';
 import { supabase } from './supabase';
 import { voiceOf } from './voices';
+import { sayAloud } from './backlive';
 
 export const EXCHANGES = 10; // bounds: one discussion
 type Status = (s: { state: 'off' | 'connecting' | 'talking' | 'waiting' | 'done'; turn: number; note?: string }) => void;
@@ -59,9 +60,10 @@ function onReply(text: string) {
   }, 1500);
 }
 
+let gotAudio = false; // this turn of Rasika's had sound
 export async function startDiscussion(topic: string, book: string, onStatus: Status): Promise<void> {
   if (alive) return;
-  status = onStatus; alive = true; turn = 0; heard = ''; pending = []; topicNow = topic; bookNow = book;
+  status = onStatus; alive = true; gotAudio = false; turn = 0; heard = ''; pending = []; topicNow = topic; bookNow = book;
   outCtx(); // started by your tap, so sound is allowed
   status({ state: 'connecting', turn });
   // the laptop's answers
@@ -78,7 +80,7 @@ export async function startDiscussion(topic: string, book: string, onStatus: Sta
       onMessage: (m) => {
         if (!alive) return;
         const sc = m.serverContent;
-        for (const p of sc?.modelTurn?.parts || []) if (p.inlineData?.data) playPcm(p.inlineData.data, rateOf(p.inlineData.mimeType));
+        for (const p of sc?.modelTurn?.parts || []) if (p.inlineData?.data) { gotAudio = true; playPcm(p.inlineData.data, rateOf(p.inlineData.mimeType)); }
         if (sc?.outputTranscription?.text) heard += sc.outputTranscription.text;
         const look = m.toolCall?.functionCalls?.filter((c: any) => c.name === 'look_up') || [];
         if (look.length) {
@@ -87,9 +89,11 @@ export async function startDiscussion(topic: string, book: string, onStatus: Sta
         }
         if (sc?.turnComplete && heard.trim()) {
           const words = heard.trim(); heard = '';
+          const silent = !gotAudio; gotAudio = false;
+          if (silent) console.warn('rasika: words came without sound — speaking them in the backup voice');
           turn++;
           // her words go to the laptop only after she has finished speaking here, so they never talk over each other
-          drained().then(() => {
+          (silent ? sayAloud(words, voiceOf('rasika')).then(() => drained()) : drained()).then(() => {
             if (!alive) return;
             if (turn > EXCHANGES) { send('dsay', words).then(() => { status({ state: 'done', turn: EXCHANGES }); stopDiscussion(true); status({ state: 'done', turn: EXCHANGES }); }); return; } // her loving goodbye reaches Śrī Rādhe too
             status({ state: 'waiting', turn });

@@ -132,9 +132,9 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
       <ClipLoop names={[1, 2, 3].map((n) => `./video/ch${item.ch}_${n}.mp4`)} fallback={<ChapterStill ch={item.ch} period={period} face={face} />} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 pointer-events-none" />
       <Petals />
-      <div className="absolute top-3 left-0 right-0 text-center text-[#FFE7A8] font-semibold drop-shadow">{hi ? 'गोविन्द-लीलामृत' : 'Govinda-līlāmṛta'} · {item.ch} · {item.title}</div>
+      <div className="absolute top-14 inset-x-3 truncate text-center text-sm md:text-base text-[#FFE7A8] font-semibold drop-shadow">{hi ? 'गोविन्द-लीलामृत' : 'Govinda-līlāmṛta'} · {item.ch} · {item.title}</div>
       {/* speaker at the top left; the words are shown above the buttons (Companion), never behind them */}
-      <div className="absolute left-3 top-12 md:left-5 md:top-14 flex items-center gap-2 max-w-[85%]">
+      <div className="absolute left-3 top-24 md:left-5 md:top-24 flex flex-wrap items-center gap-2 max-w-[90%]">
         {!face && <div ref={ring} className="rounded-full transition-transform duration-75 shrink-0"><Medallion who={who} hi={hi} /></div>}
         <span className="rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{nameOf(who, hi).replace(/\s*[(（][^)）]*[)）]\s*/g, ' ').trim()}</span>
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${voiceKind === 'live' ? 'bg-emerald-600/80 text-white' : 'bg-amber-500/90 text-black'}`}>{voiceKind === 'live' ? (liveModel && !/3\.\d/.test(liveModel) ? (hi ? 'Google आवाज़ (पुराना मॉडल)' : 'Google voice (older model)') : (hi ? 'Google आवाज़' : 'Google voice')) : (hi ? 'बैकअप आवाज़' : 'Backup voice')}</span>

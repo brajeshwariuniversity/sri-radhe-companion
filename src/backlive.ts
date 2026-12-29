@@ -2,7 +2,7 @@
 // It looks like a live session to the rest of the app: your voice in → a normal Gemini model (chat function) → the backup voice (speak function) out.
 import { fn } from './supabase';
 import { getSettings } from './store';
-import { voiceBusy } from './audio';
+import { voiceBusy, playPcm } from './audio';
 
 type Opts = { voice: string; instruction: string; tools?: any[]; onMessage: (m: any) => void; onClose: (e: any) => void };
 type Part = Record<string, any>;
@@ -144,4 +144,18 @@ export class BackupSession {
       else console.warn('backup voice: not a WAV');
     }
   }
+}
+
+// speak text aloud on this device in the backup voice (used when a live answer came as words with no sound)
+export async function sayAloud(text: string, voice: string): Promise<boolean> {
+  const lang = getSettings().lang === 'hi' ? 'hi' : 'en';
+  let ok = false;
+  for (const t of pieces(text.replace(/[*_#`]/g, ''))) {
+    const { data, error } = await fn<{ audio: string }>('speak', { text: t, voice, lang, mood: 'warm, loving and natural' });
+    if (error || !data?.audio) { console.warn('sayAloud failed', error); continue; }
+    const w = wavToPcm(b64ToBytes(data.audio));
+    if (!w) { console.warn('sayAloud: not a WAV'); continue; }
+    playPcm(bytesToB64(w.pcm), w.rate); ok = true;
+  }
+  return ok;
 }

@@ -25,6 +25,7 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
     const topic = dTopic.trim() || (dBook === 'Govinda-līlāmṛta' ? (hi ? `अभी की लीला — ${k.hi}` : `the pastime of the time now — ${k.en}`) : '');
     startDiscussion(topic, dBook, (st) => setDState(st));
   }
+  const [micOff, setMicOff] = useState(false); // the laptop's mic, as this phone last set it
   const rec = useRef<any>(null);
   const [chat, setChat] = useState<ChatRow[]>([]);
   const [liveOn, setLiveOn] = useState(false);
@@ -82,6 +83,8 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
         <p className="text-sm text-[#7A5A6E] mb-3">{hi ? 'यहाँ से जो कहोगे, लैपटॉप वाली श्री राधे उसे करेंगी और लैपटॉप के स्पीकर से बोलेंगी।' : 'What you send here, Śrī Rādhe on the laptop does — speaking through the laptop speakers.'}</p>
         <div className="flex flex-wrap gap-2 mb-4">
           <B c="open" main>💻 {hi ? 'लैपटॉप पर ऐप खोलो' : 'Open the app on the laptop'}</B>
+          <B c="stopall" a="quit">✖ {hi ? 'लैपटॉप पर ऐप बन्द करो' : 'Close the app on the laptop'}</B>
+          <button disabled={busy} onClick={() => { const off = !micOff; setMicOff(off); go('pause', off ? 'mic-off' : 'mic-on', off ? (hi ? 'लैपटॉप का माइक बन्द' : 'Laptop mic off') : (hi ? 'लैपटॉप का माइक चालू' : 'Laptop mic on')); }} className={`rounded-full px-4 py-2 font-semibold border border-[#D9127F] disabled:opacity-50 ${micOff ? 'bg-[#D9127F] text-white' : 'bg-white text-[#D9127F]'}`}>{micOff ? (hi ? '🎙 माइक चालू करो' : '🎙 Mic on') : (hi ? '🔇 माइक बन्द करो' : '🔇 Mic off')}</button>
         </div>
         <div className="bg-white rounded-2xl p-3 mb-4 text-center">
           <button onClick={toggleLive} className={`w-full rounded-2xl py-4 text-xl font-bold border-2 border-[#D9127F] ${liveOn ? 'bg-[#D9127F] text-white' : 'bg-white text-[#D9127F]'}`}>

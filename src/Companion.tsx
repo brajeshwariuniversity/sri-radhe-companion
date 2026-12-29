@@ -82,6 +82,9 @@ export function Companion() {
   // commands from your phone (phone remote), done here on the laptop
   const remoteRun = useRef<(c: RemoteCmd, a: string) => Promise<void> | void>(() => {});
   remoteRun.current = async (c, a) => {
+    // shortcut: these ride on commands the remote_commands table already allows, so no Supabase change is needed
+    if (c === 'stopall' && a === 'quit') { stopAll(); setTimeout(() => window.close(), 800); return; } // closing the window quits (or waits hidden, if Phone remote is on)
+    if (c === 'pause' && (a === 'mic-off' || a === 'mic-on')) return setMuted(a === 'mic-off');
     if (c === 'stopall') return stopAll();
     if (c === 'resume') { if (isSuspended()) resume(); return; }
     if (c === 'dstop') return discussStop();
@@ -94,7 +97,13 @@ export function Companion() {
     if (c === 'dstop') return discussStop();
     if (c === 'pastime') return runPastime(kalaAt().k, 'now');
     if (c === 'pause') return stopNow();
-    if (c === 'back') return leaveCharacter('radhe');
+    if (c === 'back') { // from anywhere — a person, a reading or a discussion — back to Śrī Rādhe
+      if (ui.state === 'char') return leaveCharacter('radhe');
+      discussStop();
+      if (ui.state === 'pastime') { stopNow(); for (let i = 0; i < 50 && ui.state === 'pastime'; i++) await new Promise((r) => setTimeout(r, 100)); } // bounds: 5 s
+      setBook(false); show('talk');
+      return wake('[EVENT: Rasika asked from her phone to come back to you. Welcome her in one short loving sentence and ask what she would like.]');
+    }
     if (c === 'talk') { const who = findPerson(a); if (who) return talkTo(who); return wake(`[Rasika asked from her phone to talk with "${a}", but no such person is found in the books. Tell her lovingly.]`); }
   };
   const [people, setPeople] = useState(false);

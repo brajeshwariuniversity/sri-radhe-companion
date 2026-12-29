@@ -27,7 +27,16 @@ export const gender = (who: string) => (CAST[who]?.g === 'm' ? 'm' : 'f');
 export function voiceOf(who: string) {
   return getSettings().voices[who] || DEFAULTS[who] || (gender(who) === 'm' ? 'Iapetus' : 'Aoede');
 }
+// Hindi for the one-time speakers of Govinda-līlāmṛta, named only in English in the book
+const N_HI: Record<string, string> = {
+  'Durvāsā Muni': 'दुर्वासा मुनि', 'One carrier': 'एक वाहक', 'Another carrier': 'दूसरा वाहक', "Kṛṣṇa's parents": 'कृष्ण के माता-पिता',
+  'Kundalatā and Lalitā': 'कुन्दलता और ललिता', 'An astrologer': 'एक ज्योतिषी', 'Jyeṣṭhā': 'ज्येष्ठा', 'Kancanavalli': 'काञ्चनवल्ली',
+  'Candramukhī': 'चन्द्रमुखी', 'Campakavalli': 'चम्पकवल्ली', 'Campakavallī': 'चम्पकवल्ली', 'One sakhī': 'एक सखी', 'Another sakhī': 'दूसरी सखी',
+  'Kāñcanalatā': 'काञ्चनलता', 'Mādhavī': 'माधवी', 'Vāsantī': 'वासन्ती', 'Six seasons': 'छह ऋतुएँ', 'One young gopī': 'एक युवा गोपी',
+  'Śuka & Śārī': 'शुक और शारी', 'Rādhā & Kṛṣṇa': 'राधा और कृष्ण', 'Cows': 'गायें', 'Demigods': 'देवता', 'Mālatī': 'मालती',
+  'Cowherders': 'ग्वाले', 'Raktaka': 'रक्तक', 'Mālatī vines': 'मालती लताएँ',
+};
 export function nameOf(who: string, hi: boolean) {
-  if (who.startsWith('n:')) return who.slice(2);
+  if (who.startsWith('n:')) return (hi && N_HI[who.slice(2)]) || who.slice(2);
   return CAST[who]?.[hi ? 'hi' : 'en'] || who;
 }
