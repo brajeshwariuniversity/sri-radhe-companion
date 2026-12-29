@@ -22,6 +22,7 @@ import { outLevel } from './audio';
 import { portrait, sceneArt, RADHE_FACES, faceFor, sceneKey } from './art';
 import { nameOf } from './voices';
 import { voiceKind, type Item } from './pastime';
+import { liveModel } from './livecore';
 import { isBookKey, bookOf } from './library';
 
 function Petals() { // drifting lotus petals and golden fireflies, drawn on a canvas
@@ -135,8 +136,8 @@ export function PastimeStage({ item, period, hi }: { item: Item; period: string;
       {/* speaker at the top left; the words are shown above the buttons (Companion), never behind them */}
       <div className="absolute left-3 top-12 md:left-5 md:top-14 flex items-center gap-2 max-w-[85%]">
         {!face && <div ref={ring} className="rounded-full transition-transform duration-75 shrink-0"><Medallion who={who} hi={hi} /></div>}
-        <span className="rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{nameOf(who, hi)}</span>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${voiceKind === 'live' ? 'bg-emerald-600/80 text-white' : 'bg-amber-500/90 text-black'}`}>{voiceKind === 'live' ? (hi ? 'Google आवाज़' : 'Google voice') : (hi ? 'बैकअप आवाज़' : 'Backup voice')}</span>
+        <span className="rounded-full bg-black/50 px-3 py-0.5 text-white font-bold">{nameOf(who, hi).replace(/\s*[(（][^)）]*[)）]\s*/g, ' ').trim()}</span>
+        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${voiceKind === 'live' ? 'bg-emerald-600/80 text-white' : 'bg-amber-500/90 text-black'}`}>{voiceKind === 'live' ? (liveModel && !/3\.\d/.test(liveModel) ? (hi ? 'Google आवाज़ (पुराना मॉडल)' : 'Google voice (older model)') : (hi ? 'Google आवाज़' : 'Google voice')) : (hi ? 'बैकअप आवाज़' : 'Backup voice')}</span>
       </div>
     </div>
   );

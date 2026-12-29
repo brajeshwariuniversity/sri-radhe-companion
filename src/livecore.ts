@@ -2,6 +2,7 @@
 import { GoogleGenAI, Modality } from '@google/genai';
 import { fn } from './supabase';
 import { getSettings } from './store';
+import { BackupSession } from './backlive';
 
 export type LiveOpts = {
   voice: string;
@@ -46,7 +47,20 @@ function connectOne(ai: GoogleGenAI, model: string, o: LiveOpts, fixLang: boolea
 }
 
 // a one-use token from the live-token function (your key never reaches the app), then connect; newer models first
+export let liveModel = ''; // the live model that answered last (shown on screen: the newest sounds richest, older ones plainer)
+let liveDownUntil = 0; // after the live voice fails, conversations use the backup voice for 10 minutes before trying it again
+const backupOk = (o: LiveOpts) => !!o.transcribe && getSettings().backupVoice !== false; // only conversations (Śrī Rādhe, characters); book readers have their own backup
 export async function openLive(o: LiveOpts): Promise<any> {
+  if (backupOk(o) && Date.now() < liveDownUntil) { console.info('live voice resting; backup voice', o.voice); return new BackupSession(o); }
+  try { return await openLiveOnly(o); }
+  catch (e: any) {
+    if (!backupOk(o)) throw e;
+    liveDownUntil = Date.now() + 10 * 60 * 1000;
+    console.warn('live voice failed; talking with the backup voice for 10 minutes', o.voice, e?.message);
+    return new BackupSession(o);
+  }
+}
+async function openLiveOnly(o: LiveOpts): Promise<any> {
   let last = '';
   for (let i = 0; i < 6; i++) {
     const { data, error } = await fn<{ token: string; model: string; ver: string; more: boolean }>('live-token', { i });
@@ -56,7 +70,7 @@ export async function openLive(o: LiveOpts): Promise<any> {
       if (!NO_LANG.has(data.model)) {
         try {
           const s = await connectOne(ai, data.model, o, true);
-          console.info('live connected', o.voice, data.model, langCode());
+          console.info('live connected', o.voice, data.model, langCode()); liveModel = data.model;
           return s;
         } catch (e: any) {
           // the token is single-use, so the plain retry below asks for a new one
@@ -65,7 +79,7 @@ export async function openLive(o: LiveOpts): Promise<any> {
         }
       }
       const s = await connectOne(ai, data.model, o, false);
-      console.info('live connected', o.voice, data.model);
+      console.info('live connected', o.voice, data.model); liveModel = data.model;
       return s;
     } catch (e: any) {
       last = e?.message || String(e);

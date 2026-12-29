@@ -61,6 +61,7 @@ async function tts(u: Utt): Promise<string | null> {
 // plays up to `max` book lines from `start`; reports each line so the screen can show it
 export let voiceKind: 'live' | 'backup' = 'live'; // shown on screen, so you can see which voice is reading
 let liveFailed = false; // the live voice could not speak and the backup voice is switched off
+let liveDownUntil = 0; // once the live voice fails (e.g. Google quota used up), read with the backup voice for 10 minutes instead of retrying every line
 export async function playSegment(k: KalaKey | string, start: number, onLine: (it: Item | null) => void, max = 40) {
   const list = items(k);
   const book = bookOf(k);
@@ -83,22 +84,26 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
   // read-aloud voices: fetch two lines ahead so there is no gap between speakers
   const audio = new Map<number, Promise<string | null>>();
   const want = (j: number) => { if (j < utts.length && !audio.has(j)) audio.set(j, tts(utts[j])); };
-  if (live && utts[0]) warmReader(utts[0].who);
+  if (live && utts[0] && Date.now() >= liveDownUntil) warmReader(utts[0].who);
   let last = start;
   for (let j = 0; j < utts.length; j++) {
     if (stopReq) break;
+    const useLive = live && Date.now() >= liveDownUntil;
+    voiceKind = useLive ? 'live' : 'backup'; // set before onLine, so the badge shows the voice that really reads this line
     onLine(list[utts[j].item]);
     // one voice at a time: wait until the last words have really finished playing
     for (let w = 0; w < 100 && voiceBusy() && !stopReq; w++) await new Promise((r) => setTimeout(r, 100)); // bounds: 10 s
     if (stopReq) break;
-    voiceKind = live ? 'live' : 'backup';
-    if (live) {
+    if (useLive) {
       const nx = utts.slice(j + 1).find((u) => u.who !== utts[j].who); if (nx) warmReader(nx.who); // only the next different speaker connects while this line plays
       const ok = await readLive(utts[j].who, utts[j].text);
       if (stopReq) break;
       if (!ok) {
         if (getSettings().backupVoice === false) { console.warn('live voice failed and the backup voice is off; reading paused', utts[j].who); liveFailed = true; break; }
-        console.warn('live reader failed; backup voice instead', utts[j].who); voiceKind = 'backup'; onLine(list[utts[j].item]); const a = await tts(utts[j]); if (stopReq) break; if (a) await playClip(a);
+        console.warn('live reader failed; backup voice for the next 10 minutes', utts[j].who);
+        liveDownUntil = Date.now() + 10 * 60 * 1000;
+        voiceKind = 'backup'; onLine(list[utts[j].item]); want(j); want(j + 1); want(j + 2);
+        const a = await audio.get(j)!; if (stopReq) break; if (a) await playClip(a);
       }
     } else {
       want(j); want(j + 1); want(j + 2);

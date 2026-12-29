@@ -83,7 +83,7 @@ const TOOLS = [{ functionDeclarations: [
     parameters: { type: Type.OBJECT, properties: {
       period: { type: Type.STRING, enum: KEYS, description: 'Period of the day; omit for the current one' },
       from: { type: Type.STRING, enum: ['now', 'start', 'continue'], description: 'now = what is happening at this moment; start = beginning of the period; continue = where it last stopped' } } } },
-  { name: 'read_book', description: 'Read aloud another book from the library (not the pastime of the day), each person in their own voice, exactly as written. Use when she asks to hear or read a book by name. Stay silent while it plays.',
+  { name: 'read_book', description: 'Read aloud another book from the library (not the pastime of the day), each person in their own voice, exactly as written. Use when she asks to hear or read a book by name. When she asks Śrī Rādhā to tell about herself from Ujjvala-nīlamaṇi: book "Ujjvala-nīlamaṇi", chapter 4, from "start". Stay silent while it plays.',
     parameters: { type: Type.OBJECT, properties: {
       book: { type: Type.STRING, description: 'Title of the book as she said it' },
       chapter: { type: Type.NUMBER, description: 'Chapter number, if she said one' },
@@ -138,7 +138,7 @@ async function dial(): Promise<boolean> {
   }
   if (suspended) { try { mine.close(); } catch { /* closed */ } set({ state: 'sleep' }); return false; }
   session = mine; closing = false; touch();
-  set({ state: 'live' });
+  set({ state: 'live', error: mine?.backup ? 'backup-voice' : '' });
   return true;
 }
 
@@ -159,6 +159,7 @@ function onMsg(m: any) {
   if (sc?.outputTranscription?.text && ui.state === 'live') { touch(); addTalk('her', sc.outputTranscription.text); }
   if (sc?.turnComplete) { touch(); saveRecent(); replied(); turnDone = true; noteLastSaid(); }
   if (m.toolCall?.functionCalls) tools(m.toolCall.functionCalls);
+  if (m.backupError) set({ error: 'connect-failed: ' + String(m.backupError).slice(0, 200) });
   if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) { handle = m.sessionResumptionUpdate.newHandle; handleLang = getSettings().lang; }
   if (m.goAway) console.info('live: server will close soon, resuming');
 }

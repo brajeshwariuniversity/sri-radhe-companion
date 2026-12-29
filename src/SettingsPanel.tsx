@@ -105,9 +105,9 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <label className="flex items-center justify-between py-1"><span>{hi ? 'हर पात्र की लाइव आवाज़ (तुरन्त)' : "Each person's live voice (instant)"}</span>
             <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.liveBook !== false} onChange={(e) => setSettings((x) => ({ ...x, liveBook: e.target.checked }))} /></label>
           <p className="text-xs text-[#7A5A6E]">{hi ? 'बन्द करने पर धीमी पढ़ने वाली आवाज़ें — शब्द हमेशा ठीक किताब जैसे, पर रोज़ की सीमा कम।' : 'Off: the slower read-aloud voices — always word-exact, but a small daily limit.'}</p>
-          <label className="flex items-center justify-between gap-3 py-1 mt-1"><span>{hi ? 'बैकअप आवाज़: जब Google की आवाज़ न मिले, दूसरी (सादी) आवाज़ में पढ़ते रहो' : 'Backup voice: when Google\'s live voice fails, read on in a plainer voice'}</span>
+          <label className="flex items-center justify-between gap-3 py-1 mt-1"><span>{hi ? 'बैकअप आवाज़: जब Google की आवाज़ न मिले, दूसरी (सादी) आवाज़ में पढ़ते और बात करते रहो' : 'Backup voice: when Google\'s live voice fails, read and talk on in a plainer voice'}</span>
             <input type="checkbox" className="w-5 h-5 accent-[#D9127F] shrink-0" checked={s.backupVoice === true} onChange={(e) => setSettings((x) => ({ ...x, backupVoice: e.target.checked }))} /></label>
-          <p className="text-xs text-[#7A5A6E]">{hi ? 'बन्द हो तो पाठ रुक जाएगा और बताया जाएगा; थोड़ी देर बाद फिर चलाओ।' : 'When off, the reading pauses and tells you; continue a little later.'}</p>
+          <p className="text-xs text-[#7A5A6E]">{hi ? 'चालू हो तो राधे और सभी पात्र भी बैकअप आवाज़ में बात करते हैं (उत्तर थोड़ा धीरे)। बन्द हो तो पाठ रुक जाएगा और बताया जाएगा।' : 'When on, Śrī Rādhe and every character also talk in the backup voice (answers a little slower). When off, the reading pauses and tells you.'}</p>
         </Card>
 
         <Card title={hi ? 'वह स्वयं कब बात करें' : 'When she speaks first'}>
