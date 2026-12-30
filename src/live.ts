@@ -202,7 +202,8 @@ async function tools(calls: any[]) {
       else if (c.name === 'talk_to_character') {
         let who = findPerson(String(c.args?.who || ''));
         console.info('talk_to_character', c.args?.who, '→', who || 'not found');
-        if (!who || who === 'radhe' || who === 'note' || who === 'narrator' || who === 'unnamed') result = { ok: false, error: 'Unknown person; ask her whom she means.' };
+        if (who === 'radhe') result = { ok: false, error: 'Kiśorī, Rādhikā, Śrīmatī, Svāminī are all YOUR own names — you are Śrī Rādhā. Never say you will bring or call Kiśorī; answer her yourself, as I/me.' };
+        else if (!who || who === 'note' || who === 'narrator' || who === 'unnamed') result = { ok: false, error: 'Unknown person; ask her whom she means.' };
         else { chat = { who, q: String(c.args?.question || '').slice(0, 400) }; result = { ok: true, note: `${nameOf(who, false)} will now speak with her in their own voice. Stay silent.` }; }
       }
       else result = { ok: false, error: 'unknown tool' };

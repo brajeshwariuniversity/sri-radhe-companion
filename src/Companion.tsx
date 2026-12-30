@@ -95,6 +95,11 @@ export function Companion() {
     if (c === 'discuss') return discussStart(a);
     if (c === 'dsay') return discussSay(a);
     if (c === 'dstop') return discussStop();
+    if (c === 'pastime' && a) { // chosen in the book on the phone: "<period or book:id>|<line index>"
+      const [k, i] = a.split('|'); const at = Number(i);
+      if (!k || !Number.isInteger(at) || at < 0) { console.warn('remote pastime: bad choice', a); return; }
+      setBook(false); return runPastime(k, 'at', at);
+    }
     if (c === 'pastime') return runPastime(kalaAt().k, 'now');
     if (c === 'pause') return stopNow();
     if (c === 'back') { // from anywhere — a person, a reading or a discussion — back to Śrī Rādhe

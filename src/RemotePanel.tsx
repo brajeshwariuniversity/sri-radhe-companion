@@ -1,5 +1,6 @@
 // Phone remote for the laptop: open the app there, speak or type to Śrī Rādhe, start or stop a pastime, call someone.
 // Everything is heard through the laptop speakers; this phone stays silent while the remote is open.
+import { Book } from './Book';
 import React, { useEffect, useRef, useState } from 'react';
 import { useSettings } from './store';
 import { sendRemote, watchChat, startPhoneMic, type RemoteCmd, type ChatRow } from './remote';
@@ -25,6 +26,7 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
     const topic = dTopic.trim() || (dBook === 'Govinda-līlāmṛta' ? (hi ? `अभी की लीला — ${k.hi}` : `the pastime of the time now — ${k.en}`) : '');
     startDiscussion(topic, dBook, (st) => setDState(st));
   }
+  const [pick, setPick] = useState(false); // the book chooser; what you tap plays on the laptop
   const [micOff, setMicOff] = useState(false); // the laptop's mic, as this phone last set it
   const rec = useRef<any>(null);
   const [chat, setChat] = useState<ChatRow[]>([]);
@@ -123,6 +125,7 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
         </div>
         <div className="flex flex-wrap gap-2 mb-4">
           <B c="pastime">▶ {hi ? 'अभी की लीला' : 'Pastime now'}</B>
+          <button disabled={busy} onClick={() => setPick(true)} className="rounded-full px-4 py-2 font-semibold border border-[#D9127F] bg-white text-[#D9127F] disabled:opacity-50">📖 {hi ? 'किताब से चुनो' : 'Choose from a book'}</button>
           <B c="pause">■ {hi ? 'रोको' : 'Pause'}</B>
           <B c="back">↩ {hi ? 'राधे के पास' : 'Back to Rādhe'}</B>
           <B c="stopall">⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</B>
@@ -136,6 +139,7 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
             <div className="flex flex-wrap gap-2">{g.who.map((w) => <button key={w} disabled={busy} onClick={() => go('talk', w, nameOf(w, hi))} className="rounded-full px-3 py-1 text-sm border border-[#F3C6DE] text-[#D9127F]">{nameOf(w, hi)}</button>)}</div>
           </div>))}</div>}
         {!!note && <p className="text-sm text-[#D9127F] text-center">{note}</p>}
+        {pick && <Book hi={hi} onClose={() => setPick(false)} onPick={(k, i) => { setPick(false); go('pastime', `${k}|${i}`, hi ? 'लैपटॉप पर किताब चल रही है' : 'The book is playing on the laptop'); }} />}
         <p className="text-xs text-[#7A5A6E] mt-4">{hi ? 'लैपटॉप पर: सेटिंग में "फ़ोन रिमोट" चालू हो, और दोनों पर एक ही खाते से प्रवेश हो।' : 'On the laptop: the "Phone remote" setting must be on, and both must be signed in with the same account.'}</p>
       </div>
     </div>

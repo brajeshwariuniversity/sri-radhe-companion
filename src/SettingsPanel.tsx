@@ -6,7 +6,7 @@ import { playClip, stopClip, flushVoice, PHONE } from './audio';
 import { BOOKS } from './library';
 import { readLive, stopReading } from './castlive';
 import { helper } from './remote';
-import { sleepNow, languageChanged, nameChanged } from './live';
+import { sleepNow, languageChanged, nameChanged, setMuted, isMuted } from './live';
 import { toMin } from './kala';
 
 const MAIN = ['radhe', 'kasturi', 'vrinda', 'lalita', 'visakha', 'citra', 'indulekha', 'campakalata', 'rangadevi', 'tungavidya', 'sudevi', 'rupa', 'rati', 'tulasi', 'dhanistha', 'kundalata', 'nandimukhi', 'yasoda', 'krsna', 'madhumangala', 'subala', 'balarama', 'nanda'];
@@ -60,6 +60,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const extra = [...new Set(BOOKS.flatMap((b) => [b.narrator, ...Object.keys(b.data.cast || {})]))].filter((w) => !MAIN.includes(w));
   const who = more ? [...MAIN, ...extra] : MAIN.slice(0, 6);
 
+  const [muted, setMutedUi] = useState(isMuted());
   return (
     <div className="fixed inset-0 bg-black/30 flex justify-end z-10" onClick={onClose}>
       <div className="w-full max-w-md h-full overflow-y-auto bg-[#FFEEF7] p-4 text-[#3A1630]" onClick={(e) => e.stopPropagation()}>
@@ -69,6 +70,8 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         </div>
         <button className="w-full rounded-xl bg-[#D9127F] text-white font-semibold py-3 mb-3" onClick={() => setDonate(!donate)}>🙏 {hi ? 'दान करें' : 'Donate'}</button>
         {donate && <Donate hi={hi} />}
+        <button className={`w-full rounded-xl border-2 border-[#D9127F] font-semibold py-3 mb-3 ${muted ? 'bg-[#D9127F] text-white' : 'bg-white text-[#D9127F]'}`} onClick={() => { setMuted(!muted); setMutedUi(!muted); }}>
+          {muted ? (hi ? '🎙 माइक चालू करो (अभी बन्द है)' : '🎙 Turn the mic on (it is off now)') : (hi ? '🔇 माइक बन्द करो' : '🔇 Turn the mic off')}</button>
         {!!msg && <p className="text-sm text-[#D9127F] mb-2">{msg}</p>}
 
         <Card title={hi ? 'भाषा' : 'Language'}>
