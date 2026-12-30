@@ -7,12 +7,13 @@ import { micRedirect, phoneAudio } from './live';
 
 export type RemoteCmd = 'open' | 'say' | 'pastime' | 'pause' | 'stopall' | 'resume' | 'talk' | 'back' | 'music' | 'reply' | 'discuss' | 'dsay' | 'dstop';
 type Row = { id: number; cmd: RemoteCmd; arg: string | null; created_at: string; done_at: string | null };
-const bridge = (): { hidden: boolean; show: () => void; setHelper: (on: boolean) => void; helperOn: () => Promise<boolean> } | undefined => (window as any).sriRadhe;
+const bridge = (): { hidden: boolean; show: () => void; wait?: () => void; setHelper: (on: boolean) => void; helperOn: () => Promise<boolean> } | undefined => (window as any).sriRadhe;
 
 export const helper = {
   available: () => !!bridge(),
   hidden: () => !!bridge()?.hidden,
   show: () => bridge()?.show(),
+  wait: () => bridge()?.wait?.(),
   set: (on: boolean) => bridge()?.setHelper(on),
   get: async () => { try { return (await bridge()?.helperOn()) === true; } catch { return false; } },
 };
@@ -88,6 +89,11 @@ export function startRemote(run: (cmd: RemoteCmd, arg: string) => Promise<void> 
   supabase.channel('remote-commands')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'remote_commands' }, (p: any) => handle(p.new as Row))
     .subscribe((st) => console.info('remote listener', st));
+  // the hidden helper also looks every 4 s, in case the live connection dropped while it waited
+  if (waiting) setInterval(() => {
+    supabase.from('remote_commands').select('*').is('done_at', null).gte('created_at', new Date(Date.now() - 2 * 60 * 1000).toISOString()).order('id').limit(5)
+      .then(({ data, error }) => { if (error) { console.warn('remote poll failed', error.message); return; } for (const r of (data || []) as Row[]) handle(r); });
+  }, 4000);
 }
 
 // phone side: talk live — this phone's microphone goes straight to Śrī Rādhe on the laptop

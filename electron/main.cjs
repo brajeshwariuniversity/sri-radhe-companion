@@ -57,6 +57,12 @@ function makeTray() {
 }
 
 ipcMain.on('sr-show', () => showWin());
+// closed from the phone: hide and keep waiting silently, so the phone can open it again (tray icon shows it is there)
+ipcMain.on('sr-wait', () => {
+  makeTray();
+  const old = win; win = null; if (old && !old.isDestroyed()) { old.hide(); old.destroy(); }
+  create(true);
+});
 ipcMain.handle('sr-helper-get', () => helperOn());
 ipcMain.on('sr-helper', (_e, on) => {
   try { fs.writeFileSync(cfgFile(), JSON.stringify({ on: !!on })); } catch (e) { console.error('helper save failed', e); }
@@ -74,4 +80,4 @@ app.whenReady().then(() => {
   create(startedHidden && on);
 });
 app.on('before-quit', () => { quitting = true; });
-app.on('window-all-closed', () => { if (quitting || !helperOn()) app.quit(); });
+app.on('window-all-closed', () => { if (quitting || (!helperOn() && !tray)) app.quit(); });

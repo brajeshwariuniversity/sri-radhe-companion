@@ -54,7 +54,9 @@ export function RemotePanel({ onOpen, onClose }: { onOpen: () => void; onClose: 
     const r = await sendRemote(cmd, arg);
     setBusy(false);
     setNote(r === 'done' ? `✓ ${label || (hi ? 'लैपटॉप ने सुना' : 'The laptop got it')}`
-      : r === 'sent' ? (hi ? 'भेज दिया, पर लैपटॉप ने अभी जवाब नहीं दिया — क्या लैपटॉप चालू है और "फ़ोन रिमोट" सेटिंग चालू है?' : 'Sent, but the laptop has not answered — is the laptop on, with the "Phone remote" setting switched on?')
+      : r === 'sent' ? (cmd === 'open'
+        ? (hi ? 'लैपटॉप ने जवाब नहीं दिया। फ़ोन बन्द पड़े ऐप को नहीं खोल सकता — लैपटॉप चालू और जागा हुआ हो, और ऐप पीछे चल रहा हो। एक बार लैपटॉप पर ऐप खोलकर ⚙ सेटिंग में "फ़ोन रिमोट" चालू करो; फिर वह Windows के साथ अपने-आप पीछे चलेगा और यहाँ से खुलेगा।' : 'The laptop did not answer. The phone cannot open an app that is fully closed — the laptop must be on and awake, with the app running in the background. Open the app on the laptop once and switch on "Phone remote" in ⚙ Settings; it then runs quietly with Windows and opens from here.')
+        : (hi ? 'भेज दिया, पर लैपटॉप ने अभी जवाब नहीं दिया — क्या लैपटॉप चालू है और "फ़ोन रिमोट" सेटिंग चालू है?' : 'Sent, but the laptop has not answered — is the laptop on, with the "Phone remote" setting switched on?'))
       : (hi ? 'नहीं भेज सके: ' : 'Could not send: ') + r + (/remote_commands/.test(r) ? (hi ? ' (Supabase में remote.sql चलाना है)' : ' (run remote.sql in Supabase)') : ''));
   }
   function say() { const t = text.trim(); if (!t) return; setText(''); go('say', t, hi ? `कहा: "${t.slice(0, 40)}"` : `Said: "${t.slice(0, 40)}"`); }

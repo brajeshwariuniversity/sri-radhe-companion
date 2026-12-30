@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended, languageChanged, fromPhone, findPerson, onReply, discussStart, discussSay, discussStop } from './live';
-import { startRemote, sendReply, type RemoteCmd } from './remote';
+import { helper, startRemote, sendReply, type RemoteCmd } from './remote';
 import { RemotePanel } from './RemotePanel';
 import { TALK_GROUPS } from './castlive';
 import { nameOf } from './voices';
@@ -100,7 +100,7 @@ export function Companion() {
   const remoteRun = useRef<(c: RemoteCmd, a: string) => Promise<void> | void>(() => {});
   remoteRun.current = async (c, a) => {
     // shortcut: these ride on commands the remote_commands table already allows, so no Supabase change is needed
-    if (c === 'stopall' && a === 'quit') { stopAll(); setTimeout(() => window.close(), 800); return; } // closing the window quits (or waits hidden, if Phone remote is on)
+    if (c === 'stopall' && a === 'quit') { stopAll(); setTimeout(() => (helper.available() ? helper.wait() : window.close()), 800); return; } // closes the window but keeps waiting for the phone, so it can be opened again
     if (c === 'pause' && (a === 'mic-off' || a === 'mic-on')) return setMuted(a === 'mic-off');
     if (c === 'stopall') return stopAll();
     if (c === 'resume') { if (isSuspended()) resume(); return; }
