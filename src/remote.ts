@@ -31,6 +31,25 @@ export async function sendRemote(cmd: RemoteCmd, arg = ''): Promise<'done' | 'se
   return 'sent';
 }
 
+// ---- phone side: where is the laptop reading? → { key, ch, i } or null
+// shortcut: rides on the allowed 'music' and 'reply' commands, so no Supabase change is needed
+export async function askWhere(): Promise<{ key: string; ch: number; i: number } | null> {
+  const { data, error } = await supabase.from('remote_commands').insert({ cmd: 'music', arg: 'where' }).select('id').single();
+  if (error || !data) { console.warn('ask where failed', error?.message); return null; }
+  for (let n = 0; n < 12; n++) { // bounds: 6 s
+    await new Promise((r) => setTimeout(r, 500));
+    const { data: rows } = await supabase.from('remote_commands').select('arg').eq('cmd', 'reply').gt('id', data.id).like('arg', '⟦pos⟧%').order('id', { ascending: false }).limit(1);
+    const a = rows?.[0]?.arg as string | undefined;
+    if (a !== undefined) { const [key, ch, i] = a.slice(5).split('|'); return key && Number.isFinite(+ch) && Number.isFinite(+i) ? { key, ch: +ch, i: +i } : null; }
+  }
+  return null;
+}
+// laptop side: answer with the line being read now (empty when nothing is being read)
+export async function sendWhere(key: string, ch: number, i: number, reading: boolean) {
+  const { error } = await supabase.from('remote_commands').insert({ cmd: 'reply', arg: reading ? `⟦pos⟧${key}|${ch}|${i}` : '⟦pos⟧', done_at: new Date().toISOString() });
+  if (error) console.warn('send where failed', error.message);
+}
+
 // ---- laptop side
 let started = false;
 let phoneAt = 0; // when the phone last sent something; answers go back to the phone for 15 minutes after that
@@ -49,7 +68,7 @@ export async function sendReply(text: string, who: string) {
 export type ChatRow = { id: number; cmd: RemoteCmd; arg: string | null; created_at: string };
 export function watchChat(onRows: (rows: ChatRow[]) => void): () => void {
   let rows: ChatRow[] = [];
-  const push = (r: ChatRow) => { if (r.cmd !== 'say' && r.cmd !== 'reply' && r.cmd !== 'dsay') return; if (rows.some((x) => x.id === r.id)) return; rows = [...rows, r].slice(-60); onRows(rows); }; // bounds: 60
+  const push = (r: ChatRow) => { if (r.cmd !== 'say' && r.cmd !== 'reply' && r.cmd !== 'dsay') return; if ((r.arg || '').startsWith('⟦pos⟧')) return; /* reading-position notes are not chat */ if (rows.some((x) => x.id === r.id)) return; rows = [...rows, r].slice(-60); onRows(rows); }; // bounds: 60
   supabase.from('remote_commands').select('id,cmd,arg,created_at').in('cmd', ['say', 'reply', 'dsay']).gte('created_at', new Date(Date.now() - 30 * 60 * 1000).toISOString()).order('id')
     .then(({ data, error }) => { if (error) console.warn('chat load failed', error.message); for (const r of (data || []) as ChatRow[]) push(r); });
   const ch = supabase.channel('remote-chat').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'remote_commands' }, (p: any) => push(p.new as ChatRow)).subscribe();

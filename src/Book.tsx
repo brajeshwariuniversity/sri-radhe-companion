@@ -6,16 +6,16 @@ import { nameOf } from './voices';
 import { ui, runPastime, stopNow } from './live';
 import { BOOKS, bookOf, isBookKey } from './library';
 
-export function Book({ hi, onClose, onPick }: { hi: boolean; onClose: () => void; onPick?: (key: string, at: number) => void }) { // onPick: the phone remote sends the choice to the laptop instead of reading here
-  const [k, setK] = useState<KalaKey>((ui.line && !isBookKey(ui.period) && (ui.period as KalaKey)) || kalaAt().k);
-  const [src, setSrc] = useState<string>(ui.line && isBookKey(ui.period) ? ui.period : 'gl'); // 'gl' = Govinda-līlāmṛta by periods; else 'book:<id>'
+export function Book({ hi, onClose, onPick, at }: { hi: boolean; onClose: () => void; onPick?: (key: string, at: number) => void; at?: { key: string; ch: number; i: number } | null }) { // at: where the laptop is reading (phone remote) // onPick: the phone remote sends the choice to the laptop instead of reading here
+  const [k, setK] = useState<KalaKey>((at && !isBookKey(at.key) && (at.key as KalaKey)) || (ui.line && !isBookKey(ui.period) && (ui.period as KalaKey)) || kalaAt().k);
+  const [src, setSrc] = useState<string>(at ? (isBookKey(at.key) ? at.key : 'gl') : ui.line && isBookKey(ui.period) ? ui.period : 'gl'); // 'gl' = Govinda-līlāmṛta by periods; else 'book:<id>'
   const key = src === 'gl' ? k : src;
   const list = useMemo(() => items(key), [key, hi]);
   const chapters = useMemo(() => [...new Set(list.map((x) => x.ch))], [list]);
-  const [ch, setCh] = useState<number>(ui.line?.ch ?? chapters[0]);
+  const [ch, setCh] = useState<number>(at?.ch ?? ui.line?.ch ?? chapters[0]);
   useEffect(() => { if (!chapters.includes(ch)) setCh(chapters[0]); }, [chapters]);
   const box = useRef<HTMLDivElement>(null);
-  const playing = ui.state === 'pastime' && ui.line && ui.period === key ? ui.line : null;
+  const playing = at ? (at.key === key ? { ch: at.ch, i: at.i } : null) : ui.state === 'pastime' && ui.line && ui.period === key ? ui.line : null;
   useEffect(() => { // follow the line being read
     if (playing && playing.ch === ch) box.current?.querySelector(`[data-i="${playing.i}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }, [playing?.ch, playing?.i]);
