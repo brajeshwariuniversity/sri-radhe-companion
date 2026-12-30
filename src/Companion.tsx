@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ui, subscribe, start, wake, runPastime, stopNow, setMuted, isMuted, sleepNow, talkTo, leaveCharacter, pauseAll, resumeAll, isSuspended, languageChanged, fromPhone, findPerson, onReply, discussStart, discussSay, discussStop } from './live';
 import { startRemote, sendReply, type RemoteCmd } from './remote';
 import { RemotePanel } from './RemotePanel';
@@ -14,6 +14,7 @@ import { voiceKind } from './pastime';
 import { outLevel, outCtx, micRunning, restartMic, micStatus, PHONE } from './audio';
 import { useSettings, setSettings, getSettings, isElectron, kv, myName } from './store';
 import { kalaAt } from './kala';
+import { panjika } from './panjika';
 import { SettingsPanel } from './SettingsPanel';
 import { PastimeStage, RadheStage, BookStage } from './Stage';
 
@@ -28,6 +29,22 @@ export function Companion() {
   const [panel, setPanel] = useState(false);
   const ring = useRef<HTMLDivElement>(null);
   const k = kalaAt();
+  const [day, setDay] = useState(() => new Date().toDateString());
+  useEffect(() => { const t = setInterval(() => setDay(new Date().toDateString()), 60_000); return () => clearInterval(t); }, []); // the date changes at midnight
+  const pj = useMemo(() => panjika(new Date(), hi, s.calPlace), [day, hi, s.calPlace]);
+  const dateLine = (dark: boolean) => (
+    <div className={`text-center leading-tight ${dark ? 'text-[#FFE7A8] drop-shadow' : 'text-[#3A1630]'}`}>
+      <div className="text-sm md:text-base font-semibold">{pj.date}</div>
+      <div className={`text-xs md:text-sm ${dark ? '' : 'text-[#B8860B]'}`}>🌙 {pj.tithi} · {pj.month} · {pj.year}</div>
+      {pj.fast && <div className="text-xs md:text-sm font-bold">🙏 {pj.festivals[0]} — {hi ? 'आज व्रत' : 'fast today'}</div>}
+      {!!pj.parana && <div className="text-xs md:text-sm font-bold italic text-[#FF6B4A]">🍽 {pj.parana}</div>}
+      {!!pj.fastNote && <div className="text-xs md:text-sm font-bold italic text-[#FF6B4A]">🙏 {pj.fastNote}</div>}
+      {pj.festivals.filter((f, i) => !(pj.fast && i === 0)).map((f) => pj.big.includes(f)
+        ? <div key={f} className="text-xs md:text-sm font-bold"><span className="inline-block rounded-full bg-[#0A9BE0] text-white px-2 py-0.5 my-0.5">🔵 {f}</span></div>
+        : <div key={f} className="text-xs md:text-sm font-semibold">🌸 {f}</div>)}
+      <div className="text-[10px] md:text-xs opacity-80">{hi ? `तिथि: ${pj.place} के सूर्योदय पर` : `Tithi at sunrise in ${pj.place}`}</div>
+    </div>
+  );
   const show = (v: 'goloka' | 'talk') => { setView(v); kv.set('view', v); };
 
   const GREET = () => `[EVENT: Rasika has just opened the app and come to you. Greet her at once, lovingly and playfully from Goloka, and ask how she is. ${fastingNow() ? 'She is fasting today: do not ask about food; bless her fast.' : `If you ask about food, ask only about her ${mealNow()}${ateToday(mealNow()) ? ' — no, she already had it, so do not ask' : ''}.`}]`;
@@ -200,6 +217,7 @@ export function Companion() {
               <img src={face} className="absolute left-3 top-12 md:left-5 md:top-14 w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-4 border-[#FFE7A8] shadow-xl" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
             </div>
           : <RadheStage period={k.k} words="" awake={ui.state === 'live'} />}
+      {ui.state !== 'pastime' && ui.state !== 'char' && <div className="absolute top-14 right-3 left-36 md:left-48 z-10 flex justify-end"><div className="rounded-2xl bg-black/30 px-3 py-1">{dateLine(true)}</div></div>}
       <header className="absolute top-0 inset-x-0 flex items-center justify-between px-4 pt-3 z-10">
         <span className="text-[#FFE7A8] font-semibold drop-shadow">{hi ? k.hi : k.en}</span>
         <span className="flex items-center">{langBtns(true)}{!isElectron && <button className="text-[#FFE7A8] text-xl drop-shadow mr-2" onClick={() => setRemote(true)} aria-label="Laptop remote">📡</button>}<button className="text-[#FFE7A8] text-2xl drop-shadow" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
@@ -230,6 +248,7 @@ export function Companion() {
         <span className="text-[#B8860B] font-semibold">{hi ? k.hi : k.en}</span>
         <span className="flex items-center">{langBtns(false)}{!isElectron && <button className="text-[#D9127F] text-xl mr-2" onClick={() => setRemote(true)} aria-label="Laptop remote">📡</button>}<button className="text-[#D9127F] text-2xl" onClick={() => setPanel(true)} aria-label="Settings">⚙</button></span>
       </header>
+      <div className="px-4 pt-2">{dateLine(false)}</div>
       <main className="flex-1 flex flex-col items-center px-4">
         {/* a small portrait at the side, so the picture of Rādhā and Kṛṣṇa behind stays uncovered */}
         <div className="w-full max-w-xl mt-3 flex items-center gap-3 self-center">

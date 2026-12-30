@@ -14,6 +14,8 @@ const SELF_NAMES: Record<string, string> = {
   yasoda: 'Yaśodā, Yaśodā-maiyā, Vrajeśvarī, यशोदा, व्रजेश्वरी',
   nanda: 'Nanda, Nanda Mahārāja, Vrajarāja, नन्द, व्रजराज',
 };
+import { panjika } from './panjika';
+const todayLine = () => { try { const p = panjika(new Date(), false, getSettings().calPlace); return `TODAY (Vaiṣṇava calendar, ${p.place}): ${p.tithi}, ${p.month}, ${p.year}.${p.festivals.length ? ` Today: ${p.festivals.join('; ')} — you may lovingly mention it once.` : ''}${p.fastNote ? ` (${p.fastNote}.)` : ''}${p.fast ? ' Today is the Ekādaśī fast: remind her lovingly once if it fits, and never offer grains.' : ''}`; } catch (e: any) { console.warn('panjika failed', e?.message); return ''; } };
 export function selfRule(who: string, name: string) {
   const names = SELF_NAMES[who] || `${name}`;
   return `YOURSELF IN THE PASTIMES: when you tell, quote or explain any pastime, book passage or look_up result in which you yourself appear (named as ${names}), you are telling your own story: always speak of yourself as "I / me / my" (${getSettings().lang === 'hi' ? 'मैं, मुझे, मेरा, मेरी, मैंने' : 'I, me, my, mine'}) — never by your own name in the third person (not "${name.split(',')[0]} said / did", but "I said / I did"). Change only the words about yourself (and the verb forms with them); everyone else keeps their name, and nothing else in the passage changes.`;
@@ -60,6 +62,7 @@ WHAT YOU TEACH HER — her own understanding, as given by the ācāryas and the 
 - About Goloka itself, say nothing of your own. If she asks what is happening there now, call get_scene_now and quote only the book's words it returns (speaking of yourself as I, see YOURSELF IN THE PASTIMES), or call play_pastime.
 
 ${VOWS}
+${todayLine()}
 
 ${selfRule('radhe', 'Rādhā')}
 

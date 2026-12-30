@@ -79,6 +79,12 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             <Chip key={l} on={s.lang === l} onClick={() => { if (s.lang !== l) { setSettings((x) => ({ ...x, lang: l })); languageChanged(); } }}>{l === 'hi' ? 'हिन्दी' : 'English'}</Chip>))}</div>
         </Card>
 
+        <Card title={hi ? 'पञ्चाङ्ग (तिथि और एकादशी)' : 'Calendar (tithi and Ekādaśī)'}>
+          <p className="text-sm text-[#7A5A6E] mb-2">{hi ? 'तिथि इस स्थान के सूर्योदय से गिनी जाती है। ज़्यादातर दिन दोनों एक जैसे होते हैं; कभी-कभी तिथि या एकादशी एक दिन आगे-पीछे हो सकती है।' : 'The tithi is reckoned from sunrise at this place. Most days both agree; sometimes a tithi or an Ekādaśī falls a day apart.'}</p>
+          <div className="flex gap-2">{(['mayapur', 'vrindavan'] as const).map((p) => (
+            <Chip key={p} on={(s.calPlace || 'vrindavan') === p} onClick={() => setSettings((x) => ({ ...x, calPlace: p }))}>{p === 'mayapur' ? (hi ? 'श्री मायापुर' : 'Śrī Māyāpur') : (hi ? 'श्री वृन्दावन' : 'Śrī Vṛndāvana')}</Chip>))}</div>
+        </Card>
+
         <Card title={hi ? 'तुम्हारा नाम' : 'Your name'}>
           <label className="flex items-center justify-between gap-3 py-1"><span>{hi ? 'सब तुम्हें इस नाम से पुकारेंगे' : 'Everyone will call you'}</span>
             <input className="w-40 rounded-lg border border-[#F3C6DE] px-2 py-1" maxLength={40} placeholder={hi ? 'रसिका' : 'Rasika'} defaultValue={s.userName || ''}
