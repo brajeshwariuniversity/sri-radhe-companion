@@ -167,8 +167,9 @@ export function Companion() {
     : ui.error === 'live-voice' ? (hi ? 'Google की आवाज़ अभी उपलब्ध नहीं (मुफ़्त सीमा पूरी हो सकती है)। थोड़ी देर बाद ▶ लीला आगे सुनो दबाओ।' : 'Google\'s live voice is not available right now (the free limit may be used up). Press ▶ Continue in a little while.')
     : ui.error === 'backup-voice' ? (hi ? 'Google की लाइव आवाज़ अभी आराम कर रही है — सब बैकअप आवाज़ में बात कर रहे हैं (उत्तर थोड़ा धीरे आते हैं)।' : "Google's live voice is resting — everyone is talking in the backup voice (answers come a little slower).")
     : ui.error.startsWith('connect-failed') && /quota|billing|429|RESOURCE_EXHAUSTED/i.test(ui.error) ? (hi ? 'Google की लाइव आवाज़ की आज की सीमा पूरी हो गई है। सीमा खुलने (या बिलिंग चालू करने) तक किताबें और बातचीत बैकअप आवाज़ में होंगी।' : "Google's live-voice limit is used up for now. Books and talks use the backup voice until the limit resets (or billing is turned on).")
-    : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') + (ui.error.length > 15 ? ` (${ui.error.slice(16)})` : '')
-    : ui.error;
+    : ui.error.startsWith('connect-failed') ? (hi ? 'राधे तक पहुँच नहीं हो रही। थोड़ी देर में फिर बोलो।' : 'Cannot reach Rādhe now. Try again shortly.') // Google's own (English) reason stays in the log, not on screen
+    : ui.error ? (hi ? 'कुछ रुकावट आई — थोड़ी देर में फिर बोलो।' : 'Something got in the way — try again shortly.') : '';
+  useEffect(() => { if (ui.error) console.warn('shown as a short note; full reason:', ui.error); }, [ui.error]);
   const lastHer = [...ui.talk].reverse().find((m) => m.who === 'her')?.text || '';
 
   const tapCover = needTap && !started && (
@@ -232,7 +233,7 @@ export function Companion() {
           </div>
         )}
         {/* her words (or the book line) sit above the buttons, never behind them */}
-        {!!caption && <div className={`w-full md:w-[72%] rounded-2xl bg-black/55 px-5 py-3 text-lg leading-relaxed max-h-[38vh] overflow-y-auto ${verseNow ? 'text-center text-[#FFE7A8]' : 'text-white'}`}>{caption}</div>}
+        {!!caption && <div className={`w-full md:w-[72%] rounded-2xl bg-black/55 px-5 py-3 text-base md:text-lg leading-relaxed max-h-[24vh] md:max-h-[38vh] overflow-y-auto ${verseNow ? 'text-center text-[#FFE7A8]' : 'text-white'}`}>{caption}</div>}
         <div className="flex flex-wrap gap-2 justify-center">{ui.state === 'pastime' ? <><Btn on onClick={stopNow}>■ {hi ? 'रोको' : 'Pause'}</Btn><Btn onClick={() => setBook(true)}>📖 {hi ? 'किताब' : 'Book'}</Btn><Btn onClick={stopAll}>⏹ {hi ? 'सब बन्द करो' : 'Stop all'}</Btn></> : buttons}</div>
         <p className="text-center text-[11px] leading-tight text-[#FFF3DA]/80 drop-shadow">{hi ? 'रचयिता' : 'Designed by'}: <b>Bhakti Rasika Janārdan Swami</b> (Founder - BGIU), Radhakund</p>
       </footer>

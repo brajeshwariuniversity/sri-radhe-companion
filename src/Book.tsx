@@ -16,9 +16,14 @@ export function Book({ hi, onClose, onPick, at }: { hi: boolean; onClose: () => 
   useEffect(() => { if (!chapters.includes(ch)) setCh(chapters[0]); }, [chapters]);
   const box = useRef<HTMLDivElement>(null);
   const playing = at ? (at.key === key ? { ch: at.ch, i: at.i } : null) : ui.state === 'pastime' && ui.line && ui.period === key ? ui.line : null;
+  useEffect(() => { // the laptop moved on (phone remote): show its book and chapter
+    if (!at) return;
+    if (isBookKey(at.key)) setSrc(at.key); else { setSrc('gl'); setK(at.key as KalaKey); }
+    setCh(at.ch);
+  }, [at?.key, at?.ch, at?.i]);
   useEffect(() => { // follow the line being read
     if (playing && playing.ch === ch) box.current?.querySelector(`[data-i="${playing.i}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }, [playing?.ch, playing?.i]);
+  }, [playing?.ch, playing?.i, ch, key]); // scrolls only when the line, chapter or book changes
 
   const rows = list.map((it, idx) => ({ it, idx })).filter((r) => r.it.ch === ch);
   const title = rows[0]?.it.title || '';

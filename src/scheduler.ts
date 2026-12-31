@@ -33,7 +33,7 @@ async function tick() {
 
   for (const k of KALAS) {
     if (near(k.from) && once('kala:' + k.k)) {
-      return wake(`[EVENT: It is ${hm(m)}. The ${k.en} (${k.hi}) period has just begun. Greet Rasika lovingly in one or two sentences, tell her this period's pastime from the book is beginning, then call play_pastime with period "${k.k}" and from "start". Do not tell the pastime yourself.]`);
+      return wake(`[EVENT: It is ${hm(m)}. The ${k.en} (${k.hi}) part of the day has just begun (in Hindi call it only "${k.hi}", never the English word period). Greet Rasika lovingly in one or two sentences, tell her this period's pastime from the book is beginning, then call play_pastime with period "${k.k}" and from "start". Do not tell the pastime yourself.]`);
     }
   }
   for (const [key, en, hiName] of MEALS) {

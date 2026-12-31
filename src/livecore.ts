@@ -51,6 +51,7 @@ export let liveModel = ''; // the live model that answered last (shown on screen
 let liveDownUntil = 0; // after the live voice fails, conversations use the backup voice for 10 minutes before trying it again
 const backupOk = (o: LiveOpts) => !!o.transcribe && getSettings().backupVoice !== false; // only conversations (Śrī Rādhe, characters); book readers have their own backup
 export async function openLive(o: LiveOpts): Promise<any> {
+  if (o.transcribe && getSettings().naturalTalk === true) { console.info('natural voice chosen for talks', o.voice); return new BackupSession(o); }
   if (backupOk(o) && Date.now() < liveDownUntil) { console.info('live voice resting; backup voice', o.voice); return new BackupSession(o); }
   try { return await openLiveOnly(o); }
   catch (e: any) {

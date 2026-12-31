@@ -59,6 +59,7 @@ async function tts(u: Utt): Promise<string | null> {
 }
 
 // plays up to `max` book lines from `start`; reports each line so the screen can show it
+let ttsDownUntil = 0; // when the natural read-aloud voice failed (its limit), Google's live voice reads until then
 export let voiceKind: 'live' | 'backup' = 'live'; // shown on screen, so you can see which voice is reading
 let liveFailed = false; // the live voice could not speak and the backup voice is switched off
 let liveDownUntil = 0; // once the live voice fails (e.g. Google quota used up), read with the backup voice for 10 minutes instead of retrying every line
@@ -88,12 +89,12 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
   let last = start;
   for (let j = 0; j < utts.length; j++) {
     if (stopReq) break;
-    const useLive = live && Date.now() >= liveDownUntil;
+    const useLive = (live && Date.now() >= liveDownUntil) || (!live && Date.now() < ttsDownUntil && Date.now() >= liveDownUntil); // the natural voice used up → Google's live voice for a while
     voiceKind = useLive ? 'live' : 'backup'; // set before onLine, so the badge shows the voice that really reads this line
-    onLine(list[utts[j].item]);
     // one voice at a time: wait until the last words have really finished playing
-    for (let w = 0; w < 100 && voiceBusy() && !stopReq; w++) await new Promise((r) => setTimeout(r, 100)); // bounds: 10 s
+    for (let w = 0; w < 600 && voiceBusy() && !stopReq; w++) await new Promise((r) => setTimeout(r, 100)); // bounds: 60 s (a long description can take a while)
     if (stopReq) break;
+    onLine(list[utts[j].item]); // only now: the screen shows the line that is really being spoken
     if (useLive) {
       const nx = utts.slice(j + 1).find((u) => u.who !== utts[j].who); if (nx) warmReader(nx.who); // only the next different speaker connects while this line plays
       const ok = await readLive(utts[j].who, utts[j].text);
@@ -110,6 +111,14 @@ export async function playSegment(k: KalaKey | string, start: number, onLine: (i
       const a = await audio.get(j)!;
       if (stopReq) break;
       if (a) await playClip(a);
+      else { // the natural (read-aloud) voice gave nothing — usually its daily limit; read this line in Google's live voice instead of skipping it
+        console.warn('read-aloud voice failed; Google live voice for the next 30 minutes', utts[j].who);
+        ttsDownUntil = Date.now() + 30 * 60 * 1000; audio.clear();
+        voiceKind = 'live'; onLine(list[utts[j].item]);
+        const ok = Date.now() >= liveDownUntil && await readLive(utts[j].who, utts[j].text);
+        if (stopReq) break;
+        if (!ok) { console.warn('both voices failed; reading paused', utts[j].who); liveFailed = true; break; }
+      }
     }
     if (stopReq) break; // a stopped line is replayed next time
     last = utts[j].item + 1;
